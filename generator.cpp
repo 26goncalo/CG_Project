@@ -32,7 +32,7 @@ void printPrimitiveInfo(const std::string& primitive, const std::string& outputF
 void createBox(int half, int divisions) {
     // FRONT FACE
     // Face frontal: z = half
-    float step = (2 * half) / divisions;
+    float step = (2.0f * half) / divisions;
     int offset = vertices.size();
     // Gerar vértices
     for (int j = 0; j <= divisions; ++j) {
@@ -58,7 +58,7 @@ void createBox(int half, int divisions) {
     // BACK FACE
 
     // Face traseira: z = -half
-    step = (2 * half) / divisions;
+    step = (2.0f * half) / divisions;
     offset = vertices.size();
     for (int j = 0; j <= divisions; ++j) {
         for (int i = 0; i <= divisions; ++i) {
@@ -85,7 +85,7 @@ void createBox(int half, int divisions) {
     // Face direita: x = half
     // Para esta face usaremos coordenadas locais:
     // y varia de -half a half (de baixo para cima) e z varia de half a -half (da esquerda para a direita na vista)
-    step = (2 * half) / divisions;
+    step = (2.0f * half) / divisions;
     offset = vertices.size();
     for (int j = 0; j <= divisions; ++j) {
         for (int i = 0; i <= divisions; ++i) {
@@ -110,7 +110,7 @@ void createBox(int half, int divisions) {
 
     // Face esquerda: x = -half
     // Aqui: y varia de -half a half e z varia de -half a half
-    step = (2 * half) / divisions;
+    step = (2.0f * half) / divisions;
     offset = vertices.size();
     for (int j = 0; j <= divisions; ++j) {
         for (int i = 0; i <= divisions; ++i) {
@@ -137,7 +137,7 @@ void createBox(int half, int divisions) {
 
     // Face superior: y = half
     // Usamos x de -half a half e z de half a -half (para ter a ordem correta na vista de cima)
-    step = (2 * half) / divisions;
+    step = (2.0f * half) / divisions;
     offset = vertices.size();
     for (int j = 0; j <= divisions; ++j) {
         for (int i = 0; i <= divisions; ++i) {
@@ -162,7 +162,7 @@ void createBox(int half, int divisions) {
 
     // Face inferior: y = -half
     // Usamos x de -half a half e z de -half a half
-    step = (2 * half) / divisions;
+    step = (2.0f * half) / divisions;
     offset = vertices.size();
     for (int j = 0; j <= divisions; ++j) {
         for (int i = 0; i <= divisions; ++i) {
