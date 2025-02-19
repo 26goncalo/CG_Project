@@ -5,11 +5,13 @@
 #include <vector>
 
 // Estruturas para armazenar vértices e faces
-struct Vertex {
+struct Vertex
+{
     float x, y, z;
 };
 
-struct Face {
+struct Face
+{
     int v0, v1, v2, v3;
 };
 
@@ -17,26 +19,30 @@ struct Face {
 std::vector<Vertex> vertices;
 std::vector<Face> faces;
 
-
-void printError(const std::string& message) {
+void printError(const std::string &message)
+{
     std::cerr << "Erro: " << message << "\n";
 }
 
-void printPrimitiveInfo(const std::string& primitive, const std::string& outputFile) {
+void printPrimitiveInfo(const std::string &primitive, const std::string &outputFile)
+{
     std::cout << primitive << ":\n";
     std::cout << "Arquivo de saída: " << outputFile << "\n";
 }
 
 // -----------------------------------BOX----------------------------------
 
-void createBox(int half, int divisions) {
+void createBox(int half, int divisions)
+{
     // FRONT FACE
     // Face frontal: z = half
     float step = (2.0f * half) / divisions;
     int offset = vertices.size();
     // Gerar vértices
-    for (int j = 0; j <= divisions; ++j) {
-        for (int i = 0; i <= divisions; ++i) {
+    for (int j = 0; j <= divisions; ++j)
+    {
+        for (int i = 0; i <= divisions; ++i)
+        {
             Vertex v;
             v.x = -half + i * step;
             v.y = -half + j * step;
@@ -45,8 +51,10 @@ void createBox(int half, int divisions) {
         }
     }
     // Gerar faces (cada célula do grid)
-    for (int j = 0; j < divisions; ++j) {
-        for (int i = 0; i < divisions; ++i) {
+    for (int j = 0; j < divisions; ++j)
+    {
+        for (int i = 0; i < divisions; ++i)
+        {
             int v0 = offset + j * (divisions + 1) + i;
             int v1 = offset + j * (divisions + 1) + (i + 1);
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
@@ -60,8 +68,10 @@ void createBox(int half, int divisions) {
     // Face traseira: z = -half
     step = (2.0f * half) / divisions;
     offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j) {
-        for (int i = 0; i <= divisions; ++i) {
+    for (int j = 0; j <= divisions; ++j)
+    {
+        for (int i = 0; i <= divisions; ++i)
+        {
             Vertex v;
             v.x = -half + i * step;
             v.y = -half + j * step;
@@ -70,8 +80,10 @@ void createBox(int half, int divisions) {
         }
     }
     // Para a face traseira, invertemos a ordem para que a normal aponte para fora
-    for (int j = 0; j < divisions; ++j) {
-        for (int i = 0; i < divisions; ++i) {
+    for (int j = 0; j < divisions; ++j)
+    {
+        for (int i = 0; i < divisions; ++i)
+        {
             int v0 = offset + j * (divisions + 1) + i;
             int v1 = offset + (j + 1) * (divisions + 1) + i;
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
@@ -87,8 +99,10 @@ void createBox(int half, int divisions) {
     // y varia de -half a half (de baixo para cima) e z varia de half a -half (da esquerda para a direita na vista)
     step = (2.0f * half) / divisions;
     offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j) {
-        for (int i = 0; i <= divisions; ++i) {
+    for (int j = 0; j <= divisions; ++j)
+    {
+        for (int i = 0; i <= divisions; ++i)
+        {
             Vertex v;
             v.x = half;
             v.y = -half + j * step;
@@ -96,8 +110,10 @@ void createBox(int half, int divisions) {
             vertices.push_back(v);
         }
     }
-    for (int j = 0; j < divisions; ++j) {
-        for (int i = 0; i < divisions; ++i) {
+    for (int j = 0; j < divisions; ++j)
+    {
+        for (int i = 0; i < divisions; ++i)
+        {
             int v0 = offset + j * (divisions + 1) + i;
             int v1 = offset + j * (divisions + 1) + (i + 1);
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
@@ -112,8 +128,10 @@ void createBox(int half, int divisions) {
     // Aqui: y varia de -half a half e z varia de -half a half
     step = (2.0f * half) / divisions;
     offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j) {
-        for (int i = 0; i <= divisions; ++i) {
+    for (int j = 0; j <= divisions; ++j)
+    {
+        for (int i = 0; i <= divisions; ++i)
+        {
             Vertex v;
             v.x = -half;
             v.y = -half + j * step;
@@ -122,8 +140,10 @@ void createBox(int half, int divisions) {
         }
     }
     // Inverter a ordem para a face ter a normal apontando para fora
-    for (int j = 0; j < divisions; ++j) {
-        for (int i = 0; i < divisions; ++i) {
+    for (int j = 0; j < divisions; ++j)
+    {
+        for (int i = 0; i < divisions; ++i)
+        {
             int v0 = offset + j * (divisions + 1) + i;
             int v1 = offset + (j + 1) * (divisions + 1) + i;
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
@@ -139,8 +159,10 @@ void createBox(int half, int divisions) {
     // Usamos x de -half a half e z de half a -half (para ter a ordem correta na vista de cima)
     step = (2.0f * half) / divisions;
     offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j) {
-        for (int i = 0; i <= divisions; ++i) {
+    for (int j = 0; j <= divisions; ++j)
+    {
+        for (int i = 0; i <= divisions; ++i)
+        {
             Vertex v;
             v.x = -half + i * step;
             v.y = half;
@@ -148,8 +170,10 @@ void createBox(int half, int divisions) {
             vertices.push_back(v);
         }
     }
-    for (int j = 0; j < divisions; ++j) {
-        for (int i = 0; i < divisions; ++i) {
+    for (int j = 0; j < divisions; ++j)
+    {
+        for (int i = 0; i < divisions; ++i)
+        {
             int v0 = offset + j * (divisions + 1) + i;
             int v1 = offset + j * (divisions + 1) + (i + 1);
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
@@ -164,8 +188,10 @@ void createBox(int half, int divisions) {
     // Usamos x de -half a half e z de -half a half
     step = (2.0f * half) / divisions;
     offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j) {
-        for (int i = 0; i <= divisions; ++i) {
+    for (int j = 0; j <= divisions; ++j)
+    {
+        for (int i = 0; i <= divisions; ++i)
+        {
             Vertex v;
             v.x = -half + i * step;
             v.y = -half;
@@ -174,8 +200,10 @@ void createBox(int half, int divisions) {
         }
     }
     // Ordem invertida para que a normal aponte para fora
-    for (int j = 0; j < divisions; ++j) {
-        for (int i = 0; i < divisions; ++i) {
+    for (int j = 0; j < divisions; ++j)
+    {
+        for (int i = 0; i < divisions; ++i)
+        {
             int v0 = offset + j * (divisions + 1) + i;
             int v1 = offset + (j + 1) * (divisions + 1) + i;
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
@@ -185,27 +213,66 @@ void createBox(int half, int divisions) {
     }
 }
 
-// ------------------------------------------------------------------------
+// -----------------------------------PLANE----------------------------------
+// Cria um plano (quadrado) no plano XZ, centrado na origem, subdividido em X e Z
+void createPlane(float length, int divisions)
+{
+    float half = length / 2.0f;
+    float step = length / divisions;
+    int offset = vertices.size();
 
+    // Gerar vértices
+    for (int j = 0; j <= divisions; ++j)
+    {
+        for (int i = 0; i <= divisions; ++i)
+        {
+            Vertex v;
+            v.x = -half + i * step;
+            v.y = 0;
+            v.z = half - j * step;
+            vertices.push_back(v);
+        }
+    }
+
+    // Gerar faces (cada célula do grid)
+    for (int j = 0; j < divisions; ++j)
+    {
+        for (int i = 0; i < divisions; ++i)
+        {
+            int v0 = offset + j * (divisions + 1) + i;
+            int v1 = offset + j * (divisions + 1) + (i + 1);
+            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
+            int v3 = offset + (j + 1) * (divisions + 1) + i;
+            faces.push_back({v0, v1, v2, v3});
+        }
+    }
+}
+
+// ------------------------------
 // Função para escrever num ficheiro .3d
-void writeFile(const std::string& outputFile) {
+void writeFile(const std::string &outputFile)
+{
     std::ofstream file("./models/" + outputFile);
     // Escreve os vértices
     file << "# Vertices\n";
-    for (const auto& v : vertices) {
+    for (const auto &v : vertices)
+    {
         file << "v " << v.x << " " << v.y << " " << v.z << "\n";
     }
     // Escreve as faces
     file << "\n# Faces\n";
-    for (const auto& f : faces) {
+    for (const auto &f : faces)
+    {
         file << "f " << f.v0 << " " << f.v1 << " " << f.v2 << " " << f.v3 << "\n";
     }
     file.close();
     std::cout << "Ficheiro '" << outputFile << "' criado com sucesso!\n";
 }
 
-int handleSphere(int argc, char* argv[]) {
-    if (argc != 6) {
+int handleSphere(int argc, char *argv[])
+{
+    if (argc != 6)
+    {
         printError("Número de argumentos inválidos para 'sphere'");
         return -1;
     }
@@ -220,8 +287,10 @@ int handleSphere(int argc, char* argv[]) {
     return 0;
 }
 
-int handlePlane(int argc, char* argv[]) {
-    if (argc != 5) {
+int handlePlane(int argc, char *argv[])
+{
+    if (argc != 5)
+    {
         printError("Número de argumentos inválidos para 'plane'");
         return -1;
     }
@@ -231,12 +300,21 @@ int handlePlane(int argc, char* argv[]) {
 
     printPrimitiveInfo("plane", outputFile);
     std::cout << "Length: " << length << ", Divisions: " << divisions << "\n";
+
+    // Limpar os vetores para evitar dados de primitivas anteriores
+    vertices.clear();
+    faces.clear();
+
+    // Criar o plano
+    createPlane(length, divisions);
     writeFile(outputFile);
     return 0;
 }
 
-int handleBox(int argc, char* argv[]) {
-    if (argc != 5) {
+int handleBox(int argc, char *argv[])
+{
+    if (argc != 5)
+    {
         printError("Número de argumentos inválidos para 'box'");
         return -1;
     }
@@ -254,12 +332,14 @@ int handleBox(int argc, char* argv[]) {
     createBox(half, divisions);
 
     writeFile(outputFile);
-    
+
     return 0;
 }
 
-int handleCone(int argc, char* argv[]) {
-    if (argc != 7) {
+int handleCone(int argc, char *argv[])
+{
+    if (argc != 7)
+    {
         printError("Número de argumentos inválidos para 'cone'");
         return -1;
     }
@@ -275,29 +355,38 @@ int handleCone(int argc, char* argv[]) {
     return 0;
 }
 
-int main(int argc, char* argv[]) {
-    if (argc < 2) {
+int main(int argc, char *argv[])
+{
+    if (argc < 2)
+    {
         printError("Nenhuma primitiva especificada");
         return -1;
     }
 
     std::string primitive = argv[1];
 
-    if (primitive == "box") {
-        if(handleBox(argc, argv) == -1) return -1;
-    // else if (primitive == "plane") {
-    //     if(handlePlane(argc, argv) == -1) return -1;
-    //     writeFile(argv[4], "teste");
-    // } else if (primitive == "box") {
-    //     if(handleBox(argc, argv) == -1) return -1;
-    //     writeFile(argv[4], "teste");
-    // } else if (primitive == "cone") {
-    //     if(handleCone(argc, argv) == -1) return -1;
-    //     writeFile(argv[6], "teste");
-    } else {
+    if (primitive == "box")
+    {
+        if (handleBox(argc, argv) == -1)
+            return -1;
+    }
+    else if (primitive == "plane")
+    {
+        if (handlePlane(argc, argv) == -1)
+            return -1;
+        //     writeFile(argv[4], "teste");
+        // } else if (primitive == "box") {
+        //     if(handleBox(argc, argv) == -1) return -1;
+        //     writeFile(argv[4], "teste");
+        // } else if (primitive == "cone") {
+        //     if(handleCone(argc, argv) == -1) return -1;
+        //     writeFile(argv[6], "teste");
+    }
+    else
+    {
         printError("Primitiva inválida");
         std::cout << "    As primitivas válidas são 'plane', 'box', 'sphere' ou 'cone'\n";
-    }   
+    }
 
     return 0;
 }

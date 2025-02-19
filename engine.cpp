@@ -18,54 +18,71 @@ float camPos[3];
 float camLookAt[3];
 float camUp[3];
 
-
 // Variáveis globais para o VBO do modelo
 GLuint vboModel = 0;
 int modelVerticesCount = 0; // total de vértices (já convertidos em triângulos)
 
-
 // Função simples para ler o arquivo de configuração "config.xml"
-void parseConfigFile() {
+void parseConfigFile()
+{
     FILE *f = fopen("../config.xml", "r");
-    if (!f) {
+    if (!f)
+    {
         printf("config.xml não encontrado\n");
         return;
     }
     char line[256];
-    while(fgets(line, sizeof(line), f)) {
+    while (fgets(line, sizeof(line), f))
+    {
         // Verifica a tag <window>
-        if (strstr(line, "<window") != NULL) {
+        if (strstr(line, "<window") != NULL)
+        {
             int w, h;
-            if (sscanf(line, " <window width=\"%d\" height=\"%d\"", &w, &h) == 2) {
+            if (sscanf(line, " <window width=\"%d\" height=\"%d\"", &w, &h) == 2)
+            {
                 windowWidth = w;
                 windowHeight = h;
             }
         }
         // Tag <position> da câmera
-        else if (strstr(line, "<position") != NULL) {
+        else if (strstr(line, "<position") != NULL)
+        {
             float x, y, z;
-            if (sscanf(line, " <position x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3) {
-                camPos[0] = x; camPos[1] = y; camPos[2] = z;
+            if (sscanf(line, " <position x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3)
+            {
+                camPos[0] = x;
+                camPos[1] = y;
+                camPos[2] = z;
             }
         }
         // Tag <lookAt>
-        else if (strstr(line, "<lookAt") != NULL) {
+        else if (strstr(line, "<lookAt") != NULL)
+        {
             float x, y, z;
-            if (sscanf(line, " <lookAt x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3) {
-                camLookAt[0] = x; camLookAt[1] = y; camLookAt[2] = z;
+            if (sscanf(line, " <lookAt x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3)
+            {
+                camLookAt[0] = x;
+                camLookAt[1] = y;
+                camLookAt[2] = z;
             }
         }
         // Tag <up>
-        else if (strstr(line, "<up") != NULL) {
+        else if (strstr(line, "<up") != NULL)
+        {
             float x, y, z;
-            if (sscanf(line, " <up x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3) {
-                camUp[0] = x; camUp[1] = y; camUp[2] = z;
+            if (sscanf(line, " <up x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3)
+            {
+                camUp[0] = x;
+                camUp[1] = y;
+                camUp[2] = z;
             }
         }
         // Tag <projection>
-        else if (strstr(line, "<projection") != NULL) {
+        else if (strstr(line, "<projection") != NULL)
+        {
             float fov, near, far;
-            if (sscanf(line, " <projection fov=\"%f\" near=\"%f\" far=\"%f\"", &fov, &near, &far) == 3) {
+            if (sscanf(line, " <projection fov=\"%f\" near=\"%f\" far=\"%f\"", &fov, &near, &far) == 3)
+            {
                 camFov = fov;
                 camNear = near;
                 camFar = far;
@@ -79,31 +96,37 @@ void parseConfigFile() {
  Estruturas e funções para leitura do modelo (.3d) e criação do VBO
 ---------------------------------------------------------------*/
 
-typedef struct{
+typedef struct
+{
     float x, y, z;
 } Vertex3d;
 
-typedef struct{
+typedef struct
+{
     float *vertices; // Array de floats (3 por vértice)
     int floatCount;  // Total de floats armazenados
     int capacity;    // Capacidade atual do array
 } ModelData;
 
-void initModelData(ModelData *model) {
+void initModelData(ModelData *model)
+{
     model->vertices = NULL;
     model->floatCount = 0;
     model->capacity = 0;
 }
 
 // Adiciona um vértice (3 floats) ao ModelData, realocando memória se necessário
-void addModelVertex(ModelData *model, float x, float y, float z){
-    if(model->floatCount + 3 > model->capacity){
-        if(model->capacity == 0)
+void addModelVertex(ModelData *model, float x, float y, float z)
+{
+    if (model->floatCount + 3 > model->capacity)
+    {
+        if (model->capacity == 0)
             model->capacity = 256;
         else
             model->capacity *= 2;
-        float *newVertices = (float*) realloc(model->vertices, model->capacity * sizeof(float));
-        if (!newVertices) {
+        float *newVertices = (float *)realloc(model->vertices, model->capacity * sizeof(float));
+        if (!newVertices)
+        {
             fprintf(stderr, "Erro: Falha ao realocar memória\n");
             exit(1);
         }
@@ -115,9 +138,11 @@ void addModelVertex(ModelData *model, float x, float y, float z){
 }
 
 // Lê o arquivo .3d, processar linhas "v" e "f" e gera um array de vértices triangulados
-ModelData readModelFromFile(const char *filename){
+ModelData readModelFromFile(const char *filename)
+{
     FILE *f = fopen(filename, "r");
-    if(!f){
+    if (!f)
+    {
         fprintf(stderr, "Não foi possível abrir o arquivo %s\n", filename);
         exit(1);
     }
@@ -129,21 +154,26 @@ ModelData readModelFromFile(const char *filename){
     initModelData(&modelData);
 
     char line[256];
-    while(fgets(line, sizeof(line), f)){
-        if(line[0] == '#')    //ignora linha que diz 'vértices' e 'faces'
+    while (fgets(line, sizeof(line), f))
+    {
+        if (line[0] == '#') // ignora linha que diz 'vértices' e 'faces'
             continue;
         // Linha de vértice: "v x y z"
-        if(line[0] == 'v' /*&& (line[1] == ' ' || line[1] == '\t')*/){
+        if (line[0] == 'v' /*&& (line[1] == ' ' || line[1] == '\t')*/)
+        {
             float x, y, z;
-            if(sscanf(line, "v %f %f %f", &x, &y, &z) == 3){
-                if(vertexCount >= vertexCapacity){
-                    if(vertexCapacity == 0)
+            if (sscanf(line, "v %f %f %f", &x, &y, &z) == 3)
+            {
+                if (vertexCount >= vertexCapacity)
+                {
+                    if (vertexCapacity == 0)
                         vertexCapacity = 128;
                     else
                         vertexCapacity *= 2;
                     // Realoca memória para o vertex array
-                    fileVertices = (Vertex3d*) realloc(fileVertices, vertexCapacity * sizeof(Vertex3d));
-                    if(!fileVertices){
+                    fileVertices = (Vertex3d *)realloc(fileVertices, vertexCapacity * sizeof(Vertex3d));
+                    if (!fileVertices)
+                    {
                         fprintf(stderr, "Erro ao alocar memória\n");
                         exit(1);
                     }
@@ -155,28 +185,35 @@ ModelData readModelFromFile(const char *filename){
             }
         }
         // Linha da face: "f i j k ..."
-        else if (line[0] == 'f') {
+        else if (line[0] == 'f')
+        {
             int idx0 = 0, idx1 = 0, idx2 = 0, idx3 = 0;
             // Tenta ler 4 índices: se a face for um quadrilátero
-            if (sscanf(line, "f %d %d %d %d", &idx0, &idx1, &idx2, &idx3) == 4) {
+            if (sscanf(line, "f %d %d %d %d", &idx0, &idx1, &idx2, &idx3) == 4)
+            {
                 // Triangula o quadrilátero em dois triângulos:
                 // Triângulo 1: (idx0, idx1, idx2)
-                if(idx0 < vertexCount && idx1 < vertexCount && idx2 < vertexCount){
+                if (idx0 < vertexCount && idx1 < vertexCount && idx2 < vertexCount)
+                {
                     addModelVertex(&modelData, fileVertices[idx0].x, fileVertices[idx0].y, fileVertices[idx0].z);
                     addModelVertex(&modelData, fileVertices[idx1].x, fileVertices[idx1].y, fileVertices[idx1].z);
                     addModelVertex(&modelData, fileVertices[idx2].x, fileVertices[idx2].y, fileVertices[idx2].z);
                 }
                 // Triângulo 2: (idx0, idx2, idx3)
-                if(idx0 < vertexCount && idx2 < vertexCount && idx3 < vertexCount){
+                if (idx0 < vertexCount && idx2 < vertexCount && idx3 < vertexCount)
+                {
                     addModelVertex(&modelData, fileVertices[idx0].x, fileVertices[idx0].y, fileVertices[idx0].z);
                     addModelVertex(&modelData, fileVertices[idx2].x, fileVertices[idx2].y, fileVertices[idx2].z);
                     addModelVertex(&modelData, fileVertices[idx3].x, fileVertices[idx3].y, fileVertices[idx3].z);
                 }
             }
             // Caso a face seja um triângulo (3 índices)
-            else {
-                if (sscanf(line, "f %d %d %d", &idx0, &idx1, &idx2) == 3) {
-                    if(idx0 < vertexCount && idx1 < vertexCount && idx2 < vertexCount){
+            else
+            {
+                if (sscanf(line, "f %d %d %d", &idx0, &idx1, &idx2) == 3)
+                {
+                    if (idx0 < vertexCount && idx1 < vertexCount && idx2 < vertexCount)
+                    {
                         addModelVertex(&modelData, fileVertices[idx0].x, fileVertices[idx0].y, fileVertices[idx0].z);
                         addModelVertex(&modelData, fileVertices[idx1].x, fileVertices[idx1].y, fileVertices[idx1].z);
                         addModelVertex(&modelData, fileVertices[idx2].x, fileVertices[idx2].y, fileVertices[idx2].z);
@@ -184,7 +221,6 @@ ModelData readModelFromFile(const char *filename){
                 }
             }
         }
-        
     }
     fclose(f);
     free(fileVertices);
@@ -192,7 +228,8 @@ ModelData readModelFromFile(const char *filename){
 }
 
 // Cria um VBO no OpenGL usando os dados contidos em modelData
-GLuint createModelVBO(ModelData modelData, int *vertexCountOut) {
+GLuint createModelVBO(ModelData modelData, int *vertexCountOut)
+{
     GLuint vbo;
     int vertexCount = modelData.floatCount / 3;
     *vertexCountOut = vertexCount;
@@ -206,14 +243,15 @@ GLuint createModelVBO(ModelData modelData, int *vertexCountOut) {
     return vbo;
 }
 
-
 // Lê o arquivo .3d e cria o VBO do modelo
-void loadModel(const char *filename) {
+void loadModel(const char *filename)
+{
     ModelData model = readModelFromFile(filename);
     vboModel = createModelVBO(model, &modelVerticesCount);
 }
 
-void renderScene(void) {
+void renderScene(void)
+{
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
     gluLookAt(camPos[0], camPos[1], camPos[2],
@@ -221,18 +259,18 @@ void renderScene(void) {
               camUp[0], camUp[1], camUp[2]);
 
     glBegin(GL_LINES);
-        // X axis in red
-        glColor3f(1.0f, 0.0f, 0.0f);
-        glVertex3f(-100.0f, 0.0f, 0.0f);
-        glVertex3f( 100.0f, 0.0f, 0.0f);
-        // Y Axis in Green
-        glColor3f(0.0f, 1.0f, 0.0f);
-        glVertex3f(0.0f, -100.0f, 0.0f);
-        glVertex3f(0.0f, 100.0f, 0.0f);
-        // Z Axis in Blue
-        glColor3f(0.0f, 0.0f, 1.0f);
-        glVertex3f(0.0f, 0.0f, -100.0f);
-        glVertex3f(0.0f, 0.0f, 100.0f);
+    // X axis in red
+    glColor3f(1.0f, 0.0f, 0.0f);
+    glVertex3f(-100.0f, 0.0f, 0.0f);
+    glVertex3f(100.0f, 0.0f, 0.0f);
+    // Y Axis in Green
+    glColor3f(0.0f, 1.0f, 0.0f);
+    glVertex3f(0.0f, -100.0f, 0.0f);
+    glVertex3f(0.0f, 100.0f, 0.0f);
+    // Z Axis in Blue
+    glColor3f(0.0f, 0.0f, 1.0f);
+    glVertex3f(0.0f, 0.0f, -100.0f);
+    glVertex3f(0.0f, 0.0f, 100.0f);
     glEnd();
 
     //--------------------------------------------------------------------------------
@@ -243,7 +281,6 @@ void renderScene(void) {
 
     glColor3f(1.0f, 1.0f, 1.0f); // desenha em branco
 
-
     // Desenha os triângulos
     glDrawArrays(GL_TRIANGLES, 0, modelVerticesCount);
 
@@ -252,7 +289,8 @@ void renderScene(void) {
     glutSwapBuffers();
 }
 
-void changeSize(int w, int h) {
+void changeSize(int w, int h)
+{
     if (h == 0)
         h = 1;
     float ratio = w * 1.0f / h;
@@ -263,8 +301,8 @@ void changeSize(int w, int h) {
     glMatrixMode(GL_MODELVIEW);
 }
 
-
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
 
     // Lê as configurações do arquivo XML
     parseConfigFile();
@@ -278,7 +316,6 @@ int main(int argc, char **argv) {
 
     glewInit();
 
-
     // Registra callbacks
     glutDisplayFunc(renderScene);
     glutReshapeFunc(changeSize);
@@ -289,7 +326,7 @@ int main(int argc, char **argv) {
     glPolygonMode(GL_FRONT, GL_LINE);
 
     // Carrega o modelo indicado no XML (aqui, "box.3d")
-    loadModel("../models/box.3d");
+    loadModel("../models/plane.3d");
 
     // Entra no loop principal do GLUT
     glutMainLoop();
