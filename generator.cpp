@@ -3,6 +3,7 @@
 #include <string>
 #include <stdexcept>
 #include <vector>
+#include <cmath>
 
 // Estruturas para armazenar vértices e faces
 struct Vertex
@@ -248,7 +249,50 @@ void createPlane(float length, int divisions)
     }
 }
 
-// ------------------------------
+// -----------------------------------SPHERE----------------------------------
+void createSphere(float radius, int slices, int stacks)
+{
+    // Regista o índice inicial para referência nas faces
+    int offset = vertices.size();
+
+    // Calcula os passos para os ângulos
+    // beta varia de -pi/2 até pi/2, totalizando pi
+    float betaStep = M_PI / stacks;
+    // alpha varia de 0 até 2pi
+    float alphaStep = 2.0f * M_PI / slices;
+
+    // Gerar vértices
+    // i -> percorre as "stacks" (latitude)
+    // j -> percorre as "slices" (longitude)
+    for (int i = 0; i <= stacks; ++i)
+    {
+        // beta varia de -pi/2 a pi/2
+        float beta = -M_PI / 2 + i * betaStep;
+        for (int j = 0; j <= slices; ++j)
+        {
+            float alpha = j * alphaStep;
+            Vertex v;
+            v.x = radius * cos(beta) * sin(alpha);
+            v.y = radius * sin(beta);
+            v.z = radius * cos(beta) * cos(alpha);
+            vertices.push_back(v);
+        }
+    }
+
+    // Gerar faces (cada célula do grid)
+    // O grid tem (stacks+1) linhas e (slices+1) colunas de vértices
+    for (int i = 0; i < stacks; ++i)
+    {
+        for (int j = 0; j < slices; ++j)
+        {
+            int first = offset + i * (slices + 1) + j;
+            int second = first + (slices + 1);
+            // Altere a ordem dos vértices para trocar a diagonal:
+            faces.push_back({first, first + 1, second + 1, second});
+        }
+    }
+}
+
 // Função para escrever num ficheiro .3d
 void writeFile(const std::string &outputFile)
 {
@@ -283,6 +327,11 @@ int handleSphere(int argc, char *argv[])
 
     printPrimitiveInfo("sphere", outputFile);
     std::cout << "Raio: " << radius << ", Slices: " << slices << ", Stacks: " << stacks << "\n";
+    // Limpar os vetores para evitar dados de primitivas anteriores
+    vertices.clear();
+    faces.clear();
+    // Criar o plano
+    createSphere(radius, slices, stacks);
     writeFile(outputFile);
     return 0;
 }
@@ -374,13 +423,11 @@ int main(int argc, char *argv[])
     {
         if (handlePlane(argc, argv) == -1)
             return -1;
-        //     writeFile(argv[4], "teste");
-        // } else if (primitive == "box") {
-        //     if(handleBox(argc, argv) == -1) return -1;
-        //     writeFile(argv[4], "teste");
-        // } else if (primitive == "cone") {
-        //     if(handleCone(argc, argv) == -1) return -1;
-        //     writeFile(argv[6], "teste");
+    }
+    else if (primitive == "sphere")
+    {
+        if (handleSphere(argc, argv) == -1)
+            return -1;
     }
     else
     {

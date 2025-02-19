@@ -14,6 +14,10 @@
 int windowWidth, windowHeight;
 float camFov, camNear, camFar;
 
+float posX = 0.0f, posZ = 0.0f;
+float rotationAngle = 0.0f;
+float rotationAngleX = 0.0f;
+
 float camPos[3];
 float camLookAt[3];
 float camUp[3];
@@ -21,6 +25,40 @@ float camUp[3];
 // Variáveis globais para o VBO do modelo
 GLuint vboModel = 0;
 int modelVerticesCount = 0; // total de vértices (já convertidos em triângulos)
+
+void keyboard(unsigned char key, int x, int y)
+{
+    switch (key)
+    {
+    case 'w':
+        posZ -= 0.1f;
+        break;
+    case 's':
+        posZ += 0.1f;
+        break;
+    case 'a':
+        posX -= 0.1f;
+        break;
+    case 'd':
+        posX += 0.1f;
+        break;
+    case 'q': // Rotação para a esquerda (eixo Y)
+        rotationAngle -= 5.0f;
+        break;
+    case 'e': // Rotação para a direita (eixo Y)
+        rotationAngle += 5.0f;
+        break;
+    case 'r': // Rotação para cima (eixo X)
+        rotationAngleX -= 5.0f;
+        break;
+    case 'f': // Rotação para baixo (eixo X)
+        rotationAngleX += 5.0f;
+        break;
+    default:
+        break;
+    }
+    glutPostRedisplay();
+}
 
 // Função simples para ler o arquivo de configuração "config.xml"
 void parseConfigFile()
@@ -187,37 +225,65 @@ ModelData readModelFromFile(const char *filename)
         // Linha da face: "f i j k ..."
         else if (line[0] == 'f')
         {
-            int idx0 = 0, idx1 = 0, idx2 = 0, idx3 = 0;
-            // Tenta ler 4 índices: se a face for um quadrilátero
-            if (sscanf(line, "f %d %d %d %d", &idx0, &idx1, &idx2, &idx3) == 4)
+            // Usa strtok para separar os tokens da linha
+            char *token = strtok(line, " \t\n");
+            // O primeiro token é a letra "f"
+            int indices[64]; // define um tamanho máximo (aumente se necessário)
+            int count = 0;
+            // Processa os índices restantes
+            while ((token = strtok(NULL, " \t\n")) != NULL)
             {
-                // Triangula o quadrilátero em dois triângulos:
-                // Triângulo 1: (idx0, idx1, idx2)
-                if (idx0 < vertexCount && idx1 < vertexCount && idx2 < vertexCount)
-                {
-                    addModelVertex(&modelData, fileVertices[idx0].x, fileVertices[idx0].y, fileVertices[idx0].z);
-                    addModelVertex(&modelData, fileVertices[idx1].x, fileVertices[idx1].y, fileVertices[idx1].z);
-                    addModelVertex(&modelData, fileVertices[idx2].x, fileVertices[idx2].y, fileVertices[idx2].z);
-                }
-                // Triângulo 2: (idx0, idx2, idx3)
-                if (idx0 < vertexCount && idx2 < vertexCount && idx3 < vertexCount)
-                {
-                    addModelVertex(&modelData, fileVertices[idx0].x, fileVertices[idx0].y, fileVertices[idx0].z);
-                    addModelVertex(&modelData, fileVertices[idx2].x, fileVertices[idx2].y, fileVertices[idx2].z);
-                    addModelVertex(&modelData, fileVertices[idx3].x, fileVertices[idx3].y, fileVertices[idx3].z);
-                }
+                indices[count++] = atoi(token);
             }
-            // Caso a face seja um triângulo (3 índices)
-            else
+            // Se a face tiver menos de 3 vértices, ignora
+            if (count < 3)
+                continue;
+            // Triangula a face: para uma face com N vértices, gera (N-2) triângulos
+            // Triângulo: (indices[0], indices[i], indices[i+1])
+            // Se for um quadrilátero, use uma triangulação alternativa
+            if (count == 4)
             {
-                if (sscanf(line, "f %d %d %d", &idx0, &idx1, &idx2) == 3)
+                // Em vez de usar (v0,v1,v2) e (v0,v2,v3),
+                // vamos gerar os triângulos (v0, v1, v3) e (v1, v2, v3)
+                // Triângulo 1: (v0, v1, v3)
+                addModelVertex(&modelData, fileVertices[indices[0]].x,
+                               fileVertices[indices[0]].y,
+                               fileVertices[indices[0]].z);
+                //printf("v %e %e %e\n", fileVertices[indices[0]].x, fileVertices[indices[0]].y, fileVertices[indices[0]].z);
+                addModelVertex(&modelData, fileVertices[indices[1]].x,
+                               fileVertices[indices[1]].y,
+                               fileVertices[indices[1]].z);
+                addModelVertex(&modelData, fileVertices[indices[3]].x,
+                               fileVertices[indices[3]].y,
+                               fileVertices[indices[3]].z);
+
+                // Triângulo 2: (v1, v2, v3)
+                addModelVertex(&modelData, fileVertices[indices[1]].x,
+                               fileVertices[indices[1]].y,
+                               fileVertices[indices[1]].z);
+                addModelVertex(&modelData, fileVertices[indices[2]].x,
+                               fileVertices[indices[2]].y,
+                               fileVertices[indices[2]].z);
+                addModelVertex(&modelData, fileVertices[indices[3]].x,
+                               fileVertices[indices[3]].y,
+                               fileVertices[indices[3]].z);
+            }
+            else // Para faces com mais de 4 vértices, utiliza a triangulação padrão (fan)
+            {
+                for (int i = 1; i < count - 1; i++)
                 {
-                    if (idx0 < vertexCount && idx1 < vertexCount && idx2 < vertexCount)
-                    {
-                        addModelVertex(&modelData, fileVertices[idx0].x, fileVertices[idx0].y, fileVertices[idx0].z);
-                        addModelVertex(&modelData, fileVertices[idx1].x, fileVertices[idx1].y, fileVertices[idx1].z);
-                        addModelVertex(&modelData, fileVertices[idx2].x, fileVertices[idx2].y, fileVertices[idx2].z);
-                    }
+                    addModelVertex(&modelData,
+                                   fileVertices[indices[0]].x,
+                                   fileVertices[indices[0]].y,
+                                   fileVertices[indices[0]].z);
+                    addModelVertex(&modelData,
+                                   fileVertices[indices[i]].x,
+                                   fileVertices[indices[i]].y,
+                                   fileVertices[indices[i]].z);
+                    addModelVertex(&modelData,
+                                   fileVertices[indices[i + 1]].x,
+                                   fileVertices[indices[i + 1]].y,
+                                   fileVertices[indices[i + 1]].z);
                 }
             }
         }
@@ -273,6 +339,9 @@ void renderScene(void)
     glVertex3f(0.0f, 0.0f, 100.0f);
     glEnd();
 
+    glTranslatef(posX, 0.0f, posZ);
+    glRotatef(rotationAngle, 0.0f, 1.0f, 0.0f);
+    glRotatef(rotationAngleX, 1.0f, 0.0f, 0.0f);
     //--------------------------------------------------------------------------------
     // Ativa e vincula o VBO do modelo
     glBindBuffer(GL_ARRAY_BUFFER, vboModel);
@@ -319,6 +388,7 @@ int main(int argc, char **argv)
     // Registra callbacks
     glutDisplayFunc(renderScene);
     glutReshapeFunc(changeSize);
+    glutKeyboardFunc(keyboard);
 
     // Configurações do OpenGL
     glEnable(GL_DEPTH_TEST);
@@ -326,7 +396,7 @@ int main(int argc, char **argv)
     glPolygonMode(GL_FRONT, GL_LINE);
 
     // Carrega o modelo indicado no XML (aqui, "box.3d")
-    loadModel("../models/plane.3d");
+    loadModel("../models/sphere.3d");
 
     // Entra no loop principal do GLUT
     glutMainLoop();
