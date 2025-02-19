@@ -1,3 +1,3 @@
-/home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/build/CMakeFiles/engine.dir
-/home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/build/CMakeFiles/edit_cache.dir
-/home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/build/CMakeFiles/rebuild_cache.dir
+/home/nunoribeiro/Desktop/Computer_Graphics_Project/build/CMakeFiles/engine.dir
+/home/nunoribeiro/Desktop/Computer_Graphics_Project/build/CMakeFiles/edit_cache.dir
+/home/nunoribeiro/Desktop/Computer_Graphics_Project/build/CMakeFiles/rebuild_cache.dir
