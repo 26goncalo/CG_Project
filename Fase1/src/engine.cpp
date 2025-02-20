@@ -60,13 +60,15 @@ void keyboard(unsigned char key, int x, int y)
     glutPostRedisplay();
 }
 
-// Função simples para ler o arquivo de configuração "config.xml"
-void parseConfigFile()
+// Função que lê o arquivo de configuração XML
+void parseConfigFile(const char *filename)
 {
-    FILE *f = fopen("../../tests/config.xml", "r");
+    char filePath[256];
+    sprintf(filePath, "../../tests/%s", filename); // caminho relativo ao executável
+    FILE *f = fopen(filePath, "r");
     if (!f)
     {
-        printf("config.xml não encontrado\n");
+        printf("Arquivo .xml não encontrado\n");
         return;
     }
     char line[256];
@@ -372,9 +374,14 @@ void changeSize(int w, int h)
 
 int main(int argc, char **argv)
 {
+    if (argc < 2)
+    {
+        printf("Uso: %s <arquivo_config.xml>\n", argv[0]);
+        exit(1);
+    }
 
-    // Lê as configurações do arquivo XML
-    parseConfigFile();
+    // Lê as configurações do arquivo XML passado como argumento
+    parseConfigFile(argv[1]);
 
     // Inicializa o GLUT e a janela
     glutInit(&argc, argv);
