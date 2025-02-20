@@ -10,6 +10,8 @@
 
 #define _USE_MATH_DEFINES
 #include <math.h>
+#include <vector>
+#include <string>
 
 int windowWidth, windowHeight;
 float camFov, camNear, camFar;
@@ -22,9 +24,11 @@ float camPos[3];
 float camLookAt[3];
 float camUp[3];
 
+std::vector<std::string> modelFiles; // Vetor para armazenar os nomes dos modelos
+
 // Variáveis globais para o VBO do modelo
-GLuint vboModel = 0;
-int modelVerticesCount = 0; // total de vértices (já convertidos em triângulos)
+std::vector<GLuint> modelVBOs;
+std::vector<int> modelVertexCounts;
 
 void keyboard(unsigned char key, int x, int y)
 {
@@ -128,6 +132,15 @@ void parseConfigFile(const char *filename)
                 camFar = far;
             }
         }
+        // Tag <model file="...">
+        else if (strstr(line, "<model") != NULL)
+        {
+            char modelName[256];
+            if (sscanf(line, " <model file=\"%255[^\"]\"", modelName) == 1)
+            {
+                modelFiles.push_back(std::string(modelName));
+            }
+        }
     }
     fclose(f);
 }
@@ -177,10 +190,12 @@ void addModelVertex(ModelData *model, float x, float y, float z)
     model->vertices[model->floatCount++] = z;
 }
 
-// Lê o arquivo .3d, processar linhas "v" e "f" e gera um array de vértices triangulados
+// Lê o arquivo .3d, para processar as linhas "v" e "f" e gera um array de vértices triangulados
 ModelData readModelFromFile(const char *filename)
 {
-    FILE *f = fopen(filename, "r");
+    char filePath[256];
+    sprintf(filePath, "../../models/%s", filename);
+    FILE *f = fopen(filePath, "r");
     if (!f)
     {
         fprintf(stderr, "Não foi possível abrir o arquivo %s\n", filename);
@@ -315,8 +330,25 @@ GLuint createModelVBO(ModelData modelData, int *vertexCountOut)
 void loadModel(const char *filename)
 {
     ModelData model = readModelFromFile(filename);
-    vboModel = createModelVBO(model, &modelVerticesCount);
+    int vertexCount;
+    GLuint vbo = createModelVBO(model, &vertexCount);
+    // Adiciona o novo VBO e seu vertexCount aos vetores
+    modelVBOs.push_back(vbo);
+    modelVertexCounts.push_back(vertexCount);
 }
+
+void drawModel(GLuint vbo, int vertexCount)
+{
+    glPushMatrix();
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glEnableClientState(GL_VERTEX_ARRAY);
+    glVertexPointer(3, GL_FLOAT, 0, 0);
+    glColor3f(1.0f, 1.0f, 1.0f); // desenha em branco
+    glDrawArrays(GL_TRIANGLES, 0, vertexCount);
+    glDisableClientState(GL_VERTEX_ARRAY);
+    glPopMatrix();
+}
+
 
 void renderScene(void)
 {
@@ -344,19 +376,11 @@ void renderScene(void)
     glTranslatef(posX, 0.0f, posZ);
     glRotatef(rotationAngle, 0.0f, 1.0f, 0.0f);
     glRotatef(rotationAngleX, 1.0f, 0.0f, 0.0f);
-    //--------------------------------------------------------------------------------
-    // Ativa e vincula o VBO do modelo
-    glBindBuffer(GL_ARRAY_BUFFER, vboModel);
-    glEnableClientState(GL_VERTEX_ARRAY);
-    glVertexPointer(3, GL_FLOAT, 0, 0);
 
-    glColor3f(1.0f, 1.0f, 1.0f); // desenha em branco
-
-    // Desenha os triângulos
-    glDrawArrays(GL_TRIANGLES, 0, modelVerticesCount);
-
-    glDisableClientState(GL_VERTEX_ARRAY);
-    //--------------------------------------------------------------------------------
+    for (size_t i = 0; i < modelVBOs.size(); i++) {
+        drawModel(modelVBOs[i], modelVertexCounts[i]);
+    }
+    
     glutSwapBuffers();
 }
 
@@ -403,7 +427,12 @@ int main(int argc, char **argv)
     glPolygonMode(GL_FRONT, GL_LINE);
 
     // Carrega o modelo indicado no XML (aqui, "box.3d")
-    loadModel("../../models/sphere.3d");
+    // loadModel("../../models/sphere.3d");
+    for (const std::string &model : modelFiles)
+    {
+        printf("%s\n", model.c_str());
+        loadModel(model.c_str());
+    }
 
     // Entra no loop principal do GLUT
     glutMainLoop();
