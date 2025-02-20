@@ -1,0 +1,3 @@
+/home/nunoribeiro/Desktop/Computer_Graphics_Project/Fase1/src/build/CMakeFiles/engine.dir
+/home/nunoribeiro/Desktop/Computer_Graphics_Project/Fase1/src/build/CMakeFiles/edit_cache.dir
+/home/nunoribeiro/Desktop/Computer_Graphics_Project/Fase1/src/build/CMakeFiles/rebuild_cache.dir
