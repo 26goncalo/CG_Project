@@ -20,9 +20,24 @@ float posX = 0.0f, posZ = 0.0f;
 float rotationAngle = 0.0f;
 float rotationAngleX = 0.0f;
 
+float camRadius = 5.0f;                       // Raio da câmera
+float camTheta = M_PI / 4, camPhi = M_PI / 4; // Ângulos esféricos
+float camX, camY, camZ;                       // Posição da câmera
+
 float camPos[3];
 float camLookAt[3];
 float camUp[3];
+
+void updateCameraPosition()
+{
+    camX = camRadius * sin(camTheta) * sin(camPhi);
+    camY = camRadius * cos(camPhi);
+    camZ = camRadius * cos(camTheta) * sin(camPhi);
+
+    camPos[0] = camX;
+    camPos[1] = camY;
+    camPos[2] = camZ;
+}
 
 std::vector<std::string> modelFiles; // Vetor para armazenar os nomes dos modelos
 
@@ -30,37 +45,71 @@ std::vector<std::string> modelFiles; // Vetor para armazenar os nomes dos modelo
 std::vector<GLuint> modelVBOs;
 std::vector<int> modelVertexCounts;
 
+// Função para manipulação da figura (teclas normais)
 void keyboard(unsigned char key, int x, int y)
 {
+    float angleStep = 0.1f;
+
     switch (key)
     {
-    case 'w':
+    case 'w': // Move a figura para frente (ou aproxima a figura)
         posZ -= 0.1f;
         break;
-    case 's':
+    case 's': // Move a figura para trás (ou afasta a figura)
         posZ += 0.1f;
         break;
-    case 'a':
+    case 'a': // Move a figura para a esquerda
         posX -= 0.1f;
         break;
-    case 'd':
+    case 'd': // Move a figura para a direita
         posX += 0.1f;
         break;
-    case 'q': // Rotação para a esquerda (eixo Y)
+    case 'q': // Rotaciona a figura para a esquerda (em torno do eixo Y)
         rotationAngle -= 5.0f;
         break;
-    case 'e': // Rotação para a direita (eixo Y)
+    case 'e': // Rotaciona a figura para a direita (em torno do eixo Y)
         rotationAngle += 5.0f;
         break;
-    case 'r': // Rotação para cima (eixo X)
+    case 'r': // Rotaciona a figura para cima (eixo X)
         rotationAngleX -= 5.0f;
         break;
-    case 'f': // Rotação para baixo (eixo X)
+    case 'f': // Rotaciona a figura para baixo (eixo X)
         rotationAngleX += 5.0f;
         break;
     default:
         break;
     }
+    glutPostRedisplay();
+}
+
+// Função para manipulação da câmera (teclas especiais - arrow keys)
+void processSpecialKeys(int key, int xx, int yy)
+{
+    float angleStep = 0.1f;
+
+    switch (key)
+    {
+    case GLUT_KEY_LEFT:
+        camTheta -= angleStep; // Rotaciona horizontalmente para a esquerda
+        break;
+    case GLUT_KEY_RIGHT:
+        camTheta += angleStep; // Rotaciona horizontalmente para a direita
+        break;
+    case GLUT_KEY_UP:
+        // Aumenta o ângulo vertical (camPhi), mas impede ultrapassar o limite superior
+        if (camPhi - angleStep > 0) // supondo que 0 é o máximo para "olhar para cima"
+            camPhi -= angleStep;
+        break;
+    case GLUT_KEY_DOWN:
+        // Diminui o ângulo vertical (camPhi), mas impede ultrapassar o limite inferior
+        if (camPhi + angleStep < M_PI) // supondo que M_PI é o máximo para "olhar para baixo"
+            camPhi += angleStep;
+        break;
+    default:
+        break;
+    }
+
+    updateCameraPosition();
     glutPostRedisplay();
 }
 
@@ -94,9 +143,18 @@ void parseConfigFile(const char *filename)
             float x, y, z;
             if (sscanf(line, " <position x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3)
             {
+                // Guarda os valores lidos no array camPos
                 camPos[0] = x;
                 camPos[1] = y;
                 camPos[2] = z;
+
+                // Calcula as coordenadas esféricas a partir dos valores lidos
+                camRadius = sqrt(x * x + y * y + z * z);
+                if (camRadius > 0)
+                {
+                    camPhi = acos(y / camRadius); // camPhi: ângulo entre o vetor e o eixo Y
+                    camTheta = atan2(x, z);       // camTheta: ângulo no plano XZ
+                }
             }
         }
         // Tag <lookAt>
@@ -353,6 +411,7 @@ void renderScene(void)
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
+    updateCameraPosition();
     gluLookAt(camPos[0], camPos[1], camPos[2],
               camLookAt[0], camLookAt[1], camLookAt[2],
               camUp[0], camUp[1], camUp[2]);
@@ -420,14 +479,13 @@ int main(int argc, char **argv)
     glutDisplayFunc(renderScene);
     glutReshapeFunc(changeSize);
     glutKeyboardFunc(keyboard);
+    glutSpecialFunc(processSpecialKeys);
 
     // Configurações do OpenGL
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
     glPolygonMode(GL_FRONT, GL_LINE);
 
-    // Carrega o modelo indicado no XML (aqui, "box.3d")
-    // loadModel("../../models/sphere.3d");
     for (const std::string &model : modelFiles)
     {
         printf("%s\n", model.c_str());
