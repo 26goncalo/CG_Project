@@ -25,12 +25,6 @@ void printError(const std::string &message)
     std::cerr << "Erro: " << message << "\n";
 }
 
-void printPrimitiveInfo(const std::string &primitive, const std::string &outputFile)
-{
-    std::cout << primitive << ":\n";
-    std::cout << "Arquivo de saída: " << outputFile << "\n";
-}
-
 // -----------------------------------BOX----------------------------------
 
 void createBox(int half, int divisions)
@@ -240,11 +234,23 @@ void createPlane(float length, int divisions)
     {
         for (int i = 0; i < divisions; ++i)
         {
+            // Índices para a face superior
             int v0 = offset + j * (divisions + 1) + i;
             int v1 = offset + j * (divisions + 1) + (i + 1);
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
             int v3 = offset + (j + 1) * (divisions + 1) + i;
+
+            // Adicionar face superior
             faces.push_back({v0, v1, v2, v3});
+
+            // Índices para a face inferior
+            int v4 = v3; // Vértice inferior 1
+            int v5 = v2; // Vértice inferior 2
+            int v6 = v1; // Vértice inferior 3
+            int v7 = v0; // Vértice inferior 4
+
+            // Adicionar face inferior
+            faces.push_back({v4, v5, v6, v7});
         }
     }
 }
@@ -293,6 +299,156 @@ void createSphere(float radius, int slices, int stacks)
     }
 }
 
+// -----------------------------------CONE----------------------------------
+void createCone(float bottomRadius, float height, int slices, int stacks)
+{
+    int offset;
+
+    // -----------------------------------
+    // LATERAL: gera a superfície lateral do cone
+    // Para cada nível (stack) a partir de 0 até stacks,
+    // o raio é interpolado linearmente de bottomRadius (na base, i=0)
+    // até 0 (no vértice, i=stacks).
+    offset = vertices.size();
+    for (int i = 0; i <= stacks; i++)
+    {
+        float t = (float)i / stacks;      // t varia de 0 (base) a 1 (vértice)
+        float r = bottomRadius * (1 - t); // raio diminui linearmente
+        float y = height * t;             // altura atual
+        for (int j = 0; j <= slices; j++)
+        {
+            float angle = j * 2.0f * M_PI / slices;
+            Vertex v;
+            v.x = r * sin(angle);
+            v.y = y;
+            v.z = r * cos(angle);
+            vertices.push_back(v);
+        }
+    }
+
+    // Gera as faces laterais como quads
+    for (int i = 0; i < stacks; i++)
+    {
+        for (int j = 0; j < slices; j++)
+        {
+            int first = offset + i * (slices + 1) + j;
+            int second = first + (slices + 1);
+            // A face é definida pelos vértices:
+            // (first, first+1, second+1, second)
+            faces.push_back({first, first + 1, second + 1, second});
+        }
+    }
+
+    // -----------------------------------
+    // BASE: gera o disco da base do cone (no plano XZ, y=0)
+    // Primeiro, adiciona o vértice central da base.
+    offset = vertices.size();
+    Vertex center;
+    center.x = 0;
+    center.y = 0; // Base no plano XZ
+    center.z = 0;
+    vertices.push_back(center);
+    int centerIndex = offset; // índice do vértice central
+
+    // Gera os vértices da borda da base
+    for (int j = 0; j <= slices; j++)
+    {
+        float angle = j * 2.0f * M_PI / slices;
+        Vertex v;
+        v.x = bottomRadius * cos(angle);
+        v.y = 0; // base no plano XZ
+        v.z = bottomRadius * sin(angle);
+        vertices.push_back(v);
+    }
+
+    // Como a estrutura Face espera 4 índices, armazenamos o triângulo duplicando o último vértice.
+    for (int j = 0; j < slices; j++)
+    {
+        int p0 = centerIndex;
+        int p1 = centerIndex + 1 + j;
+        int p2 = centerIndex + 1 + ((j + 1) % (slices + 1));
+        // Armazenamos o triângulo como uma "face" com o último vértice duplicado.
+        faces.push_back({p0, p1, p2, p2});
+    }
+}
+
+// -----------------------------------CYLINDER----------------------------------
+void createCylinder(float radius, float height, int slices)
+{
+    int offset;
+    float angle;
+    float halfHeight = height / 2.0f;
+
+    // 1. Superfície Lateral (entre y = -halfHeight e y = +halfHeight)
+    offset = vertices.size();
+    // Para fechar o círculo, usamos (slices+1) vértices para cada anel
+    for (int i = 0; i <= slices; i++) {
+        angle = i * 2.0f * M_PI / slices;
+        float x = radius * sin(angle);
+        float z = radius * cos(angle);
+        // Vértice da base (y = -halfHeight)
+        Vertex v;
+        v.x = x;
+        v.y = -halfHeight;
+        v.z = z;
+        vertices.push_back(v);
+        // Vértice do topo (y = +halfHeight)
+        v.y = halfHeight;
+        vertices.push_back(v);
+    }
+    // Cria as faces laterais: cada "fatia" gera um quad
+    for (int i = 0; i < slices; i++) {
+        int v0 = offset + 2 * i;           // base do slice i
+        int v1 = offset + 2 * (i + 1);       // base do slice i+1
+        int v2 = offset + 2 * (i + 1) + 1;   // topo do slice i+1
+        int v3 = offset + 2 * i + 1;         // topo do slice i
+        faces.push_back({ v0, v1, v2, v3 });
+    }
+
+    // 2. Disco Superior (tampa) - no plano y = +halfHeight
+    offset = vertices.size();
+    Vertex topCenter = { 0, halfHeight, 0 };
+    vertices.push_back(topCenter);
+    int topCenterIndex = offset;
+    for (int i = 0; i <= slices; i++) {
+        angle = i * 2.0f * M_PI / slices;
+        Vertex v;
+        v.x = radius * sin(angle);
+        v.y = halfHeight;
+        v.z = radius * cos(angle);
+        vertices.push_back(v);
+    }
+    for (int i = 0; i < slices; i++) {
+        int v1 = topCenterIndex + 1 + i;
+        int v2 = topCenterIndex + 1 + i + 1;
+        // Para triângulo, duplicamos o último índice
+        faces.push_back({ topCenterIndex, v1, v2, v2 });
+    }
+
+    // 3. Disco Inferior (base) - no plano y = -halfHeight
+    offset = vertices.size();
+    Vertex bottomCenter = { 0, -halfHeight, 0 };
+    vertices.push_back(bottomCenter);
+    int bottomCenterIndex = offset;
+    for (int i = 0; i <= slices; i++) {
+        angle = i * 2.0f * M_PI / slices;
+        Vertex v;
+        v.x = radius * sin(angle);
+        v.y = -halfHeight;
+        v.z = radius * cos(angle);
+        vertices.push_back(v);
+    }
+    // Cria os triângulos para o disco inferior.
+    // Inverte a ordem para que a normal aponte para baixo
+    for (int i = 0; i < slices; i++) {
+        int v1 = bottomCenterIndex + 1 + i;
+        int v2 = bottomCenterIndex + 1 + i + 1;
+        faces.push_back({ bottomCenterIndex, v2, v1, v1 });
+    }
+}
+
+
+// ---------------------------------------------------------------------------
 // Função para escrever num ficheiro .3d
 void writeFile(const std::string &outputFile)
 {
@@ -311,7 +467,6 @@ void writeFile(const std::string &outputFile)
         file << "f " << f.v0 << " " << f.v1 << " " << f.v2 << " " << f.v3 << "\n";
     }
     file.close();
-    std::cout << "Ficheiro '" << outputFile << "' criado com sucesso!\n";
 }
 
 int handleSphere(int argc, char *argv[])
@@ -326,8 +481,6 @@ int handleSphere(int argc, char *argv[])
     int stacks = std::stoi(argv[4]);
     std::string outputFile = argv[5];
 
-    printPrimitiveInfo("sphere", outputFile);
-    std::cout << "Raio: " << radius << ", Slices: " << slices << ", Stacks: " << stacks << "\n";
     // Limpar os vetores para evitar dados de primitivas anteriores
     vertices.clear();
     faces.clear();
@@ -347,9 +500,6 @@ int handlePlane(int argc, char *argv[])
     int length = std::stoi(argv[2]);
     int divisions = std::stoi(argv[3]);
     std::string outputFile = argv[4];
-
-    printPrimitiveInfo("plane", outputFile);
-    std::cout << "Length: " << length << ", Divisions: " << divisions << "\n";
 
     // Limpar os vetores para evitar dados de primitivas anteriores
     vertices.clear();
@@ -371,9 +521,6 @@ int handleBox(int argc, char *argv[])
     int length = std::stoi(argv[2]);
     int divisions = std::stoi(argv[3]);
     std::string outputFile = argv[4];
-
-    printPrimitiveInfo("box", outputFile);
-    std::cout << "Length: " << length << ", Divisions: " << divisions << "\n";
 
     vertices.clear();
     faces.clear();
@@ -399,8 +546,32 @@ int handleCone(int argc, char *argv[])
     int stacks = std::stoi(argv[5]);
     std::string outputFile = argv[6];
 
-    printPrimitiveInfo("cone", outputFile);
-    std::cout << "Radius: " << radius << ", Height: " << height << ", Slices: " << slices << ", Stacks: " << stacks << "\n";
+    vertices.clear();
+    faces.clear();
+
+    createCone(radius, height, slices, stacks);
+
+    writeFile(outputFile);
+    return 0;
+}
+
+int handleCylinder(int argc, char *argv[])
+{
+    if (argc != 6)
+    {
+        printError("Número de argumentos inválidos para 'cylinder'");
+        return -1;
+    }
+    int radius = std::stoi(argv[2]);
+    int height = std::stoi(argv[3]);
+    int slices = std::stoi(argv[4]);
+    std::string outputFile = argv[5];
+
+    vertices.clear();
+    faces.clear();
+
+    createCylinder(radius, height, slices);
+
     writeFile(outputFile);
     return 0;
 }
@@ -430,10 +601,20 @@ int main(int argc, char *argv[])
         if (handleSphere(argc, argv) == -1)
             return -1;
     }
+    else if (primitive == "cone")
+    {
+        if (handleCone(argc, argv) == -1)
+            return -1;
+    }
+    else if (primitive == "cylinder")
+    {
+        if (handleCylinder(argc, argv) == -1)
+            return -1;
+    }
     else
     {
         printError("Primitiva inválida");
-        std::cout << "    As primitivas válidas são 'plane', 'box', 'sphere' ou 'cone'\n";
+        std::cout << "    As primitivas válidas são 'plane', 'box', 'sphere', 'cone' ou 'cylinder'\n";
     }
 
     return 0;

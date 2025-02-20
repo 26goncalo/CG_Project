@@ -349,7 +349,6 @@ void drawModel(GLuint vbo, int vertexCount)
     glPopMatrix();
 }
 
-
 void renderScene(void)
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -377,10 +376,11 @@ void renderScene(void)
     glRotatef(rotationAngle, 0.0f, 1.0f, 0.0f);
     glRotatef(rotationAngleX, 1.0f, 0.0f, 0.0f);
 
-    for (size_t i = 0; i < modelVBOs.size(); i++) {
+    for (size_t i = 0; i < modelVBOs.size(); i++)
+    {
         drawModel(modelVBOs[i], modelVertexCounts[i]);
     }
-    
+
     glutSwapBuffers();
 }
 
