@@ -15,7 +15,7 @@ Este projeto é dividido em duas partes principais:
 
 ## Como Executar
 
-### 1. Gerando Novos Modelos (Generator)
+### 1. Gerar Novos Modelos (Generator)
 
 Navegue até a pasta do generator:
 
@@ -42,9 +42,9 @@ Parâmetros:
 - Os argumentos seguintes especificam os parâmetros da primitiva (por exemplo, 2 e 3 podem representar tamanho e subdivisões).
 - O último argumento é o nome do arquivo de saída (neste exemplo, box.3d).
 
-O modelo gerado será salvo na pasta `models/` (certifique-se de que o caminho de saída esteja correto no seu código).
+O modelo gerado será guardado na pasta `models/` (certifique-se de que o caminho de saída esteja correto no seu código).
 
-### 2. Visualizando os Modelos (Engine)
+### 2. Visualizar os Modelos (Engine)
 
 Navegue até a pasta de build da engine:
 
@@ -85,7 +85,7 @@ em cada respectiva pasta (generator ou engine/build).
 ### Configurações
 
 - Verifique se os caminhos definidos no código (por exemplo, para os arquivos XML e modelos) estão corretos.
-- Se houver problemas de linkagem ou compilação, certifique-se de que as bibliotecas OpenGL, GLUT e GLEW estão instaladas e corretamente configuradas no seu ambiente.
+- Se houver problemas de compilação, certifique-se de que as bibliotecas OpenGL, GLUT e GLEW estão instaladas e corretamente configuradas no seu ambiente.
 
 ### Modificações
 
