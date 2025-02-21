@@ -7,6 +7,8 @@ extern float posX;
 extern float posZ;
 extern float rotationAngle;
 extern float rotationAngleX;
+extern float viewerX;
+extern float viewerZ;
 
 void keyboard(unsigned char key, int x, int y)
 {
@@ -44,26 +46,22 @@ void keyboard(unsigned char key, int x, int y)
 
 void processSpecialKeys(int key, int xx, int yy)
 {
-    extern float camTheta;
-    extern float camPhi;
-    switch (key)
-    {
-    case GLUT_KEY_LEFT:
-        camTheta -= 0.1f;
-        break;
-    case GLUT_KEY_RIGHT:
-        camTheta += 0.1f;
-        break;
-    case GLUT_KEY_UP:
-        if (camPhi - 0.1f > 0)
-            camPhi -= 0.1f;
-        break;
-    case GLUT_KEY_DOWN:
-        if (camPhi + 0.1f < 3.14159f)
-            camPhi += 0.1f;
-        break;
-    default:
-        break;
+    float moveStep = 0.1f;
+    switch(key) {
+        case GLUT_KEY_UP: // move para a frente
+            viewerZ -= moveStep;
+            break;
+        case GLUT_KEY_DOWN: // move para trás
+            viewerZ += moveStep;
+            break;
+        case GLUT_KEY_LEFT: // move para a esquerda
+            viewerX -= moveStep;
+            break;
+        case GLUT_KEY_RIGHT: // move para a direita
+            viewerX += moveStep;
+            break;
+        default:
+            break;
     }
     extern void updateCameraPosition();
     updateCameraPosition();
