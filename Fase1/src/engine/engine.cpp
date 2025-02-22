@@ -49,7 +49,6 @@ int main(int argc, char **argv)
     // Carrega os modelos especificados no arquivo de configuração
     for (size_t i = 0; i < modelFiles.size(); i++)
     {
-        printf("Carregando modelo: %s\n", modelFiles[i].c_str());
         loadModel(modelFiles[i].c_str());
     }
 
