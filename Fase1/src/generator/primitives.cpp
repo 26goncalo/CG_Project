@@ -2,11 +2,6 @@
 #include <cmath>
 #include <vector>
 
-// Caso o M_PI não esteja definido
-#ifndef M_PI
-#define M_PI 3.14159265358979323846
-#endif
-
 // Definição dos vetores globais
 std::vector<Vertex> vertices;
 std::vector<Face> faces;

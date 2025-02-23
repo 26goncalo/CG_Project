@@ -6,7 +6,6 @@
 #include <string.h>
 #include <math.h>
 
-// Valores padrão (caso o XML não os atualize)
 int windowWidth = 800;
 int windowHeight = 600;
 float camFov = 60.0f, camNear = 1.0f, camFar = 100.0f;
