@@ -158,10 +158,10 @@ void createBox(int half, int divisions)
         for (int i = 0; i < divisions; ++i)
         {
             int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + (j + 1) * (divisions + 1) + i;
+            int v1 = offset + j * (divisions + 1) + (i + 1);
             int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + j * (divisions + 1) + (i + 1);
-            faces.push_back({v0, v3, v2, v1});
+            int v3 = offset + (j + 1) * (divisions + 1) + i;
+            faces.push_back({v0, v1, v2, v3});
         }
     }
 }
