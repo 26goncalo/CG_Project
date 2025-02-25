@@ -171,7 +171,6 @@ void createPlane(float length, int divisions)
 {
     float half = length / 2.0f;
     float step = length / divisions;
-    int offset = vertices.size();
 
     for (int j = 0; j <= divisions; ++j)
     {
@@ -189,10 +188,10 @@ void createPlane(float length, int divisions)
     {
         for (int i = 0; i < divisions; ++i)
         {
-            int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + j * (divisions + 1) + (i + 1);
-            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + (j + 1) * (divisions + 1) + i;
+            int v0 = j * (divisions + 1) + i;
+            int v1 = j * (divisions + 1) + (i + 1);
+            int v2 = (j + 1) * (divisions + 1) + (i + 1);
+            int v3 = (j + 1) * (divisions + 1) + i;
             faces.push_back({v0, v1, v2, v3});
             // Face inferior (duplicando o triângulo)
             faces.push_back({v3, v2, v1, v0});
