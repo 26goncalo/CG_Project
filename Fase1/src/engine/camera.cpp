@@ -2,8 +2,8 @@
 #include <math.h>
 
 float camRadius = 5.0f;
-float camTheta = 3.14159f / 4;
-float camPhi = 3.14159f / 4;
+float camTheta = M_PI/ 4;
+float camPhi = M_PI / 4;
 float camX, camY, camZ;
 float camPos[3] = {0.0f, 0.0f, 0.0f};
 float viewerX = 0.0f, viewerY = 0.0f, viewerZ = 0.0f;
