@@ -2,7 +2,6 @@
 #include <GL/glut.h>
 #include "camera.h"
 
-// Variáveis de transformação definidas em main.cpp
 extern float posX;
 extern float posZ;
 extern float rotationAngle;

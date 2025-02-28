@@ -100,6 +100,26 @@ int handleCylinder(int argc, char *argv[])
     return 0;
 }
 
+int handleTorus(int argc, char *argv[])
+{
+    if (argc != 7)
+    {
+        printError("Número de argumentos inválidos para 'cylinder'");
+        return -1;
+    }
+    int majorRadius = std::stoi(argv[2]);
+    int minorRadius = std::stoi(argv[3]);
+    int slices = std::stoi(argv[4]);
+    int stacks = std::stoi(argv[5]);
+    std::string outputFile = argv[6];
+
+    vertices.clear();
+    faces.clear();
+    createTorus(majorRadius, minorRadius, slices, stacks);
+    writeFile(outputFile);
+    return 0;
+}
+
 int main(int argc, char *argv[])
 {
     if (argc < 2)
@@ -135,10 +155,15 @@ int main(int argc, char *argv[])
         if (handleCylinder(argc, argv) == -1)
             return -1;
     }
+    else if (primitive == "torus")
+    {
+        if (handleTorus(argc, argv) == -1)
+            return -1;
+    }
     else
     {
         printError("Primitiva inválida");
-        std::cout << "    As primitivas válidas são 'plane', 'box', 'sphere', 'cone' ou 'cylinder'\n";
+        std::cout << "    As primitivas válidas são 'plane', 'box', 'sphere', 'cone', 'cylinder' ou 'donut'\n";
     }
     return 0;
 }

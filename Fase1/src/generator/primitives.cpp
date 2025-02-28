@@ -358,3 +358,37 @@ void createCylinder(float radius, float height, int slices)
         faces.push_back({bottomCenterIndex, v2, v1, v1});
     }
 }
+
+// -----------------------------------TORUS----------------------------------
+void createTorus(float majorRadius, float minorRadius, int slices, int stacks)
+{
+    int offset = vertices.size();
+    float betaStep = 2.0f * M_PI / stacks;
+    float alphaStep = 2.0f * M_PI / slices;
+
+    // Cria os vértices do torus
+    for (int i = 0; i <= stacks; ++i)
+    {
+        float beta = i * betaStep; // ângulo para o "tubo"
+        for (int j = 0; j <= slices; ++j)
+        {
+            float alpha = j * alphaStep; // ângulo para o círculo principal
+            Vertex v;
+            v.x = (majorRadius + minorRadius * cos(beta)) * cos(alpha);
+            v.y = (majorRadius + minorRadius * cos(beta)) * sin(alpha);
+            v.z = minorRadius * sin(beta);
+            vertices.push_back(v);
+        }
+    }
+
+    // Cria as faces
+    for (int i = 0; i < stacks; ++i)
+    {
+        for (int j = 0; j < slices; ++j)
+        {
+            int first = offset + i * (slices + 1) + j;
+            int second = first + (slices + 1);
+            faces.push_back({first, first + 1, second + 1, second});
+        }
+    }
+}
