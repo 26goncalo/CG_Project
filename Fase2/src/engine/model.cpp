@@ -12,7 +12,8 @@ using namespace std;
 
 // Vetores globais para armazenar os nomes dos modelos e os dados do VBO
 #ifdef __cplusplus
-vector<string> modelFiles;
+//  Vetor global para armazenar os modelos com as suas transformações
+vector<ModelData> globalModelData;
 vector<GLuint> modelVBOs;
 vector<int> modelVertexCounts;
 #endif
@@ -50,21 +51,19 @@ void addModelVertex(ModelData *model, float x, float y, float z)
     model->vertices[model->floatCount++] = z;
 }
 
-ModelData readModelFromFile(const char *filename)
+void readModelFromFile(ModelData *modelData)
 {
-    char filePath[256];
-    sprintf(filePath, "../../../models/%s", filename);
+    char filePath[512];
+    sprintf(filePath, "../../../models/%s", modelData->modelFile);
     FILE *f = fopen(filePath, "r");
     if (!f)
     {
-        fprintf(stderr, "Não foi possível abrir o arquivo %s\n", filename);
+        fprintf(stderr, "Não foi possível abrir o arquivo %s\n", modelData->modelFile);
         exit(1);
     }
 
     Vertex3d *fileVertices = NULL;
     int vertexCount = 0, vertexCapacity = 0;
-    ModelData modelData;
-    initModelData(&modelData);
 
     char line[256];
     while (fgets(line, sizeof(line), f))
@@ -107,23 +106,23 @@ ModelData readModelFromFile(const char *filename)
             if (count == 4)
             {
                 // Triangulação para quadriláteros
-                addModelVertex(&modelData, fileVertices[indices[0]].x,
+                addModelVertex(modelData, fileVertices[indices[0]].x,
                                fileVertices[indices[0]].y,
                                fileVertices[indices[0]].z);
-                addModelVertex(&modelData, fileVertices[indices[1]].x,
+                addModelVertex(modelData, fileVertices[indices[1]].x,
                                fileVertices[indices[1]].y,
                                fileVertices[indices[1]].z);
-                addModelVertex(&modelData, fileVertices[indices[3]].x,
+                addModelVertex(modelData, fileVertices[indices[3]].x,
                                fileVertices[indices[3]].y,
                                fileVertices[indices[3]].z);
 
-                addModelVertex(&modelData, fileVertices[indices[1]].x,
+                addModelVertex(modelData, fileVertices[indices[1]].x,
                                fileVertices[indices[1]].y,
                                fileVertices[indices[1]].z);
-                addModelVertex(&modelData, fileVertices[indices[2]].x,
+                addModelVertex(modelData, fileVertices[indices[2]].x,
                                fileVertices[indices[2]].y,
                                fileVertices[indices[2]].z);
-                addModelVertex(&modelData, fileVertices[indices[3]].x,
+                addModelVertex(modelData, fileVertices[indices[3]].x,
                                fileVertices[indices[3]].y,
                                fileVertices[indices[3]].z);
             }
@@ -131,15 +130,15 @@ ModelData readModelFromFile(const char *filename)
             {
                 for (int i = 1; i < count - 1; i++)
                 {
-                    addModelVertex(&modelData,
+                    addModelVertex(modelData,
                                    fileVertices[indices[0]].x,
                                    fileVertices[indices[0]].y,
                                    fileVertices[indices[0]].z);
-                    addModelVertex(&modelData,
+                    addModelVertex(modelData,
                                    fileVertices[indices[i]].x,
                                    fileVertices[indices[i]].y,
                                    fileVertices[indices[i]].z);
-                    addModelVertex(&modelData,
+                    addModelVertex(modelData,
                                    fileVertices[indices[i + 1]].x,
                                    fileVertices[indices[i + 1]].y,
                                    fileVertices[indices[i + 1]].z);
@@ -149,7 +148,6 @@ ModelData readModelFromFile(const char *filename)
     }
     fclose(f);
     free(fileVertices);
-    return modelData;
 }
 
 GLuint createModelVBO(ModelData modelData, int *vertexCountOut)
@@ -164,16 +162,21 @@ GLuint createModelVBO(ModelData modelData, int *vertexCountOut)
     return vbo;
 }
 
-void loadModel(const char *filename)
+void loadModel(ModelData model)
 {
-    ModelData model = readModelFromFile(filename);
+    readModelFromFile(&model);
     int vertexCount;
     GLuint vbo = createModelVBO(model, &vertexCount);
     modelVBOs.push_back(vbo);
     modelVertexCounts.push_back(vertexCount);
 }
 
-void addModelFile(const char *filename)
+void addModelFile(const char *filename, Transform transform)
 {
-    modelFiles.push_back(std::string(filename));
+    ModelData md;
+    initModelData(&md);
+    strncpy(md.modelFile, filename, 255);
+    md.modelFile[255] = '\0';
+    md.transform = transform;
+    globalModelData.push_back(md);
 }

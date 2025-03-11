@@ -6,6 +6,27 @@ extern "C"
 {
 #endif
 
+    #define MAX_TRANSFORMS 100
+
+    typedef struct
+    {
+        int count;
+        float values[MAX_TRANSFORMS][3]; // Cada transformação tem x, y, z
+    } TranslationList, ScaleList;
+
+    typedef struct
+    {
+        int count;
+        float values[MAX_TRANSFORMS][4]; // Cada rotação tem angle, x, y, z
+    } RotationList;
+
+    typedef struct
+    {
+        TranslationList translations;
+        RotationList rotations;
+        ScaleList scales;
+    } Transform;
+
     // Lê o arquivo de configuração XML e atualiza variáveis globais
     void parseConfigFile(const char *filename);
 

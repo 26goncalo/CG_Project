@@ -16,66 +16,90 @@ extern float camUp[3];
 
 
 // Função recursiva para fazer parsing dos grupos e das transformações
-void parseGroup(FILE *f) {
+void parseGroup(FILE *f, Transform *parentTransform)
+{
     char line[256];
-    while (fgets(line, sizeof(line), f)) {
+    Transform currentTransform = *parentTransform;
+    while (fgets(line, sizeof(line), f))
+    {
+        if (strstr(line, "<!--") != NULL)
+            continue;
         // Se encontrar um bloco de transformações
-        if (strstr(line, "<transform") != NULL) {
+        if (strstr(line, "<transform") != NULL)
+        {
             // Processa o conteúdo do bloco de transformações
-            while (fgets(line, sizeof(line), f)) {
+            while (fgets(line, sizeof(line), f))
+            {
+                if (strstr(line, "<!--") != NULL)
+                    continue;
                 if (strstr(line, "</transform>") != NULL)
                     break;
                 // Processa a tag <translate>
-                if (strstr(line, "<translate") != NULL) {
-                    float tx, ty, tz;
-                    if (sscanf(line, " <translate x=\"%f\" y=\"%f\" z=\"%f\"", &tx, &ty, &tz) == 3) {
-                        // Exemplo: addTranslation(tx, ty, tz);
-                        printf("Parsed translate: x=%f, y=%f, z=%f\n", tx, ty, tz);
-                    }
+                if (strstr(line, "<translate") != NULL && currentTransform.translations.count < MAX_TRANSFORMS)
+                {
+                    int idx = currentTransform.translations.count;
+                    sscanf(line, " <translate x=\"%f\" y=\"%f\" z=\"%f\"",
+                           &currentTransform.translations.values[idx][0],
+                           &currentTransform.translations.values[idx][1],
+                           &currentTransform.translations.values[idx][2]);
+                    currentTransform.translations.count++;
                 }
                 // Processa a tag <rotate>
-                if (strstr(line, "<rotate") != NULL) {
-                    float angle, rx, ry, rz;
-                    if (sscanf(line, " <rotate angle=\"%f\" x=\"%f\" y=\"%f\" z=\"%f\"", &angle, &rx, &ry, &rz) == 4) {
-                        // Exemplo: addRotation(angle, rx, ry, rz);
-                        printf("Parsed rotate: angle=%f, x=%f, y=%f, z=%f\n", angle, rx, ry, rz);
-                    }
+                if (strstr(line, "<rotate") != NULL && currentTransform.rotations.count < MAX_TRANSFORMS)
+                {
+                    int idx = currentTransform.rotations.count;
+                    sscanf(line, " <rotate angle=\"%f\" x=\"%f\" y=\"%f\" z=\"%f\"",
+                           &currentTransform.rotations.values[idx][0],
+                           &currentTransform.rotations.values[idx][1],
+                           &currentTransform.rotations.values[idx][2],
+                           &currentTransform.rotations.values[idx][3]);
+                    currentTransform.rotations.count++;
                 }
                 // Processa a tag <scale>
-                if (strstr(line, "<scale") != NULL) {
-                    float sx, sy, sz;
-                    if (sscanf(line, " <scale x=\"%f\" y=\"%f\" z=\"%f\"", &sx, &sy, &sz) == 3) {
-                        // Exemplo: addScale(sx, sy, sz);
-                        printf("Parsed scale: x=%f, y=%f, z=%f\n", sx, sy, sz);
-                    }
+                if (strstr(line, "<scale") != NULL && currentTransform.scales.count < MAX_TRANSFORMS)
+                {
+                    int idx = currentTransform.scales.count;
+                    sscanf(line, " <scale x=\"%f\" y=\"%f\" z=\"%f\"",
+                           &currentTransform.scales.values[idx][0],
+                           &currentTransform.scales.values[idx][1],
+                           &currentTransform.scales.values[idx][2]);
+                    currentTransform.scales.count++;
                 }
             }
         }
         // Se encontrar um bloco de modelos
-        else if (strstr(line, "<models") != NULL) {
+        else if (strstr(line, "<models") != NULL)
+        {
             // Processa o conteúdo do bloco de modelos
-            while (fgets(line, sizeof(line), f)) {
+            while (fgets(line, sizeof(line), f))
+            {
+                if (strstr(line, "<!--") != NULL)
+                    continue;
                 if (strstr(line, "</models>") != NULL)
                     break;
-                if (strstr(line, "<model") != NULL) {
+                if (strstr(line, "<model") != NULL)
+                {
                     char modelName[256];
-                    if (sscanf(line, " <model file=\"%255[^\"]\"", modelName) == 1) {
-                        addModelFile(modelName);
+                    if (sscanf(line, " <model file=\"%255[^\"]\"", modelName) == 1)
+                    {
+                        // Adiciona o modelo com a transformação acumulada
+                        addModelFile(modelName, currentTransform);
                     }
                 }
             }
         }
         // Se encontrar um subgrupo, processa-o recursivamente
-        else if (strstr(line, "<group") != NULL) {
-            parseGroup(f);
+        else if (strstr(line, "<group") != NULL)
+        {
+            parseGroup(f, &currentTransform);
         }
         // Se encontrar o fim do grupo, retorna
-        else if (strstr(line, "</group>") != NULL) {
+        else if (strstr(line, "</group>") != NULL)
+        {
             return;
         }
     }
 }
-
 
 // Função que lê o arquivo XML e atualiza as variáveis globais
 void parseConfigFile(const char *filename)
@@ -155,7 +179,12 @@ void parseConfigFile(const char *filename)
         // Se encontrar um grupo, chama a função recursiva para fazer parsing do grupo
         else if (strstr(line, "<group") != NULL)
         {
-            parseGroup(f);
+            Transform rootTransform = {
+                {0, {{0}}}, // Translates: vazio
+                {0, {{0}}}, // Rotates: vazio
+                {0, {{1}}}  // Scales: identidade
+            };
+            parseGroup(f, &rootTransform);
         }
     }
     fclose(f);

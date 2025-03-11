@@ -47,9 +47,9 @@ int main(int argc, char **argv)
     glPolygonMode(GL_FRONT, GL_LINE);
 
     // Carrega os modelos especificados no arquivo de configuração
-    for (size_t i = 0; i < modelFiles.size(); i++)
+    for (size_t i = 0; i < globalModelData.size(); i++)
     {
-        loadModel(modelFiles[i].c_str());
+        loadModel(globalModelData[i]);
     }
 
     glutMainLoop();

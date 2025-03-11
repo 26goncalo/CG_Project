@@ -7,6 +7,8 @@ extern "C"
 #endif
 
 #include <GL/glew.h>
+#include <config.h>
+
 
     // Estrutura para armazenar dados do modelo
     typedef struct
@@ -14,14 +16,16 @@ extern "C"
         float *vertices; // Array de floats (3 por vértice)
         int floatCount;  // Total de floats armazenados
         int capacity;    // Capacidade atual do array
+        char modelFile[256];
+        Transform transform;
     } ModelData;
 
     void initModelData(ModelData *model);
     void addModelVertex(ModelData *model, float x, float y, float z);
-    ModelData readModelFromFile(const char *filename);
+    void readModelFromFile(ModelData *modelData);
     GLuint createModelVBO(ModelData modelData, int *vertexCountOut);
-    void loadModel(const char *filename);
-    void addModelFile(const char *filename); // Para adicionar o nome do modelo
+    void loadModel(ModelData model);
+    void addModelFile(const char *filename, Transform transform);
 
 #ifdef __cplusplus
 }
@@ -31,7 +35,7 @@ extern "C"
 #ifdef __cplusplus
 #include <vector>
 #include <string>
-extern std::vector<std::string> modelFiles;
+extern std::vector<ModelData> globalModelData;
 extern std::vector<GLuint> modelVBOs;
 extern std::vector<int> modelVertexCounts;
 #endif
