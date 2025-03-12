@@ -365,7 +365,6 @@ void createTorus(float majorRadius, float minorRadius, int slices, int stacks)
     int offset = vertices.size();
     float betaStep = 2.0f * M_PI / stacks;
     float alphaStep = 2.0f * M_PI / slices;
-
     // Cria os vértices do torus
     for (int i = 0; i <= stacks; ++i)
     {

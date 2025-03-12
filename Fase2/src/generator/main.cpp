@@ -107,8 +107,8 @@ int handleTorus(int argc, char *argv[])
         printError("Número de argumentos inválidos para 'cylinder'");
         return -1;
     }
-    int majorRadius = std::stoi(argv[2]);
-    int minorRadius = std::stoi(argv[3]);
+    float majorRadius = std::stof(argv[2]);
+    float minorRadius = std::stof(argv[3]);
     int slices = std::stoi(argv[4]);
     int stacks = std::stoi(argv[5]);
     std::string outputFile = argv[6];

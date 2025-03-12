@@ -1,4 +1,4 @@
-# Install script for directory: /home/nunoribeiro/Desktop/Computer_Graphics_Project/Fase2/src/engine
+# Install script for directory: /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +50,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/nunoribeiro/Desktop/Computer_Graphics_Project/Fase2/src/engine/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
