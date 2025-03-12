@@ -2,6 +2,7 @@
 #include "camera.h"
 #include "model.h"
 #include "config.h"
+#include "input.h"
 #include <GL/glut.h>
 #include <GL/glu.h>
 
@@ -15,13 +16,12 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform)
 {
     glPushMatrix();
 
-    // Aplica transformações na ordem inversa (OpenGL usa ordem pilha)
-    // 1. Escala
-    for (int i = 0; i < transform.scales.count; i++)
+    // 1. Translação
+    for (int i = 0; i < transform.translations.count; i++)
     {
-        glScalef(transform.scales.values[i][0],
-                 transform.scales.values[i][1],
-                 transform.scales.values[i][2]);
+        glTranslatef(transform.translations.values[i][0],
+                     transform.translations.values[i][1],
+                     transform.translations.values[i][2]);
     }
 
     // 2. Rotação (ângulo em graus, eixo XYZ)
@@ -33,12 +33,12 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform)
                   transform.rotations.values[i][3]); // Z
     }
 
-    // 3. Translação
-    for (int i = 0; i < transform.translations.count; i++)
+    // 3. Escala
+    for (int i = 0; i < transform.scales.count; i++)
     {
-        glTranslatef(transform.translations.values[i][0],
-                     transform.translations.values[i][1],
-                     transform.translations.values[i][2]);
+        glScalef(transform.scales.values[i][0],
+                 transform.scales.values[i][1],
+                 transform.scales.values[i][2]);
     }
 
     // Desenha o modelo
@@ -60,20 +60,23 @@ void renderScene(void)
               camLookAt[0], camLookAt[1], camLookAt[2],
               camUp[0], camUp[1], camUp[2]);
 
+    // Aplica a escala global
+    glScalef(scaleFactor, scaleFactor, scaleFactor);
+
     // Desenha os eixos
     glBegin(GL_LINES);
     // Eixo X (vermelho)
     glColor3f(1.0f, 0.0f, 0.0f);
-    glVertex3f(-100.0f, 0.0f, 0.0f);
-    glVertex3f(100.0f, 0.0f, 0.0f);
+    glVertex3f(-10000.0f, 0.0f, 0.0f);
+    glVertex3f(10000.0f, 0.0f, 0.0f);
     // Eixo Y (verde)
     glColor3f(0.0f, 1.0f, 0.0f);
-    glVertex3f(0.0f, -100.0f, 0.0f);
-    glVertex3f(0.0f, 100.0f, 0.0f);
+    glVertex3f(0.0f, -10000.0f, 0.0f);
+    glVertex3f(0.0f, 10000.0f, 0.0f);
     // Eixo Z (azul)
     glColor3f(0.0f, 0.0f, 1.0f);
-    glVertex3f(0.0f, 0.0f, -100.0f);
-    glVertex3f(0.0f, 0.0f, 100.0f);
+    glVertex3f(0.0f, 0.0f, -10000.0f);
+    glVertex3f(0.0f, 0.0f, 10000.0f);
     glEnd();
 
     // Aplica transformações na figura

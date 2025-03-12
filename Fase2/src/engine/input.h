@@ -5,6 +5,7 @@
 extern "C"
 {
 #endif
+    extern float scaleFactor;
 
     // Funções de tratamento de entrada
     void keyboard(unsigned char key, int x, int y);
