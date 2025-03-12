@@ -8,6 +8,15 @@ extern "C"
 
     #define MAX_TRANSFORMS 100
 
+    enum TransformType {
+        TRANS_TRANSLATE,
+        TRANS_ROTATE,
+        TRANS_SCALE
+    };
+    extern TransformType transformOrder[MAX_TRANSFORMS];
+    extern int transformOrderCount;
+    
+
     typedef struct
     {
         int count;

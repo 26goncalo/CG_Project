@@ -12,33 +12,44 @@ extern float posZ;
 extern float rotationAngle;
 extern float rotationAngleX;
 
-void drawModel(GLuint vbo, int vertexCount, Transform transform)
+void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount, TransformType transformOrder[MAX_TRANSFORMS])
 {
     glPushMatrix();
 
-    // 1. Translação
-    for (int i = 0; i < transform.translations.count; i++)
+    int tIdx = 0, rIdx = 0, sIdx = 0;
+    for (int i = 0; i < transformOrderCount; i++)
     {
-        glTranslatef(transform.translations.values[i][0],
-                     transform.translations.values[i][1],
-                     transform.translations.values[i][2]);
-    }
-
-    // 2. Rotação (ângulo em graus, eixo XYZ)
-    for (int i = 0; i < transform.rotations.count; i++)
-    {
-        glRotatef(transform.rotations.values[i][0],  // Ângulo
-                  transform.rotations.values[i][1],  // X
-                  transform.rotations.values[i][2],  // Y
-                  transform.rotations.values[i][3]); // Z
-    }
-
-    // 3. Escala
-    for (int i = 0; i < transform.scales.count; i++)
-    {
-        glScalef(transform.scales.values[i][0],
-                 transform.scales.values[i][1],
-                 transform.scales.values[i][2]);
+        switch(transformOrder[i])
+        {   
+            case TRANS_TRANSLATE:
+                if (tIdx < transform.translations.count)
+                {
+                    glTranslatef(transform.translations.values[tIdx][0],
+                                 transform.translations.values[tIdx][1],
+                                 transform.translations.values[tIdx][2]);
+                    tIdx++;
+                }
+                break;
+            case TRANS_ROTATE:
+                if (rIdx < transform.rotations.count)
+                {
+                    glRotatef(transform.rotations.values[rIdx][0],
+                              transform.rotations.values[rIdx][1],
+                              transform.rotations.values[rIdx][2],
+                              transform.rotations.values[rIdx][3]);
+                    rIdx++;
+                }
+                break;
+            case TRANS_SCALE:
+                if (sIdx < transform.scales.count)
+                {
+                    glScalef(transform.scales.values[sIdx][0],
+                             transform.scales.values[sIdx][1],
+                             transform.scales.values[sIdx][2]);
+                    sIdx++;
+                }
+                break;
+        }
     }
 
     // Desenha o modelo
@@ -50,6 +61,7 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform)
 
     glPopMatrix();
 }
+
 
 void renderScene(void)
 {
@@ -88,7 +100,7 @@ void renderScene(void)
     glColor3f(1.0f, 1.0f, 1.0f);
     for (size_t i = 0; i < modelVBOs.size(); i++)
     {
-        drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform);
+        drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, globalModelData[i].transformOrderCount, globalModelData[i].transformOrder);
     }
 
     glutSwapBuffers();

@@ -18,6 +18,8 @@ extern "C"
         int capacity;    // Capacidade atual do array
         char modelFile[256];
         Transform transform;
+        TransformType transformOrder[MAX_TRANSFORMS]; // Ordem das transformações
+        int transformOrderCount; 
     } ModelData;
 
     void initModelData(ModelData *model);
@@ -25,7 +27,7 @@ extern "C"
     void readModelFromFile(ModelData *modelData);
     GLuint createModelVBO(ModelData modelData, int *vertexCountOut);
     void loadModel(ModelData model);
-    void addModelFile(const char *filename, Transform transform);
+    void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount);
 
 #ifdef __cplusplus
 }

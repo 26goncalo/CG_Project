@@ -171,12 +171,16 @@ void loadModel(ModelData model)
     modelVertexCounts.push_back(vertexCount);
 }
 
-void addModelFile(const char *filename, Transform transform)
+void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount)
 {
     ModelData md;
     initModelData(&md);
     strncpy(md.modelFile, filename, 255);
     md.modelFile[255] = '\0';
     md.transform = transform;
+    md.transformOrderCount = transformOrderCount;
+    for (int i = 0; i < transformOrderCount; i++) {
+        md.transformOrder[i] = transformOrder[i];
+    }
     globalModelData.push_back(md);
 }

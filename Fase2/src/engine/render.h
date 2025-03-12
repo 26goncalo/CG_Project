@@ -2,16 +2,16 @@
 #define RENDER_H
 
 #ifdef __cplusplus
+#include <model.h>
 extern "C"
 {
 #endif
 
 #include <GL/glew.h>
-
     // Funções de renderização
     void renderScene(void);
     void changeSize(int w, int h);
-    void drawModel(GLuint vbo, int vertexCount);
+    void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount, TransformType transformOrder[MAX_TRANSFORMS]);
 
 #ifdef __cplusplus
 }

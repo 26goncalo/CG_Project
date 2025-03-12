@@ -20,7 +20,7 @@
         <!-- Mercúrio -->
         <group>
             <transform>
-              <translate x="2.236" y="0" z="2" />
+              <translate x="1.118" y="0" z="1" />
               <scale x="0.07" y="0.07" z="0.07" />
             </transform>
             <models>
@@ -41,7 +41,7 @@
         <group>
             <transform>
                 <!-- 4 -->
-              <translate x="-2.0" y="0" z="3.4641" />
+              <translate x="-1" y="0" z="1.73205" />
               <scale x="0.17" y="0.17" z="0.17" />
             </transform>
             <models>
@@ -62,7 +62,7 @@
         <group>
             <transform>
                 <!-- 5 -->
-              <translate x="-3" y="0" z="-4" />
+              <translate x="-1.5" y="0" z="-2" />
               <scale x="0.18" y="0.18" z="0.18" />
             </transform>
             <models>
@@ -83,7 +83,7 @@
         <group>
             <transform>
                 <!-- 6 -->
-              <translate x="5" y="0" z="3.3166" />
+              <translate x="2.5" y="0" z="1.6583" />
               <scale x="0.1" y="0.1" z="0.1" />
             </transform>
             <models>
@@ -104,7 +104,7 @@
         <group>
             <transform>
                 <!-- 8 -->
-              <translate x="6.13" y="0" z="-5.1403" />
+              <translate x="3.065" y="0" z="-2.57015" />
               <scale x="0.47" y="0.47" z="0.47" />
             </transform>
             <models>
@@ -125,7 +125,7 @@
         <group>
             <transform>
                 <!-- 10 -->
-              <translate x="1.74" y="0" z="9.8475" />
+              <translate x="0.87" y="0" z="-4.92375" />
               <scale x="0.42" y="0.42" z="0.42" />
             </transform>
             <models>
@@ -146,7 +146,7 @@
         <group>
             <transform>
                 <!-- 12 -->
-              <translate x="-6.0" y="0" z="-10.3923" />
+              <translate x="-3.0" y="0" z="-5.195" />
               <scale x="0.23" y="0.23" z="0.23" />
             </transform>
             <models>
@@ -167,7 +167,7 @@
         <group>
             <transform>
                 <!-- 15 -->
-              <translate x="9" y="0" z="12" />
+              <translate x="4.5" y="0" z="6" />
               <scale x="0.22" y="0.22" z="0.22" />
             </transform>
             <models>
@@ -177,7 +177,7 @@
         <group>
             <transform>
                 <rotate angle="90" x="1" y="0" z="0" />
-                <scale x="7.5" y="7.5" z="7.5" />
+                <scale x="7.5" y="7.5" z="7." />
             </transform>
             <models>
               <model file="torus.3d" />

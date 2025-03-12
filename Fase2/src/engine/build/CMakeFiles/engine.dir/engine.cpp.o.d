@@ -130,4 +130,5 @@ CMakeFiles/engine.dir/engine.cpp.o: \
  /usr/include/c++/13/bits/charconv.h \
  /usr/include/c++/13/bits/basic_string.tcc \
  /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/render.h \
+ /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/model.h \
  /usr/include/GL/glut.h /usr/include/GL/freeglut_std.h

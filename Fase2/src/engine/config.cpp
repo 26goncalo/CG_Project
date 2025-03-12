@@ -14,15 +14,18 @@ extern float camPos[3];
 extern float camLookAt[3];
 extern float camUp[3];
 
-
 // Função recursiva para fazer parsing dos grupos e das transformações
-void parseGroup(FILE *f, Transform *parentTransform)
+void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount)
 {
     char line[256];
     Transform currentTransform = *parentTransform;
     while (fgets(line, sizeof(line), f))
     {
-        if (strstr(line, "<!--") != NULL)
+        char *comment = strstr(line, "<!--");
+        if (comment != NULL)
+            *comment = '\0';
+        // Se a linha ficar vazia ou só com espaços, ignora-a
+        if (strlen(line) == 0 || strspn(line, " \t\n") == strlen(line))
             continue;
         // Se encontrar um bloco de transformações
         if (strstr(line, "<transform") != NULL)
@@ -30,7 +33,10 @@ void parseGroup(FILE *f, Transform *parentTransform)
             // Processa o conteúdo do bloco de transformações
             while (fgets(line, sizeof(line), f))
             {
-                if (strstr(line, "<!--") != NULL)
+                comment = strstr(line, "<!--");
+                if (comment != NULL)
+                    *comment = '\0';
+                if (strlen(line) == 0 || strspn(line, " \t\n") == strlen(line))
                     continue;
                 if (strstr(line, "</transform>") != NULL)
                     break;
@@ -38,32 +44,35 @@ void parseGroup(FILE *f, Transform *parentTransform)
                 if (strstr(line, "<translate") != NULL && currentTransform.translations.count < MAX_TRANSFORMS)
                 {
                     int idx = currentTransform.translations.count;
-                    sscanf(line, " <translate x=\"%f\" y=\"%f\" z=\"%f\"",
+                    sscanf(line, " <translate x = \"%f\" y = \"%f\" z = \"%f\"",
                            &currentTransform.translations.values[idx][0],
                            &currentTransform.translations.values[idx][1],
                            &currentTransform.translations.values[idx][2]);
                     currentTransform.translations.count++;
+                    transformOrder[transformOrderCount++] = TRANS_TRANSLATE;
                 }
                 // Processa a tag <rotate>
                 if (strstr(line, "<rotate") != NULL && currentTransform.rotations.count < MAX_TRANSFORMS)
                 {
                     int idx = currentTransform.rotations.count;
-                    sscanf(line, " <rotate angle=\"%f\" x=\"%f\" y=\"%f\" z=\"%f\"",
+                    sscanf(line, " <rotate angle = \"%f\" x = \"%f\" y = \"%f\" z = \"%f\"",
                            &currentTransform.rotations.values[idx][0],
                            &currentTransform.rotations.values[idx][1],
                            &currentTransform.rotations.values[idx][2],
                            &currentTransform.rotations.values[idx][3]);
                     currentTransform.rotations.count++;
+                    transformOrder[transformOrderCount++] = TRANS_ROTATE;
                 }
                 // Processa a tag <scale>
                 if (strstr(line, "<scale") != NULL && currentTransform.scales.count < MAX_TRANSFORMS)
                 {
                     int idx = currentTransform.scales.count;
-                    sscanf(line, " <scale x=\"%f\" y=\"%f\" z=\"%f\"",
+                    sscanf(line, " <scale x = \"%f\" y = \"%f\" z = \"%f\"",
                            &currentTransform.scales.values[idx][0],
                            &currentTransform.scales.values[idx][1],
                            &currentTransform.scales.values[idx][2]);
                     currentTransform.scales.count++;
+                    transformOrder[transformOrderCount++] = TRANS_SCALE;
                 }
             }
         }
@@ -73,17 +82,20 @@ void parseGroup(FILE *f, Transform *parentTransform)
             // Processa o conteúdo do bloco de modelos
             while (fgets(line, sizeof(line), f))
             {
-                if (strstr(line, "<!--") != NULL)
+                comment = strstr(line, "<!--");
+                if (comment != NULL)
+                    *comment = '\0';
+                if (strlen(line) == 0 || strspn(line, " \t\n") == strlen(line))
                     continue;
                 if (strstr(line, "</models>") != NULL)
                     break;
                 if (strstr(line, "<model") != NULL)
                 {
                     char modelName[256];
-                    if (sscanf(line, " <model file=\"%255[^\"]\"", modelName) == 1)
+                    if (sscanf(line, " <model file = \"%255[^\"]\"", modelName) == 1)
                     {
                         // Adiciona o modelo com a transformação acumulada
-                        addModelFile(modelName, currentTransform);
+                        addModelFile(modelName, currentTransform, transformOrder, transformOrderCount);
                     }
                 }
             }
@@ -91,7 +103,7 @@ void parseGroup(FILE *f, Transform *parentTransform)
         // Se encontrar um subgrupo, processa-o recursivamente
         else if (strstr(line, "<group") != NULL)
         {
-            parseGroup(f, &currentTransform);
+            parseGroup(f, &currentTransform, transformOrder, transformOrderCount);
         }
         // Se encontrar o fim do grupo, retorna
         else if (strstr(line, "</group>") != NULL)
@@ -115,11 +127,19 @@ void parseConfigFile(const char *filename)
     char line[256];
     while (fgets(line, sizeof(line), f))
     {
+        // Remove comentário inline, se existir
+        char *comment = strstr(line, "<!--");
+        if (comment != NULL)
+            *comment = '\0';
+
+        // Se a linha for vazia ou conter só espaços, ignora-a
+        if (strlen(line) == 0 || strspn(line, " \t\n") == strlen(line))
+            continue;
         // Tag <window>
         if (strstr(line, "<window") != NULL)
         {
             int w, h;
-            if (sscanf(line, " <window width=\"%d\" height=\"%d\"", &w, &h) == 2)
+            if (sscanf(line, " <window width = \"%d\" height = \"%d\"", &w, &h) == 2)
             {
                 windowWidth = w;
                 windowHeight = h;
@@ -129,7 +149,7 @@ void parseConfigFile(const char *filename)
         else if (strstr(line, "<position") != NULL)
         {
             float x, y, z;
-            if (sscanf(line, " <position x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3)
+            if (sscanf(line, " <position x = \"%f\" y = \"%f\" z = \"%f\"", &x, &y, &z) == 3)
             {
                 camPos[0] = x;
                 camPos[1] = y;
@@ -147,7 +167,7 @@ void parseConfigFile(const char *filename)
         else if (strstr(line, "<lookAt") != NULL)
         {
             float x, y, z;
-            if (sscanf(line, " <lookAt x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3)
+            if (sscanf(line, " <lookAt x = \"%f\" y = \"%f\" z = \"%f\"", &x, &y, &z) == 3)
             {
                 camLookAt[0] = x;
                 camLookAt[1] = y;
@@ -158,7 +178,7 @@ void parseConfigFile(const char *filename)
         else if (strstr(line, "<up") != NULL)
         {
             float x, y, z;
-            if (sscanf(line, " <up x=\"%f\" y=\"%f\" z=\"%f\"", &x, &y, &z) == 3)
+            if (sscanf(line, " <up x = \"%f\" y = \"%f\" z = \"%f\"", &x, &y, &z) == 3)
             {
                 camUp[0] = x;
                 camUp[1] = y;
@@ -169,7 +189,7 @@ void parseConfigFile(const char *filename)
         else if (strstr(line, "<projection") != NULL)
         {
             float fov, near, far;
-            if (sscanf(line, " <projection fov=\"%f\" near=\"%f\" far=\"%f\"", &fov, &near, &far) == 3)
+            if (sscanf(line, " <projection fov = \"%f\" near = \"%f\" far = \"%f\"", &fov, &near, &far) == 3)
             {
                 camFov = fov;
                 camNear = near;
@@ -184,7 +204,9 @@ void parseConfigFile(const char *filename)
                 {0, {{0}}}, // Rotates: vazio
                 {0, {{1}}}  // Scales: identidade
             };
-            parseGroup(f, &rootTransform);
+            TransformType transformOrder[MAX_TRANSFORMS];
+            int transformOrderCount = 0;
+            parseGroup(f, &rootTransform, transformOrder, transformOrderCount);
         }
     }
     fclose(f);
