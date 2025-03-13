@@ -1,7 +1,6 @@
 #include "camera.h"
 #include <math.h>
 
-float camRadius = 5.0f;
 float camTheta = M_PI/ 4;
 float camPhi = M_PI / 4;
 float camX, camY, camZ;

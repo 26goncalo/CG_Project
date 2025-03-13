@@ -43,6 +43,7 @@ extern "C"
     extern int windowWidth;
     extern int windowHeight;
     extern float camFov, camNear, camFar;
+    extern float camRadius;
 
 #ifdef __cplusplus
 }

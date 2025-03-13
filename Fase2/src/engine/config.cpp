@@ -9,6 +9,7 @@
 int windowWidth = 800;
 int windowHeight = 600;
 float camFov = 60.0f, camNear = 1.0f, camFar = 100.0f;
+float camRadius;
 
 extern float camPos[3];
 extern float camLookAt[3];
@@ -154,6 +155,9 @@ void parseConfigFile(const char *filename)
                 camPos[0] = x;
                 camPos[1] = y;
                 camPos[2] = z;
+                camRadius = sqrt( (camPos[0]) * (camPos[0]) +
+                      (camPos[1]) * (camPos[1]) +
+                      (camPos[2]) * (camPos[2]) );
                 // Calcula coordenadas esféricas para a câmera
                 float r = sqrt(x * x + y * y + z * z);
                 if (r > 0)
