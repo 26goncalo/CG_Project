@@ -171,7 +171,7 @@ void loadModel(ModelData model)
     modelVertexCounts.push_back(vertexCount);
 }
 
-void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount)
+void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount, float colors[3])
 {
     ModelData md;
     initModelData(&md);
@@ -182,5 +182,8 @@ void addModelFile(const char *filename, Transform transform, TransformType trans
     for (int i = 0; i < transformOrderCount; i++) {
         md.transformOrder[i] = transformOrder[i];
     }
+    md.color[0] = colors[0];
+    md.color[1] = colors[1];
+    md.color[2] = colors[2];
     globalModelData.push_back(md);
 }

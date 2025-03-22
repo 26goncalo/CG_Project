@@ -34,7 +34,11 @@ int main(int argc, char **argv)
     glutCreateWindow("CG Engine");
 
     glewInit();
-
+    // Carrega os modelos especificados no arquivo de configuração
+    for (size_t i = 0; i < globalModelData.size(); i++)
+    {
+        loadModel(globalModelData[i]);
+    }
     // Registra callbacks do GLUT
     glutDisplayFunc(renderScene);
     glutReshapeFunc(changeSize);
@@ -45,12 +49,6 @@ int main(int argc, char **argv)
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
     glPolygonMode(GL_FRONT, GL_LINE);
-
-    // Carrega os modelos especificados no arquivo de configuração
-    for (size_t i = 0; i < globalModelData.size(); i++)
-    {
-        loadModel(globalModelData[i]);
-    }
 
     glutMainLoop();
     return 0;

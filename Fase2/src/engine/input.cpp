@@ -11,9 +11,10 @@ extern float viewerZ;
 
 float scaleFactor = 1.0f; // Valor inicial (sem escala)
 
+int fillMode = 0;  // 0 (GL_LINE), 1 (GL_FILL)
+
 void keyboard(unsigned char key, int x, int y)
 {
-
     switch (key)
     {
     case 'w':
@@ -45,6 +46,15 @@ void keyboard(unsigned char key, int x, int y)
         break;
     case '-': // Zoom Out (diminui escala)
         scaleFactor *= 0.99f;
+        break;
+    case 'p':  // Altera entre wireframe e preenchido
+        if (fillMode == 0) {
+            fillMode = 1;  // (GL_FILL)
+            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);  // Ativa o preenchimento
+        } else {
+            fillMode = 0;  // (GL_LINE)
+            glPolygonMode(GL_FRONT, GL_LINE);  // Ativa o wireframe
+        }
         break;
     default:
         break;

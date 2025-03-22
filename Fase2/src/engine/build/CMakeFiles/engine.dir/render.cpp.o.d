@@ -131,4 +131,12 @@ CMakeFiles/engine.dir/render.cpp.o: \
  /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/config.h \
  /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/input.h \
  /usr/include/GL/glut.h /usr/include/GL/freeglut_std.h \
- /usr/include/c++/13/stdlib.h
+ /usr/include/c++/13/stdlib.h /usr/include/unistd.h \
+ /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
+ /usr/include/x86_64-linux-gnu/bits/environments.h \
+ /usr/include/x86_64-linux-gnu/bits/confname.h \
+ /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
+ /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
+ /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
+ /usr/include/linux/close_range.h /usr/include/string.h \
+ /usr/include/strings.h

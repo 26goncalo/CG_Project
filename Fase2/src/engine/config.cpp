@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <time.h>
+#include <float.h>
 
 int windowWidth = 800;
 int windowHeight = 600;
@@ -20,6 +22,7 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
 {
     char line[256];
     Transform currentTransform = *parentTransform;
+    float color[3] = {1.0f, 1.0f, 1.0f};
     while (fgets(line, sizeof(line), f))
     {
         char *comment = strstr(line, "<!--");
@@ -96,9 +99,17 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                     if (sscanf(line, " <model file = \"%255[^\"]\"", modelName) == 1)
                     {
                         // Adiciona o modelo com a transformação acumulada
-                        addModelFile(modelName, currentTransform, transformOrder, transformOrderCount);
+                        addModelFile(modelName, currentTransform, transformOrder, transformOrderCount, color);
                     }
                 }
+            }
+        }
+        // Se encontrar a tag <color>, processa-a
+        else if (strstr(line, "<color") != NULL)
+        {
+            if (sscanf(line, " <color r = \"%f\" g = \"%f\" b = \"%f\"",
+                       &color[0], &color[1], &color[2]) == 3)
+            {
             }
         }
         // Se encontrar um subgrupo, processa-o recursivamente
@@ -213,5 +224,145 @@ void parseConfigFile(const char *filename)
             parseGroup(f, &rootTransform, transformOrder, transformOrderCount);
         }
     }
+    // if(strstr(filename, "urban.xml")!=NULL){
+    //     Transform rootTransform = {
+    //         {0, {{0}}}, // Translates: vazio
+    //         {0, {{0}}}, // Rotates: vazio
+    //         {0, {{1}}}  // Scales: identidade
+    //     };
+    //     TransformType transformOrder[MAX_TRANSFORMS];
+    //     int transformOrderCount = 0;
+    //     createTree(&rootTransform, transformOrder, transformOrderCount);
+    // }
     fclose(f);
 }
+
+
+
+// void createTree(Transform *parentTransform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount) {
+//     char line[] =
+//         "<group>\n"
+//         "  <transform>\n"
+//         "    <translate x=\"%f\" y=\"2\" z=\"%f\"/>\n"   //'x' e 'z' vão ser aleatórios
+//         "    <scale x=\"0.5\" y=\"2\" z=\"0.5\" />\n"
+//         "  </transform>\n"
+//         "  <models>\n"
+//         "    <model file=\"cylinder.3d\" />\n"
+//         "  </models>\n"
+//         "</group>\n"
+//         "<group>\n"
+//         "  <transform>\n"
+//         "    <translate x=\"%f\" y=\"4\" z=\"%f\"/>\n"   //'x' e 'z' vão ser aleatórios
+//         "    <scale x=\"1.5\" y=\"1.5\" z=\"1.5\" />\n"
+//         "  </transform>\n"
+//         "  <models>\n"
+//         "    <model file=\"sphere.3d\" />\n"
+//         "  </models>\n"
+//         "</group>";
+
+//     Transform currentTransform = *parentTransform;
+//     srand(time(NULL)); // Seed para números aleatórios
+//     int numTrees = 50 + rand() % 150; // Gera entre 50 e 199 árvores
+
+//     for(int i = 0; i<numTrees; i++){
+//         // Gerar posição aleatória X e Z no intervalo [-48, 48]
+//         float x = (rand() % 97) - 48; 
+//         float z = (rand() % 97) - 48;
+
+//         // Criar um buffer para armazenar a árvore formatada com valores aleatórios
+//         char treeBuffer[1024];
+//         snprintf(treeBuffer, sizeof(treeBuffer), line, x, z, x, z);
+//         // Processar a árvore gerada
+//         char *ptr = treeBuffer; // Reinicia o ponteiro para processar cada nova árvore
+//         char buffer[256];
+//         while (*ptr) {
+//             // Lê uma linha
+//             if (sscanf(ptr, "%255[^\n]\n", buffer) != 1) break;
+
+//             // Avança o ponteiro
+//             ptr += strlen(buffer) + 1;
+
+//             // Remove espaços em branco no início da linha
+//             while (*buffer == ' ' || *buffer == '\t') memmove(buffer, buffer + 1, strlen(buffer));
+
+//             // Processa transformações
+//             if (strstr(buffer, "<transform") != NULL) {
+//                 while (*ptr) {
+//                     if (sscanf(ptr, "%255[^\n]\n", buffer) != 1) break;
+//                     ptr += strlen(buffer) + 1;
+
+//                     if (strstr(buffer, "</transform>")) break;
+
+//                     if (strstr(buffer, "<translate") && currentTransform.translations.count < MAX_TRANSFORMS) {
+//                         int idx = currentTransform.translations.count;
+//                         sscanf(buffer, " <translate x=\"%f\" y=\"%f\" z=\"%f\"",
+//                                &currentTransform.translations.values[idx][0],
+//                                &currentTransform.translations.values[idx][1],
+//                                &currentTransform.translations.values[idx][2]);
+//                         currentTransform.translations.count++;
+//                         transformOrder[transformOrderCount++] = TRANS_TRANSLATE;
+//                     }
+
+//                     if (strstr(buffer, "<rotate") && currentTransform.rotations.count < MAX_TRANSFORMS) {
+//                         int idx = currentTransform.rotations.count;
+//                         sscanf(buffer, " <rotate angle=\"%f\" x=\"%f\" y=\"%f\" z=\"%f\"",
+//                                &currentTransform.rotations.values[idx][0],
+//                                &currentTransform.rotations.values[idx][1],
+//                                &currentTransform.rotations.values[idx][2],
+//                                &currentTransform.rotations.values[idx][3]);
+//                         currentTransform.rotations.count++;
+//                         transformOrder[transformOrderCount++] = TRANS_ROTATE;
+//                     }
+
+//                     if (strstr(buffer, "<scale") && currentTransform.scales.count < MAX_TRANSFORMS) {
+//                         int idx = currentTransform.scales.count;
+//                         sscanf(buffer, " <scale x=\"%f\" y=\"%f\" z=\"%f\"",
+//                                &currentTransform.scales.values[idx][0],
+//                                &currentTransform.scales.values[idx][1],
+//                                &currentTransform.scales.values[idx][2]);
+//                         currentTransform.scales.count++;
+//                         transformOrder[transformOrderCount++] = TRANS_SCALE;
+//                     }
+//                 }
+//             }
+
+//             // Processa modelos
+//             else if (strstr(buffer, "<models")) {
+//                 while (*ptr) {
+//                     if (sscanf(ptr, "%255[^\n]\n", buffer) != 1) break;
+//                     ptr += strlen(buffer) + 1;
+
+//                     if (strstr(buffer, "</models>")) break;
+
+//                     if (strstr(buffer, "<model")) {
+//                         char modelName[256];
+//                         if (sscanf(buffer, " <model file=\"%255[^\"]\"", modelName) == 1) {
+//                             ModelData md;
+//                             initModelData(&md);
+//                             strncpy(md.modelFile, modelName, 255);
+//                             md.modelFile[255] = '\0';
+//                             md.transform = currentTransform;
+//                             md.transformOrderCount = transformOrderCount;
+//                             for (int i = 0; i < transformOrderCount; i++) {
+//                                 md.transformOrder[i] = transformOrder[i];
+//                             }
+//                             addModelFile(modelName, currentTransform, transformOrder, transformOrderCount);
+//                         }
+//                     }
+//                 }
+//             }
+
+//             // Se encontrar o fim do grupo, retorna
+//             else if (strstr(line, "</group>") != NULL)
+//             {
+//                 currentTransform = {
+//                     {0, {{0}}}, // Translates: vazio
+//                     {0, {{0}}}, // Rotates: vazio
+//                     {0, {{1}}}  // Scales: identidade
+//                 };
+//                 transformOrder = new TransformType;
+//                 transformOrderCount = 0;
+//             }
+//         }
+//     }
+// }

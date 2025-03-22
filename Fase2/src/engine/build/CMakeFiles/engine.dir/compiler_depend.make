@@ -211,6 +211,7 @@ CMakeFiles/engine.dir/config.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
   /usr/include/stdlib.h \
   /usr/include/string.h \
   /usr/include/strings.h \
+  /usr/include/time.h \
   /usr/include/wchar.h \
   /usr/include/x86_64-linux-gnu/asm/errno.h \
   /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
@@ -243,8 +244,10 @@ CMakeFiles/engine.dir/config.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
+  /usr/include/x86_64-linux-gnu/bits/time.h \
   /usr/include/x86_64-linux-gnu/bits/time64.h \
   /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/timex.h \
   /usr/include/x86_64-linux-gnu/bits/types.h \
   /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
   /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
@@ -261,8 +264,10 @@ CMakeFiles/engine.dir/config.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
   /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
   /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
+  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
   /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
   /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
@@ -282,6 +287,7 @@ CMakeFiles/engine.dir/config.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
   /usr/include/x86_64-linux-gnu/sys/cdefs.h \
   /usr/include/x86_64-linux-gnu/sys/select.h \
   /usr/include/x86_64-linux-gnu/sys/types.h \
+  /usr/lib/gcc/x86_64-linux-gnu/13/include/float.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
@@ -764,24 +770,33 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
   /usr/include/errno.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
+  /usr/include/linux/close_range.h \
   /usr/include/linux/errno.h \
   /usr/include/locale.h \
   /usr/include/stdc-predef.h \
   /usr/include/stdint.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
+  /usr/include/unistd.h \
   /usr/include/wchar.h \
   /usr/include/x86_64-linux-gnu/asm/errno.h \
   /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
   /usr/include/x86_64-linux-gnu/bits/byteswap.h \
+  /usr/include/x86_64-linux-gnu/bits/confname.h \
   /usr/include/x86_64-linux-gnu/bits/endian.h \
   /usr/include/x86_64-linux-gnu/bits/endianness.h \
+  /usr/include/x86_64-linux-gnu/bits/environments.h \
   /usr/include/x86_64-linux-gnu/bits/errno.h \
   /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
   /usr/include/x86_64-linux-gnu/bits/floatn.h \
+  /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
+  /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
   /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
   /usr/include/x86_64-linux-gnu/bits/locale.h \
   /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
@@ -818,6 +833,7 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
   /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
@@ -837,6 +853,16 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
 
 
+/usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
+
+/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/linux/close_range.h:
+
 /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/input.cpp:
 
 /usr/include/GL/glut.h:
@@ -849,6 +875,8 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
 
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
+
 /usr/include/x86_64-linux-gnu/bits/wchar.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
@@ -858,6 +886,8 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
+
+/usr/include/x86_64-linux-gnu/bits/time.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/FILE.h:
 
@@ -929,6 +959,8 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h:
 
+/usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
+
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
 /usr/include/x86_64-linux-gnu/bits/iscanonical.h:
@@ -959,7 +991,11 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 
 /usr/include/features-time64.h:
 
+/usr/include/x86_64-linux-gnu/bits/confname.h:
+
 /usr/include/c++/13/tr1/riemann_zeta.tcc:
+
+/usr/lib/gcc/x86_64-linux-gnu/13/include/float.h:
 
 /usr/include/c++/13/cctype:
 
@@ -1042,6 +1078,8 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 /usr/include/c++/13/tr1/hypergeometric.tcc:
 
 /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/camera.cpp:
+
+/usr/include/x86_64-linux-gnu/bits/environments.h:
 
 /usr/include/c++/13/bits/invoke.h:
 
@@ -1165,6 +1203,8 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
+/usr/include/x86_64-linux-gnu/bits/timex.h:
+
 /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
 
 /usr/include/errno.h:
@@ -1174,6 +1214,8 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 /usr/include/x86_64-linux-gnu/bits/endian.h:
 
 /usr/include/x86_64-linux-gnu/gnu/stubs.h:
+
+/usr/include/unistd.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
 
@@ -1216,6 +1258,8 @@ CMakeFiles/engine.dir/render.cpp.o: /home/goncalo/3_ano/2sem/CG/Computer_Graphic
 /usr/include/c++/13/bits/alloc_traits.h:
 
 /usr/include/c++/13/bits/cxxabi_forced.h:
+
+/usr/include/time.h:
 
 /usr/include/c++/13/bits/memoryfwd.h:
 
