@@ -13,6 +13,7 @@
     <transform>
       <scale x="2" y="2" z="2" />
     </transform>
+    <color r="1.0" g="0.874" b="0">
     <models>
       <model file="sphere.3d" />
     </models>
@@ -23,6 +24,7 @@
         <translate x="1.118" y="0" z="1" />
         <scale x="0.07" y="0.07" z="0.07" />
       </transform>
+      <color r="0.663" g="0.663" b="0.663">
       <models>
         <model file="sphere.3d" />
       </models>
@@ -45,6 +47,7 @@
         <translate x="-1" y="0" z="1.73205" />
         <scale x="0.17" y="0.17" z="0.17" />
       </transform>
+      <color r="0.89" g="0.70" b="0.29">
       <models>
         <model file="sphere.3d" />
       </models>
@@ -67,6 +70,7 @@
         <translate x="-1.5" y="0" z="-2" />
         <scale x="0.18" y="0.18" z="0.18" />
       </transform>
+      <color r="0.34" g="0.60" b="0.94">
       <models>
         <model file="sphere.3d" />
       </models>
@@ -89,6 +93,7 @@
         <translate x="2.5" y="0" z="1.6583" />
         <scale x="0.1" y="0.1" z="0.1" />
       </transform>
+      <color r="0.79" g="0.33" b="0.21">
       <models>
         <model file="sphere.3d" />
       </models>
@@ -111,6 +116,7 @@
         <translate x="3.065" y="0" z="-2.57015" />
         <scale x="0.47" y="0.47" z="0.47" />
       </transform>
+      <color r="0.85" g="0.64" b="0.39">
       <models>
         <model file="sphere.3d" />
       </models>
@@ -133,6 +139,7 @@
         <translate x="0.87" y="0" z="-4.92375" />
         <scale x="0.42" y="0.42" z="0.42" />
       </transform>
+      <color r="0.83" g="0.78" b="0.63">
       <models>
         <model file="sphere.3d" />
       </models>
@@ -142,6 +149,7 @@
           <rotate angle="90" x="1" y="0" z="0" />
           <scale x="2" y="2" z="2" />
         </transform>
+        <color r="0.75" g="0.67" b="0.55">
         <models>
           <model file="saturn_rings.3d" />
         </models>
@@ -165,6 +173,7 @@
         <translate x="-3.0" y="0" z="-5.195" />
         <scale x="0.23" y="0.23" z="0.23" />
       </transform>
+      <color r="0.69" g="0.85" b="0.98">
       <models>
         <model file="sphere.3d" />
       </models>
@@ -187,6 +196,7 @@
         <translate x="4.5" y="0" z="6" />
         <scale x="0.22" y="0.22" z="0.22" />
       </transform>
+      <color r="0.15" g="0.45" b="0.8">
       <models>
         <model file="sphere.3d" />
       </models>
