@@ -93,7 +93,7 @@ extern float rotationAngleX;
 //     return 0;  // Sem colisão
 // }
 
-void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount, TransformType transformOrder[MAX_TRANSFORMS], char* modelName)
+void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount, TransformType transformOrder[MAX_TRANSFORMS]/*, char* modelName*/)
 {
     // if(strcmp(modelName,"cylinder.3d")==0 || strcmp(modelName,"sphere.3d")==0){
     //     // Verificar se a posição está ocupada, se estiver, não desenha
@@ -189,7 +189,7 @@ void renderScene(void)
     for (size_t i = 0; i < modelVBOs.size(); i++)
     {
         glColor3f(globalModelData[i].color[0], globalModelData[i].color[1], globalModelData[i].color[2]);
-        drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, globalModelData[i].transformOrderCount, globalModelData[i].transformOrder, globalModelData[i].modelFile);
+        drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, globalModelData[i].transformOrderCount, globalModelData[i].transformOrder/*, globalModelData[i].modelFile*/);
     }
 
     glutSwapBuffers();
