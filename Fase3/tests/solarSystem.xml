@@ -1,0 +1,215 @@
+<world>
+  <window width="1024" height="768" />
+  <camera>
+    <position x="35" y="25" z="35" />
+    <lookAt x="0" y="0" z="0" />
+    <up x="0" y="1" z="0" />
+    <projection fov="45" near="1" far="1000" />
+  </camera>
+  
+  <!-- Grupo Raiz: Sistema Solar -->
+  <group>
+    <!-- Sol -->
+    <transform>
+      <scale x="2" y="2" z="2" />
+    </transform>
+    <color r="1.0" g="0.874" b="0">
+    <models>
+      <model file="sphere.3d" />
+    </models>
+
+    <!-- Mercúrio -->
+    <group>
+      <transform>
+        <translate x="1.118" y="0" z="1" />
+        <scale x="0.07" y="0.07" z="0.07" />
+      </transform>
+      <color r="0.663" g="0.663" b="0.663">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
+    <!-- Órbita de Mercúrio -->
+    <group>
+      <transform>
+        <rotate angle="90" x="1" y="0" z="0" />
+        <scale x="1.5" y="1.5" z="1.5" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+
+    <!-- Vénus -->
+    <group>
+      <transform>
+          <!-- 4 -->
+        <translate x="-1" y="0" z="1.73205" />
+        <scale x="0.17" y="0.17" z="0.17" />
+      </transform>
+      <color r="0.89" g="0.70" b="0.29">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
+    <!-- Órbita de Vénus -->
+    <group>
+      <transform>
+        <rotate angle="90" x="1" y="0" z="0" />
+        <scale x="2" y="2" z="2" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+
+    <!-- Terra -->
+    <group>
+      <transform>
+          <!-- 5 -->
+        <translate x="-1.5" y="0" z="-2" />
+        <scale x="0.18" y="0.18" z="0.18" />
+      </transform>
+      <color r="0.34" g="0.60" b="0.94">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
+    <!-- Órbita da Terra -->
+    <group>
+      <transform>
+        <rotate angle="90" x="1" y="0" z="0" />
+        <scale x="2.5" y="2.5" z="2.5" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+
+    <!-- Marte -->
+    <group>
+      <transform>
+          <!-- 6 -->
+        <translate x="2.5" y="0" z="1.6583" />
+        <scale x="0.1" y="0.1" z="0.1" />
+      </transform>
+      <color r="0.79" g="0.33" b="0.21">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
+    <!-- Órbita de Marte -->
+    <group>
+      <transform>
+        <rotate angle="90" x="1" y="0" z="0" />
+        <scale x="3" y="3" z="3" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+
+    <!-- Júpiter -->
+    <group>
+      <transform>
+          <!-- 8 -->
+        <translate x="3.065" y="0" z="-2.57015" />
+        <scale x="0.47" y="0.47" z="0.47" />
+      </transform>
+      <color r="0.85" g="0.64" b="0.39">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
+    <!-- Órbita de Júpiter -->
+    <group>
+      <transform>
+        <rotate angle="90" x="1" y="0" z="0" />
+        <scale x="4" y="4" z="4" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+
+    <!-- Saturno -->
+    <group>
+      <transform>
+          <!-- 10 -->
+        <translate x="0.87" y="0" z="-4.92375" />
+        <scale x="0.42" y="0.42" z="0.42" />
+      </transform>
+      <color r="0.83" g="0.78" b="0.63">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+      <!-- Anel de saturno -->
+      <group>
+        <transform>
+          <rotate angle="90" x="1" y="0" z="0" />
+          <scale x="2" y="2" z="2" />
+        </transform>
+        <color r="0.75" g="0.67" b="0.55">
+        <models>
+          <model file="saturn_rings.3d" />
+        </models>
+      </group>
+    </group>
+    <!-- Órbita de Saturno -->
+    <group>
+      <transform>
+          <rotate angle="90" x="1" y="0" z="0" />
+          <scale x="5" y="5" z="5" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+
+    <!-- Urano -->
+    <group>
+      <transform>
+          <!-- 12 -->
+        <translate x="-3.0" y="0" z="-5.195" />
+        <scale x="0.23" y="0.23" z="0.23" />
+      </transform>
+      <color r="0.69" g="0.85" b="0.98">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
+    <!-- Órbita de Urano -->
+    <group>
+      <transform>
+          <rotate angle="90" x="1" y="0" z="0" />
+          <scale x="6" y="6" z="6" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+
+    <!-- Neptuno -->
+    <group>
+      <transform>
+          <!-- 15 -->
+        <translate x="4.5" y="0" z="6" />
+        <scale x="0.22" y="0.22" z="0.22" />
+      </transform>
+      <color r="0.15" g="0.45" b="0.8">
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
+    <!-- Órbita de Neptuno -->
+    <group>
+      <transform>
+          <rotate angle="90" x="1" y="0" z="0" />
+          <scale x="7.5" y="7.5" z="7.5" />
+      </transform>
+      <models>
+        <model file="torus.3d" />
+      </models>
+    </group>
+  </group>
+</world>

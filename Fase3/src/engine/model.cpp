@@ -1,0 +1,189 @@
+#include "model.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <GL/glut.h>
+
+#ifdef __cplusplus
+#include <vector>
+#include <string>
+using namespace std;
+#endif
+
+// Vetores globais para armazenar os nomes dos modelos e os dados do VBO
+#ifdef __cplusplus
+//  Vetor global para armazenar os modelos com as suas transformações
+vector<ModelData> globalModelData;
+vector<GLuint> modelVBOs;
+vector<int> modelVertexCounts;
+#endif
+
+typedef struct
+{
+    float x, y, z;
+} Vertex3d;
+
+void initModelData(ModelData *model)
+{
+    model->vertices = NULL;
+    model->floatCount = 0;
+    model->capacity = 0;
+}
+
+void addModelVertex(ModelData *model, float x, float y, float z)
+{
+    if (model->floatCount + 3 > model->capacity)
+    {
+        if (model->capacity == 0)
+            model->capacity = 256;
+        else
+            model->capacity *= 2;
+        float *newVertices = (float *)realloc(model->vertices, model->capacity * sizeof(float));
+        if (!newVertices)
+        {
+            fprintf(stderr, "Erro: Falha ao realocar memória\n");
+            exit(1);
+        }
+        model->vertices = newVertices;
+    }
+    model->vertices[model->floatCount++] = x;
+    model->vertices[model->floatCount++] = y;
+    model->vertices[model->floatCount++] = z;
+}
+
+void readModelFromFile(ModelData *modelData)
+{
+    char filePath[512];
+    sprintf(filePath, "../../../models/%s", modelData->modelFile);
+    FILE *f = fopen(filePath, "r");
+    if (!f)
+    {
+        fprintf(stderr, "Não foi possível abrir o arquivo %s\n", modelData->modelFile);
+        exit(1);
+    }
+
+    Vertex3d *fileVertices = NULL;
+    int vertexCount = 0, vertexCapacity = 0;
+
+    char line[256];
+    while (fgets(line, sizeof(line), f))
+    {
+        if (line[0] == '#')
+            continue;
+        if (line[0] == 'v')
+        {
+            float x, y, z;
+            if (sscanf(line, "v %f %f %f", &x, &y, &z) == 3)
+            {
+                if (vertexCount >= vertexCapacity)
+                {
+                    if (vertexCapacity == 0)
+                        vertexCapacity = 128;
+                    else
+                        vertexCapacity *= 2;
+                    fileVertices = (Vertex3d *)realloc(fileVertices, vertexCapacity * sizeof(Vertex3d));
+                    if (!fileVertices)
+                    {
+                        fprintf(stderr, "Erro ao alocar memória\n");
+                        exit(1);
+                    }
+                }
+                fileVertices[vertexCount].x = x;
+                fileVertices[vertexCount].y = y;
+                fileVertices[vertexCount].z = z;
+                vertexCount++;
+            }
+        }
+        else if (line[0] == 'f')
+        {
+            char *token = strtok(line, " \t\n");
+            int indices[64];
+            int count = 0;
+            while ((token = strtok(NULL, " \t\n")) != NULL)
+                indices[count++] = atoi(token);
+            if (count < 3)
+                continue;
+            if (count == 4)
+            {
+                // Triangulação para quadriláteros
+                addModelVertex(modelData, fileVertices[indices[0]].x,
+                               fileVertices[indices[0]].y,
+                               fileVertices[indices[0]].z);
+                addModelVertex(modelData, fileVertices[indices[1]].x,
+                               fileVertices[indices[1]].y,
+                               fileVertices[indices[1]].z);
+                addModelVertex(modelData, fileVertices[indices[3]].x,
+                               fileVertices[indices[3]].y,
+                               fileVertices[indices[3]].z);
+
+                addModelVertex(modelData, fileVertices[indices[1]].x,
+                               fileVertices[indices[1]].y,
+                               fileVertices[indices[1]].z);
+                addModelVertex(modelData, fileVertices[indices[2]].x,
+                               fileVertices[indices[2]].y,
+                               fileVertices[indices[2]].z);
+                addModelVertex(modelData, fileVertices[indices[3]].x,
+                               fileVertices[indices[3]].y,
+                               fileVertices[indices[3]].z);
+            }
+            else
+            {
+                for (int i = 1; i < count - 1; i++)
+                {
+                    addModelVertex(modelData,
+                                   fileVertices[indices[0]].x,
+                                   fileVertices[indices[0]].y,
+                                   fileVertices[indices[0]].z);
+                    addModelVertex(modelData,
+                                   fileVertices[indices[i]].x,
+                                   fileVertices[indices[i]].y,
+                                   fileVertices[indices[i]].z);
+                    addModelVertex(modelData,
+                                   fileVertices[indices[i + 1]].x,
+                                   fileVertices[indices[i + 1]].y,
+                                   fileVertices[indices[i + 1]].z);
+                }
+            }
+        }
+    }
+    fclose(f);
+    free(fileVertices);
+}
+
+GLuint createModelVBO(ModelData modelData, int *vertexCountOut)
+{
+    GLuint vbo;
+    int vertexCount = modelData.floatCount / 3;
+    *vertexCountOut = vertexCount;
+    glGenBuffers(1, &vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, modelData.floatCount * sizeof(float), modelData.vertices, GL_STATIC_DRAW);
+    free(modelData.vertices);
+    return vbo;
+}
+
+void loadModel(ModelData model)
+{
+    readModelFromFile(&model);
+    int vertexCount;
+    GLuint vbo = createModelVBO(model, &vertexCount);
+    modelVBOs.push_back(vbo);
+    modelVertexCounts.push_back(vertexCount);
+}
+
+void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount, float colors[3])
+{
+    ModelData md;
+    initModelData(&md);
+    strncpy(md.modelFile, filename, 255);
+    md.modelFile[255] = '\0';
+    md.transform = transform;
+    md.transformOrderCount = transformOrderCount;
+    for (int i = 0; i < transformOrderCount; i++) {
+        md.transformOrder[i] = transformOrder[i];
+    }
+    md.color[0] = colors[0];
+    md.color[1] = colors[1];
+    md.color[2] = colors[2];
+    globalModelData.push_back(md);
+}

@@ -1,0 +1,29 @@
+#ifndef PRIMITIVES_H
+#define PRIMITIVES_H
+
+#include <vector>
+
+// Estruturas para armazenar vértices e faces
+struct Vertex
+{
+    float x, y, z;
+};
+
+struct Face
+{
+    int v0, v1, v2, v3;
+};
+
+// Vetores globais para acumular dados da primitiva
+extern std::vector<Vertex> vertices;
+extern std::vector<Face> faces;
+
+// Funções para criação das primitivas
+void createBox(int half, int divisions);
+void createPlane(float length, int divisions);
+void createSphere(float radius, int slices, int stacks);
+void createCone(float bottomRadius, float height, int slices, int stacks);
+void createCylinder(float radius, float height, int slices);
+void createTorus(float majorRadius, float minorRadius, int slices, int stacks);
+
+#endif // PRIMITIVES_H
