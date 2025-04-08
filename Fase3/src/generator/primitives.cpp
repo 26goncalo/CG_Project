@@ -391,3 +391,79 @@ void createTorus(float majorRadius, float minorRadius, int slices, int stacks)
         }
     }
 }
+
+// --------------------------------BEZIER_CURVES-------------------------------
+// Função para calcular o ponto da curva de Bézier de grau 3 (cúbica)
+// O 'i' 0, 1, 2, 3 corresponde a P0, P1, P2, P3
+// Fórmula do polinómio de Bernstein
+float bernstein(int i, float t)
+{
+    switch (i)
+    {
+    case 0:
+        return (1 - t) * (1 - t) * (1 - t);
+    case 1:
+        return 3 * t * (1 - t) * (1 - t);
+    case 2:
+        return 3 * t * t * (1 - t);
+    case 3:
+        return t * t * t;
+    }
+    return 0;
+}
+
+// Calcula um ponto num patch de Bézier 4x4
+Vertex computeBezierPoint(std::vector<Vertex> controlPoints, float u, float v)
+{
+    Vertex point = {0, 0, 0};
+    for (int i = 0; i < 4; ++i)
+    {
+        float bu = bernstein(i, u);
+        for (int j = 0; j < 4; ++j)
+        {
+            float bv = bernstein(j, v);
+            Vertex cp = controlPoints[i * 4 + j];
+            point.x += bu * bv * cp.x;
+            point.y += bu * bv * cp.y;
+            point.z += bu * bv * cp.z;
+        }
+    }
+    return point;
+}
+
+void createBezierPatches(const std::vector<std::vector<int>>& patches, const std::vector<Vertex>& controlPoints, int tessellationLevel)
+{
+    int offset = vertices.size();
+
+    for (const auto& patch : patches) {
+        // Obter os 16 pontos de controlo do patch
+        std::vector<Vertex> patchPoints(16);
+        for (int i = 0; i < 16; ++i) {
+            patchPoints[i] = controlPoints[patch[i]];
+        }
+
+        // Gerar pontos
+        for (int i = 0; i <= tessellationLevel; ++i) {
+            float u = (float)i / tessellationLevel;
+            for (int j = 0; j <= tessellationLevel; ++j) {
+                float v = (float)j / tessellationLevel;
+                Vertex p = computeBezierPoint(patchPoints, u, v);
+                vertices.push_back(p);
+            }
+        }
+
+        // Gerar faces
+        for (int i = 0; i < tessellationLevel; ++i) {
+            for (int j = 0; j < tessellationLevel; ++j) {
+                int rowSize = tessellationLevel + 1;
+                int idx0 = offset + i * rowSize + j;
+                int idx1 = idx0 + 1;
+                int idx2 = idx0 + rowSize;
+                int idx3 = idx2 + 1;
+                faces.push_back({idx0, idx1, idx3, idx2});
+            }
+        }
+
+        offset += (tessellationLevel + 1) * (tessellationLevel + 1);
+    }
+}

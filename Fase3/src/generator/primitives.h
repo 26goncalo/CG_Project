@@ -25,5 +25,6 @@ void createSphere(float radius, int slices, int stacks);
 void createCone(float bottomRadius, float height, int slices, int stacks);
 void createCylinder(float radius, float height, int slices);
 void createTorus(float majorRadius, float minorRadius, int slices, int stacks);
+void createBezierPatches(const std::vector<std::vector<int>>& patches, const std::vector<Vertex>& controlPoints, int tessellationLevel);
 
 #endif // PRIMITIVES_H

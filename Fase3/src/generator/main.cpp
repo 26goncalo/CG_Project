@@ -3,6 +3,7 @@
 #include "primitives.h"
 #include "filewriter.h"
 #include "utils.h"
+#include "parse_bezier.h"
 
 // Funções para tratamento dos argumentos
 int handleSphere(int argc, char *argv[])
@@ -120,6 +121,25 @@ int handleTorus(int argc, char *argv[])
     return 0;
 }
 
+int handleBezier(int argc, char *argv[])
+{
+    if (argc != 5)
+    {
+        printError("Número de argumentos inválidos para 'bezier'");
+        return -1;
+    }
+    std::string control_pointsFile = argv[2];
+    int tesselationLevel = std::stoi(argv[3]);
+    std::string outputFile = argv[4];
+
+    vertices.clear();
+    faces.clear();
+    ModeloBezier model = lerFicheiroBezier("../../patches/" + control_pointsFile);
+    createBezierPatches(model.patches, model.pontosControlo, tesselationLevel);
+    writeFile(outputFile);
+    return 0;
+}
+
 int main(int argc, char *argv[])
 {
     if (argc < 2)
@@ -160,10 +180,15 @@ int main(int argc, char *argv[])
         if (handleTorus(argc, argv) == -1)
             return -1;
     }
+    else if (primitive == "bezier")
+    {
+        if (handleBezier(argc, argv) == -1)
+            return -1;
+    }
     else
     {
         printError("Primitiva inválida");
-        std::cout << "    As primitivas válidas são 'plane', 'box', 'sphere', 'cone', 'cylinder' ou 'donut'\n";
+        std::cout << "    As primitivas válidas são 'plane', 'box', 'sphere', 'cone', 'cylinder', 'torus' ou 'bezier'\n";
     }
     return 0;
 }
