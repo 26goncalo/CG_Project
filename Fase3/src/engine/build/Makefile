@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine
+CMAKE_SOURCE_DIR = /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/build
+CMAKE_BINARY_DIR = /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/build/CMakeFiles /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine/build/CMakeFiles /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -249,6 +249,30 @@ model.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/engine.dir/build.make CMakeFiles/engine.dir/model.cpp.s
 .PHONY : model.cpp.s
 
+new_translation_rotation.o: new_translation_rotation.cpp.o
+.PHONY : new_translation_rotation.o
+
+# target to build an object file
+new_translation_rotation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/engine.dir/build.make CMakeFiles/engine.dir/new_translation_rotation.cpp.o
+.PHONY : new_translation_rotation.cpp.o
+
+new_translation_rotation.i: new_translation_rotation.cpp.i
+.PHONY : new_translation_rotation.i
+
+# target to preprocess a source file
+new_translation_rotation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/engine.dir/build.make CMakeFiles/engine.dir/new_translation_rotation.cpp.i
+.PHONY : new_translation_rotation.cpp.i
+
+new_translation_rotation.s: new_translation_rotation.cpp.s
+.PHONY : new_translation_rotation.s
+
+# target to generate assembly for a file
+new_translation_rotation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/engine.dir/build.make CMakeFiles/engine.dir/new_translation_rotation.cpp.s
+.PHONY : new_translation_rotation.cpp.s
+
 render.o: render.cpp.o
 .PHONY : render.o
 
@@ -297,6 +321,9 @@ help:
 	@echo "... model.o"
 	@echo "... model.i"
 	@echo "... model.s"
+	@echo "... new_translation_rotation.o"
+	@echo "... new_translation_rotation.i"
+	@echo "... new_translation_rotation.s"
 	@echo "... render.o"
 	@echo "... render.i"
 	@echo "... render.s"

@@ -7,10 +7,13 @@ extern "C"
 #endif
 
     #define MAX_TRANSFORMS 100
+    #define MAX_POINTS_PER_ANIMATION 100
 
     enum TransformType {
-        TRANS_TRANSLATE,
-        TRANS_ROTATE,
+        TRANS_TRANSLATE_STATIC,
+        TRANS_TRANSLATE_ANIMATED,
+        TRANS_ROTATE_ANGLE,
+        TRANS_ROTATE_TIME,
         TRANS_SCALE
     };
     extern TransformType transformOrder[MAX_TRANSFORMS];
@@ -21,18 +24,28 @@ extern "C"
     {
         int count;
         float values[MAX_TRANSFORMS][3]; // Cada transformação tem x, y, z
-    } TranslationList, ScaleList;
+    } TranslationStatic, ScaleList;
+
+    typedef struct {
+        int count;
+        float time[MAX_TRANSFORMS];
+        bool align[MAX_TRANSFORMS];
+        int numPoints[MAX_TRANSFORMS];
+        float points[MAX_TRANSFORMS][MAX_POINTS_PER_ANIMATION][3]; // [transform][ponto][x,y,z]
+    } TranslationAnimated;
 
     typedef struct
     {
         int count;
-        float values[MAX_TRANSFORMS][4]; // Cada rotação tem angle, x, y, z
-    } RotationList;
+        float values[MAX_TRANSFORMS][4]; // Cada rotação tem angle, x, y, z    OU    time, x, y, z 
+    } RotationAngle, RotationTime;
 
     typedef struct
     {
-        TranslationList translations;
-        RotationList rotations;
+        TranslationStatic static_translations;
+        TranslationAnimated animated_translations;
+        RotationAngle rotationsAngle;
+        RotationTime rotationsTime;
         ScaleList scales;
     } Transform;
 

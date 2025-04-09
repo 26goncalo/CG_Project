@@ -41,6 +41,7 @@ int main(int argc, char **argv)
     }
     // Registra callbacks do GLUT
     glutDisplayFunc(renderScene);
+    glutIdleFunc(renderScene);
     glutReshapeFunc(changeSize);
     glutKeyboardFunc(keyboard);
     glutSpecialFunc(processSpecialKeys);

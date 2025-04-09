@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase2/src/engine
+CXX_INCLUDES = -I/home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine
 
 CXX_FLAGS = 
 

@@ -12,6 +12,7 @@ set(OpenGL_GL_PREFERENCE GLVND)
 set(SOURCES
     engine.cpp
     config.cpp
+	new_translation_rotation.cpp
     camera.cpp
     input.cpp
     model.cpp

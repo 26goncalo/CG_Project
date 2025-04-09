@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/engine.dir/input.cpp.o.d"
   "CMakeFiles/engine.dir/model.cpp.o"
   "CMakeFiles/engine.dir/model.cpp.o.d"
+  "CMakeFiles/engine.dir/new_translation_rotation.cpp.o"
+  "CMakeFiles/engine.dir/new_translation_rotation.cpp.o.d"
   "CMakeFiles/engine.dir/render.cpp.o"
   "CMakeFiles/engine.dir/render.cpp.o.d"
   "engine"

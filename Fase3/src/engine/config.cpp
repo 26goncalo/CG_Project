@@ -45,28 +45,77 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                 if (strstr(line, "</transform>") != NULL)
                     break;
                 // Processa a tag <translate>
-                if (strstr(line, "<translate") != NULL && currentTransform.translations.count < MAX_TRANSFORMS)
-                {
-                    int idx = currentTransform.translations.count;
-                    sscanf(line, " <translate x = \"%f\" y = \"%f\" z = \"%f\"",
-                           &currentTransform.translations.values[idx][0],
-                           &currentTransform.translations.values[idx][1],
-                           &currentTransform.translations.values[idx][2]);
-                    currentTransform.translations.count++;
-                    transformOrder[transformOrderCount++] = TRANS_TRANSLATE;
+                if (strstr(line, "<translate") != NULL) {
+                    // Verifica se é uma animação (tem atributo 'time')
+                    char* timeAttr = strstr(line, "time = ");
+                    if (timeAttr != NULL) {
+                        // ---- TRANSLATE ANIMADO ----
+                        int idx = currentTransform.animated_translations.count;
+                
+                        // Extrai tempo
+                        sscanf(timeAttr, "time = \"%f\"", &currentTransform.animated_translations.time[idx]);
+                
+                        // Extrai align
+                        currentTransform.animated_translations.align[idx] = strstr(line, "align") && strstr(line, "\"true\"");
+                
+                        // Vai lendo as linhas seguintes com os pontos
+                        int numPontos = 0;
+                        while (fgets(line, sizeof(line), f)) {
+                            if (strstr(line, "</translate>") != NULL) break;
+                
+                            float x, y, z;
+                            if (sscanf(line, " <point x = \"%f\" y = \"%f\" z = \"%f\"", &x, &y, &z) == 3) {
+                                currentTransform.animated_translations.points[idx][numPontos][0] = x;
+                                currentTransform.animated_translations.points[idx][numPontos][1] = y;
+                                currentTransform.animated_translations.points[idx][numPontos][2] = z;
+                                numPontos++;
+                            }
+                        }
+                
+                        currentTransform.animated_translations.numPoints[idx] = numPontos;
+                        currentTransform.animated_translations.count++;
+                        transformOrder[transformOrderCount++] = TRANS_TRANSLATE_ANIMATED;
+                
+                    } else if (currentTransform.static_translations.count < MAX_TRANSFORMS) {
+                        // ---- TRANSLATE ESTÁTICO ----
+                        int idx = currentTransform.static_translations.count;
+                        sscanf(line, " <translate x = \"%f\" y = \"%f\" z = \"%f\"",
+                               &currentTransform.static_translations.values[idx][0],
+                               &currentTransform.static_translations.values[idx][1],
+                               &currentTransform.static_translations.values[idx][2]);
+                        currentTransform.static_translations.count++;
+                        transformOrder[transformOrderCount++] = TRANS_TRANSLATE_STATIC;
+                    }
                 }
+                
                 // Processa a tag <rotate>
-                if (strstr(line, "<rotate") != NULL && currentTransform.rotations.count < MAX_TRANSFORMS)
-                {
-                    int idx = currentTransform.rotations.count;
-                    sscanf(line, " <rotate angle = \"%f\" x = \"%f\" y = \"%f\" z = \"%f\"",
-                           &currentTransform.rotations.values[idx][0],
-                           &currentTransform.rotations.values[idx][1],
-                           &currentTransform.rotations.values[idx][2],
-                           &currentTransform.rotations.values[idx][3]);
-                    currentTransform.rotations.count++;
-                    transformOrder[transformOrderCount++] = TRANS_ROTATE;
+                if (strstr(line, "<rotate") != NULL) {
+                    // Verifica se é rotação por tempo
+                    if (strstr(line, "time") != NULL && currentTransform.rotationsTime.count < MAX_TRANSFORMS) {
+                        int idx = currentTransform.rotationsTime.count;
+                        if (sscanf(line, " <rotate time = \"%f\" x = \"%f\" y = \"%f\" z = \"%f\"",
+                                   &currentTransform.rotationsTime.values[idx][0],
+                                   &currentTransform.rotationsTime.values[idx][1],
+                                   &currentTransform.rotationsTime.values[idx][2],
+                                   &currentTransform.rotationsTime.values[idx][3]) == 4) {
+                            currentTransform.rotationsTime.count++;
+                            transformOrder[transformOrderCount++] = TRANS_ROTATE_TIME;
+                        }
+                    }
+                    // Caso contrário, é rotação por ângulo
+                    else if (strstr(line, "angle") != NULL && currentTransform.rotationsAngle.count < MAX_TRANSFORMS) {
+                        int idx = currentTransform.rotationsAngle.count;
+                        if (sscanf(line, " <rotate angle = \"%f\" x = \"%f\" y = \"%f\" z = \"%f\"",
+                                   &currentTransform.rotationsAngle.values[idx][0],
+                                   &currentTransform.rotationsAngle.values[idx][1],
+                                   &currentTransform.rotationsAngle.values[idx][2],
+                                   &currentTransform.rotationsAngle.values[idx][3]) == 4) {
+                            currentTransform.rotationsAngle.count++;
+                            transformOrder[transformOrderCount++] = TRANS_ROTATE_ANGLE;
+                        }
+                    }
                 }
+
                 // Processa a tag <scale>
                 if (strstr(line, "<scale") != NULL && currentTransform.scales.count < MAX_TRANSFORMS)
                 {
@@ -224,145 +273,5 @@ void parseConfigFile(const char *filename)
             parseGroup(f, &rootTransform, transformOrder, transformOrderCount);
         }
     }
-    // if(strstr(filename, "urban.xml")!=NULL){
-    //     Transform rootTransform = {
-    //         {0, {{0}}}, // Translates: vazio
-    //         {0, {{0}}}, // Rotates: vazio
-    //         {0, {{1}}}  // Scales: identidade
-    //     };
-    //     TransformType transformOrder[MAX_TRANSFORMS];
-    //     int transformOrderCount = 0;
-    //     createTree(&rootTransform, transformOrder, transformOrderCount);
-    // }
     fclose(f);
 }
-
-
-
-// void createTree(Transform *parentTransform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount) {
-//     char line[] =
-//         "<group>\n"
-//         "  <transform>\n"
-//         "    <translate x=\"%f\" y=\"2\" z=\"%f\"/>\n"   //'x' e 'z' vão ser aleatórios
-//         "    <scale x=\"0.5\" y=\"2\" z=\"0.5\" />\n"
-//         "  </transform>\n"
-//         "  <models>\n"
-//         "    <model file=\"cylinder.3d\" />\n"
-//         "  </models>\n"
-//         "</group>\n"
-//         "<group>\n"
-//         "  <transform>\n"
-//         "    <translate x=\"%f\" y=\"4\" z=\"%f\"/>\n"   //'x' e 'z' vão ser aleatórios
-//         "    <scale x=\"1.5\" y=\"1.5\" z=\"1.5\" />\n"
-//         "  </transform>\n"
-//         "  <models>\n"
-//         "    <model file=\"sphere.3d\" />\n"
-//         "  </models>\n"
-//         "</group>";
-
-//     Transform currentTransform = *parentTransform;
-//     srand(time(NULL)); // Seed para números aleatórios
-//     int numTrees = 50 + rand() % 150; // Gera entre 50 e 199 árvores
-
-//     for(int i = 0; i<numTrees; i++){
-//         // Gerar posição aleatória X e Z no intervalo [-48, 48]
-//         float x = (rand() % 97) - 48; 
-//         float z = (rand() % 97) - 48;
-
-//         // Criar um buffer para armazenar a árvore formatada com valores aleatórios
-//         char treeBuffer[1024];
-//         snprintf(treeBuffer, sizeof(treeBuffer), line, x, z, x, z);
-//         // Processar a árvore gerada
-//         char *ptr = treeBuffer; // Reinicia o ponteiro para processar cada nova árvore
-//         char buffer[256];
-//         while (*ptr) {
-//             // Lê uma linha
-//             if (sscanf(ptr, "%255[^\n]\n", buffer) != 1) break;
-
-//             // Avança o ponteiro
-//             ptr += strlen(buffer) + 1;
-
-//             // Remove espaços em branco no início da linha
-//             while (*buffer == ' ' || *buffer == '\t') memmove(buffer, buffer + 1, strlen(buffer));
-
-//             // Processa transformações
-//             if (strstr(buffer, "<transform") != NULL) {
-//                 while (*ptr) {
-//                     if (sscanf(ptr, "%255[^\n]\n", buffer) != 1) break;
-//                     ptr += strlen(buffer) + 1;
-
-//                     if (strstr(buffer, "</transform>")) break;
-
-//                     if (strstr(buffer, "<translate") && currentTransform.translations.count < MAX_TRANSFORMS) {
-//                         int idx = currentTransform.translations.count;
-//                         sscanf(buffer, " <translate x=\"%f\" y=\"%f\" z=\"%f\"",
-//                                &currentTransform.translations.values[idx][0],
-//                                &currentTransform.translations.values[idx][1],
-//                                &currentTransform.translations.values[idx][2]);
-//                         currentTransform.translations.count++;
-//                         transformOrder[transformOrderCount++] = TRANS_TRANSLATE;
-//                     }
-
-//                     if (strstr(buffer, "<rotate") && currentTransform.rotations.count < MAX_TRANSFORMS) {
-//                         int idx = currentTransform.rotations.count;
-//                         sscanf(buffer, " <rotate angle=\"%f\" x=\"%f\" y=\"%f\" z=\"%f\"",
-//                                &currentTransform.rotations.values[idx][0],
-//                                &currentTransform.rotations.values[idx][1],
-//                                &currentTransform.rotations.values[idx][2],
-//                                &currentTransform.rotations.values[idx][3]);
-//                         currentTransform.rotations.count++;
-//                         transformOrder[transformOrderCount++] = TRANS_ROTATE;
-//                     }
-
-//                     if (strstr(buffer, "<scale") && currentTransform.scales.count < MAX_TRANSFORMS) {
-//                         int idx = currentTransform.scales.count;
-//                         sscanf(buffer, " <scale x=\"%f\" y=\"%f\" z=\"%f\"",
-//                                &currentTransform.scales.values[idx][0],
-//                                &currentTransform.scales.values[idx][1],
-//                                &currentTransform.scales.values[idx][2]);
-//                         currentTransform.scales.count++;
-//                         transformOrder[transformOrderCount++] = TRANS_SCALE;
-//                     }
-//                 }
-//             }
-
-//             // Processa modelos
-//             else if (strstr(buffer, "<models")) {
-//                 while (*ptr) {
-//                     if (sscanf(ptr, "%255[^\n]\n", buffer) != 1) break;
-//                     ptr += strlen(buffer) + 1;
-
-//                     if (strstr(buffer, "</models>")) break;
-
-//                     if (strstr(buffer, "<model")) {
-//                         char modelName[256];
-//                         if (sscanf(buffer, " <model file=\"%255[^\"]\"", modelName) == 1) {
-//                             ModelData md;
-//                             initModelData(&md);
-//                             strncpy(md.modelFile, modelName, 255);
-//                             md.modelFile[255] = '\0';
-//                             md.transform = currentTransform;
-//                             md.transformOrderCount = transformOrderCount;
-//                             for (int i = 0; i < transformOrderCount; i++) {
-//                                 md.transformOrder[i] = transformOrder[i];
-//                             }
-//                             addModelFile(modelName, currentTransform, transformOrder, transformOrderCount);
-//                         }
-//                     }
-//                 }
-//             }
-
-//             // Se encontrar o fim do grupo, retorna
-//             else if (strstr(line, "</group>") != NULL)
-//             {
-//                 currentTransform = {
-//                     {0, {{0}}}, // Translates: vazio
-//                     {0, {{0}}}, // Rotates: vazio
-//                     {0, {{1}}}  // Scales: identidade
-//                 };
-//                 transformOrder = new TransformType;
-//                 transformOrderCount = 0;
-//             }
-//         }
-//     }
-// }

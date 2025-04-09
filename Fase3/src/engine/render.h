@@ -3,6 +3,7 @@
 
 #ifdef __cplusplus
 #include <model.h>
+#include "new_translation_rotation.h"
 extern "C"
 {
 #endif
