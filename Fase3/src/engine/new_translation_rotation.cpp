@@ -75,6 +75,7 @@ void getGlobalCatmullRomPoint(float gt, int numPoints, float points[][3], float 
 void renderCatmullRomCurve(TranslationAnimated* ta, int idx) {
     // draw curve using line segments with GL_LINE_LOOP
     float pos[3], deriv[3];
+    glColor3f(1.0f, 1.0f, 1.0f);
     glBegin(GL_LINE_LOOP);
     float npoints = 100;  // Número de pontos na curva
     for (int i = 0; i < npoints; i++) {
@@ -88,7 +89,8 @@ void renderCatmullRomCurve(TranslationAnimated* ta, int idx) {
 }
 
 // Aplica a translação animada (com ou sem alinhamento) para a animação com índice 'idx'
-void applyAnimatedTranslation(TranslationAnimated* ta, int idx) {
+void applyAnimatedTranslation(TranslationAnimated* ta, int idx, float color[3]) {
+    glColor3f(color[0], color[1], color[2]);
     int elapsedTime = glutGet(GLUT_ELAPSED_TIME);
     float totalTime = ta->time[idx];
     int nPoints = ta->numPoints[idx];
