@@ -130,20 +130,23 @@ void applyAnimatedTranslation(TranslationAnimated* ta, int idx, float color[3]) 
         ta->points[idx][indices[3]], 
         pos, deriv);
 
-    // Aplica a translação
-    glTranslatef(pos[0], pos[1], pos[2]);
 
     // Se o alinhamento estiver activo, calcular a orientação com base na derivada
     if (ta->align[idx]) {
         float x[3], y[3] = {0, 1, 0}, z[3], m[16];
         memcpy(x, deriv, sizeof(float)*3);
-        normalize(x);
         cross(x, y, z);
-        normalize(z);
         cross(z, x, y);
+        normalize(x);
         normalize(y);
+        normalize(z);
         buildRotMatrix(x, y, z, m);
+        glTranslatef(pos[0], pos[1], pos[2]);
         glMultMatrixf(m);
+    }
+
+    else{
+        glTranslatef(pos[0], pos[1], pos[2]);
     }
 }
 
