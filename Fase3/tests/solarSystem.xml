@@ -309,7 +309,7 @@
     <transform>
       <scale x="2" y="2" z="2" />
       <rotate angle="90" x="1" y="0" z="0" />
-      <translate time = "3" align="true">
+      <translate time = "30" align="true">
         <point x = "13.0" y = "0" z = "0.0" />
         <point x = "9.1924" y = "0.0" z = "-4.9497" />
         <point x = "0.0" y = "0.0" z = "-7.0" />

@@ -136,7 +136,7 @@ void renderScene(void)
 		fps = frame*1000.0/(time-timebase); 
 		timebase = time; 
 		frame = 0; 
-		sprintf(s, "FPS: %f6.2", fps);
+		sprintf(s, "FPS: %f", fps);
 		glutSetWindowTitle(s);
 	} 
 
