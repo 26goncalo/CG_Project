@@ -1,4 +1,5 @@
 #include "model.h"
+#include "new_translation_rotation.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -186,4 +187,28 @@ void addModelFile(const char *filename, Transform transform, TransformType trans
     md.color[1] = colors[1];
     md.color[2] = colors[2];
     globalModelData.push_back(md);
+}
+
+
+// Função para construir um array de vértices da curva e criar um VBO
+GLuint createCatmullVBO(TranslationAnimated* ta, int idx, int npoints) {
+    std::vector<float> vertices(npoints * 3); // Cada ponto tem 3 floats (x,y,z)
+    float pos[3], deriv[3];
+
+    // Calcula os pontos da curva e guarda no vetor
+    for (int i = 0; i < npoints; i++) {
+        float gt = float(i) / float(npoints);
+        getGlobalCatmullRomPoint(gt, ta->numPoints[idx], ta->points[idx], pos, deriv);
+        vertices[i * 3 + 0] = pos[0];
+        vertices[i * 3 + 1] = pos[1];
+        vertices[i * 3 + 2] = pos[2];
+    }
+
+    // Cria o VBO e carrega os vértices
+    GLuint vbo;
+    glGenBuffers(1, &vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
+
+    return vbo;
 }

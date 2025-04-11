@@ -10,11 +10,13 @@
 #include <unistd.h>
 #include <string.h>
 
-// Variáveis de transformação definidas em main.cpp
 extern float posX;
 extern float posZ;
 extern float rotationAngle;
 extern float rotationAngleX;
+
+int timebase = 0;
+float frame = 0;
 
 void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount,
                TransformType transformOrder[MAX_TRANSFORMS], float color[3])
@@ -87,6 +89,9 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOr
 
 void renderScene(void)
 {
+    float fps;
+	int time;
+    char s[64];
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
     updateCameraPosition();
@@ -124,6 +129,16 @@ void renderScene(void)
         glColor3f(globalModelData[i].color[0], globalModelData[i].color[1], globalModelData[i].color[2]);
         drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, globalModelData[i].transformOrderCount, globalModelData[i].transformOrder, globalModelData[i].color);
     }
+
+    frame++;
+	time=glutGet(GLUT_ELAPSED_TIME); 
+	if (time - timebase > 1000) { 
+		fps = frame*1000.0/(time-timebase); 
+		timebase = time; 
+		frame = 0; 
+		sprintf(s, "FPS: %f6.2", fps);
+		glutSetWindowTitle(s);
+	} 
 
     glutSwapBuffers();
 }

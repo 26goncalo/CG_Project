@@ -1,11 +1,14 @@
 #include <math.h>
+#include <GL/glew.h>
 #include <GL/glut.h>
 #include <string.h>
 
 
 #include "new_translation_rotation.h"
 #include "config.h"
+#include "model.h"
 #include <stdio.h>
+
 
 void buildRotMatrix(float *x, float *y, float *z, float *m) {
 	m[0] = x[0]; m[1] = x[1]; m[2] = x[2]; m[3] = 0;
@@ -73,19 +76,24 @@ void getGlobalCatmullRomPoint(float gt, int numPoints, float points[][3], float 
 
 // Função para desenhar a órbita baseada em Catmull-Rom
 void renderCatmullRomCurve(TranslationAnimated* ta, int idx) {
-    // draw curve using line segments with GL_LINE_LOOP
-    float pos[3], deriv[3];
+    const int npoints = 100;  // Número de pontos para discretizar a curva
+
+    // Cria o VBO com os vértices da Catmull-Rom
+    GLuint vbo = createCatmullVBO(ta, idx, npoints);
+
+    // Configura a cor desejada para a curva
     glColor3f(1.0f, 1.0f, 1.0f);
-    glBegin(GL_LINE_LOOP);
-    float npoints = 100;  // Número de pontos na curva
-    for (int i = 0; i < npoints; i++) {
-        float gt = float(i) / float(npoints);
-        // Chama a função que calcula o ponto da curva
-        getGlobalCatmullRomPoint(gt, ta->numPoints[idx], ta->points[idx], pos, deriv);
-        // Desenha o ponto calculado
-        glVertex3f(pos[0], pos[1], pos[2]);
-    }
-    glEnd();
+
+    // Liga o VBO e configura o array de vértices
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glEnableClientState(GL_VERTEX_ARRAY);
+    glVertexPointer(3, GL_FLOAT, 0, 0);
+
+    // Desenha a curva como uma linha fechada
+    glDrawArrays(GL_LINE_LOOP, 0, npoints);
+
+    glDisableClientState(GL_VERTEX_ARRAY);
+    // glDeleteBuffers(1, &vbo);
 }
 
 // Aplica a translação animada (com ou sem alinhamento) para a animação com índice 'idx'

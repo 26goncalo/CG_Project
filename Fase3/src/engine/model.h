@@ -29,6 +29,7 @@ extern "C"
     GLuint createModelVBO(ModelData modelData, int *vertexCountOut);
     void loadModel(ModelData model);
     void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount, float colors[3]);
+    GLuint createCatmullVBO(TranslationAnimated* ta, int idx, int npoints);
 
 #ifdef __cplusplus
 }
