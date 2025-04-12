@@ -319,6 +319,8 @@
         <point x = "0.0" y = "0.0" z = "7.0" />
         <point x = "9.1924" y = "0.0" z = "4.9497" />
       </translate>
+      <scale x="0.25" y="0.25" z="0.25" />
+      <rotate time="6" x="1" y="1" z="1" />
     </transform>
     <color r="0.6" g="0.8" b="1.0" />
     <models>
