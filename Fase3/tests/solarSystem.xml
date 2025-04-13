@@ -117,6 +117,54 @@
         <model file="sphere.3d" />
       </models>
     </group>
+    <!-- Lua da Terra -->
+    <group>
+      <transform>
+        <!-- 1 -->
+        <translate time = "9" align="true">
+					<point x = "1.7678" y = "0" z = "-1.7678" />
+          <point x = "0.9567" y = "0" z = "-2.3097" />
+					<point x = "0" y = "0" z = "-2.5" />
+          <point x = "-0.9567" y = "0" z = "-2.3097" />
+					<point x = "-1.7678" y = "0" z = "-1.7678" />
+          <point x = "-2.3097" y = "0" z = "-0.9567" />
+					<point x = "-2.5" y = "0" z = "0" />
+          <point x = "-2.3097" y = "0" z = "0.9567" />
+					<point x = "-1.7678" y = "0" z = "1.7678" />
+          <point x = "-0.9567" y = "0" z = "2.3097" />
+          <point x = "0" y = "0" z = "2.5" />
+					<point x = "0.9567" y = "0" z = "2.3097" />
+					<point x = "1.7678" y = "0" z = "1.7678" />
+          <point x = "2.3097" y = "0" z = "0.9567" />
+					<point x = "2.5" y = "0" z = "0" />
+          <point x = "2.3097" y = "0" z = "-0.9567" />
+				</translate>
+        <translate time = "3" align="true">
+					<point x = "1.0" y = "0.1" z = "0.0" />
+					<point x = "0.9239" y = "0.1" z = "-0.3827" />
+					<point x = "0.7071" y = "0.1" z = "-0.7071" />
+				  <point x = "0.3827" y = "0.1" z = "-0.9239" />
+					<point x = "0.0" y = "0.1" z = "-1.0" />
+          <point x = "-0.3827" y = "0.1" z = "-0.9239" />
+					<point x = "-0.7071" y = "0.1" z = "-0.7071" />
+				  <point x = "-0.9239" y = "0.1" z = "-0.3827" />
+					<point x = "-1.0" y = "0.1" z = "0.0" />
+          <point x = "-0.9239" y = "0.1" z = "0.3827" />
+					<point x = "-0.7071" y = "0.1" z = "0.7071" />
+				  <point x = "-0.3827" y = "0.1" z = "0.9239" />
+					<point x = "0.0" y = "0.1" z = "1.0" />
+          <point x = "0.3827" y = "0.1" z = "0.9239" />
+					<point x = "0.7071" y = "0.1" z = "0.7071" />
+				  <point x = "0.9239" y = "0.1" z = "0.3827" />
+				</translate>
+        <rotate time="6" x="0" y="1" z="0" />
+        <scale x="0.1" y="0.1" z="0.1" />
+      </transform>
+      <color r="0.65" g="0.65" b="0.63" />
+      <models>
+        <model file="sphere.3d" />
+      </models>
+    </group>
 
     <!-- Marte -->
     <group>
