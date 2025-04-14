@@ -12,7 +12,7 @@ extern "C"
     // Funções de renderização
     void renderScene(void);
     void changeSize(int w, int h);
-    void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount, TransformType transformOrder[MAX_TRANSFORMS], float color[3], GLuint vboCurves, int vertexCountCurves);
+    void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount, TransformType transformOrder[MAX_TRANSFORMS], float color[3]);
 
 #ifdef __cplusplus
 }

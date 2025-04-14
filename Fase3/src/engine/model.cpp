@@ -173,10 +173,11 @@ void loadModel(ModelData model)
     modelVBOs.push_back(vbo);
     modelVertexCounts.push_back(vertexCount);
     int animTIdx = 0, numPoints = 100;
-    for(animTIdx = 0; animTIdx<model.transform.animated_translations.count; animTIdx++){
+    for(animTIdx = 0; animTIdx<model.transform.animated_translations.count;){
         GLuint vbo = createCatmullVBO(&model.transform.animated_translations, animTIdx, numPoints);
         modelVBOsCurves.push_back(vbo);
         modelVertexCountsCurves.push_back(numPoints);
+        animTIdx++;
     }
 }
 
