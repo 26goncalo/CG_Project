@@ -19,7 +19,7 @@ int timebase = 0;
 float frame = 0;
 
 void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount,
-               TransformType transformOrder[MAX_TRANSFORMS], float color[3])
+               TransformType transformOrder[MAX_TRANSFORMS], float color[3], GLuint vboCurves, int vertexCountCurves)
 {
     glPushMatrix();
 
@@ -43,7 +43,7 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOr
             if (animTIdx < transform.animated_translations.count)
             {
                 // Aplica a translação animada (baseada na curva Catmull-Rom)
-                renderCatmullRomCurve(&transform.animated_translations, animTIdx);
+                renderCatmullRomCurve(vboCurves, vertexCountCurves);
                 applyAnimatedTranslation(&transform.animated_translations, animTIdx, color);
                 animTIdx++;
             }
@@ -127,7 +127,7 @@ void renderScene(void)
     for (size_t i = 0; i < modelVBOs.size(); i++)
     {
         glColor3f(globalModelData[i].color[0], globalModelData[i].color[1], globalModelData[i].color[2]);
-        drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, globalModelData[i].transformOrderCount, globalModelData[i].transformOrder, globalModelData[i].color);
+        drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, globalModelData[i].transformOrderCount, globalModelData[i].transformOrder, globalModelData[i].color, modelVBOsCurves[i], modelVertexCountsCurves[i]);
     }
 
     frame++;

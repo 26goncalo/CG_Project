@@ -75,25 +75,18 @@ void getGlobalCatmullRomPoint(float gt, int numPoints, float points[][3], float 
 }
 
 // Função para desenhar a órbita baseada em Catmull-Rom
-void renderCatmullRomCurve(TranslationAnimated* ta, int idx) {
-    const int npoints = 100;  // Número de pontos para discretizar a curva
-
-    // Cria o VBO com os vértices da Catmull-Rom
-    GLuint vbo = createCatmullVBO(ta, idx, npoints);
-
+void renderCatmullRomCurve(GLuint vboCurves, int vertexCountCurves) {
     // Configura a cor desejada para a curva
     glColor3f(1.0f, 1.0f, 1.0f);
-
     // Liga o VBO e configura o array de vértices
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vboCurves);
     glEnableClientState(GL_VERTEX_ARRAY);
     glVertexPointer(3, GL_FLOAT, 0, 0);
 
     // Desenha a curva como uma linha fechada
-    glDrawArrays(GL_LINE_LOOP, 0, npoints);
+    glDrawArrays(GL_LINE_LOOP, 0, vertexCountCurves);
 
     glDisableClientState(GL_VERTEX_ARRAY);
-    // glDeleteBuffers(1, &vbo);
 }
 
 // Aplica a translação animada (com ou sem alinhamento) para a animação com índice 'idx'

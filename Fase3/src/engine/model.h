@@ -42,6 +42,8 @@ extern "C"
 extern std::vector<ModelData> globalModelData;
 extern std::vector<GLuint> modelVBOs;
 extern std::vector<int> modelVertexCounts;
+extern std::vector<GLuint> modelVBOsCurves;
+extern std::vector<int> modelVertexCountsCurves;
 #endif
 
 #endif // MODEL_H

@@ -22,7 +22,7 @@ void getCatmullRomPoint(float t,
 
 void getGlobalCatmullRomPoint(float gt, int numPoints, float points[][3], float *pos, float *deriv);
 
-void renderCatmullRomCurve(TranslationAnimated* ta, int idx);
+void renderCatmullRomCurve(GLuint vboCurves, int vertexCountCurves);
 
 void applyAnimatedTranslation(TranslationAnimated *ta, int idx, float color[3]);
 
