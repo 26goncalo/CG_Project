@@ -20,7 +20,12 @@ extern "C"
         Transform transform;
         TransformType transformOrder[MAX_TRANSFORMS]; // Ordem das transformações
         int transformOrderCount; 
-        float color[3];
+        float diffuse[3];
+        float ambient[3];
+        float specular[3];
+        float emissive[3];
+        float shininess;
+        char textureFile[256];
     } ModelData;
 
     void initModelData(ModelData *model);
@@ -28,7 +33,7 @@ extern "C"
     void readModelFromFile(ModelData *modelData);
     GLuint createModelVBO(ModelData modelData, int *vertexCountOut);
     void loadModel(ModelData model);
-    void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount, float colors[3]);
+    void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount, float diffuse[3], float ambient[3], float specular[3], float emissive[3], float shininess, const char *textureFile);
     GLuint createCatmullVBO(TranslationAnimated* ta, int idx, int npoints);
 
 #ifdef __cplusplus

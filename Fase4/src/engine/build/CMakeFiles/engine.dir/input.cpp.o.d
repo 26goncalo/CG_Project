@@ -1,7 +1,7 @@
 CMakeFiles/engine.dir/input.cpp.o: \
- /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine/input.cpp \
+ /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase4/src/engine/input.cpp \
  /usr/include/stdc-predef.h \
- /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine/input.h \
+ /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase4/src/engine/input.h \
  /usr/include/GL/glut.h /usr/include/GL/freeglut_std.h \
  /usr/include/GL/gl.h /usr/include/GL/glext.h \
  /usr/include/KHR/khrplatform.h \
@@ -56,4 +56,4 @@ CMakeFiles/engine.dir/input.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h /usr/include/alloca.h \
  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
  /usr/include/c++/13/bits/std_abs.h \
- /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase3/src/engine/camera.h
+ /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase4/src/engine/camera.h

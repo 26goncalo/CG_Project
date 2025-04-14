@@ -49,6 +49,14 @@ extern "C"
         ScaleList scales;
     } Transform;
 
+    typedef struct
+    {
+        char type[32];
+        float posX, posY, posZ; 
+        float dirX, dirY, dirZ;
+        float cutoff;       
+    } Light;
+
     // Lê o arquivo de configuração XML e atualiza variáveis globais
     void parseConfigFile(const char *filename);
 

@@ -90,8 +90,8 @@ void renderCatmullRomCurve(GLuint vboCurves, int vertexCountCurves) {
 }
 
 // Aplica a translação animada (com ou sem alinhamento) para a animação com índice 'idx'
-void applyAnimatedTranslation(TranslationAnimated* ta, int idx, float color[3]) {
-    glColor3f(color[0], color[1], color[2]);
+void applyAnimatedTranslation(TranslationAnimated* ta, int idx) {
+    // glColor3f(color[0], color[1], color[2]);
     int elapsedTime = glutGet(GLUT_ELAPSED_TIME);
     float totalTime = ta->time[idx];
     int nPoints = ta->numPoints[idx];

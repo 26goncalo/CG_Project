@@ -181,7 +181,7 @@ void loadModel(ModelData model)
     }
 }
 
-void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount, float colors[3])
+void addModelFile(const char *filename, Transform transform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount, float diffuse[3], float ambient[3], float specular[3], float emissive[3], float shininess, const char *textureFile)
 {
     ModelData md;
     initModelData(&md);
@@ -192,9 +192,15 @@ void addModelFile(const char *filename, Transform transform, TransformType trans
     for (int i = 0; i < transformOrderCount; i++) {
         md.transformOrder[i] = transformOrder[i];
     }
-    md.color[0] = colors[0];
-    md.color[1] = colors[1];
-    md.color[2] = colors[2];
+    for (int i = 0; i<3; i++){
+        md.diffuse[i] = diffuse[i];
+        md.ambient[i] = ambient[i];
+        md.specular[i] = specular[i];
+        md.emissive[i] = emissive[i];
+    }
+    md.shininess = shininess;
+    strncpy(md.textureFile, textureFile, 255);
+    md.textureFile[255] = '\0';
     globalModelData.push_back(md);
 }
 
