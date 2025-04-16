@@ -19,7 +19,9 @@
       <scale x="5" y="0" z="5" />
     </transform>
     <models>
-      <model file="plano_urban.3d" />
+      <model file="plano_urban.3d">
+        <texture file = "road.jpg" />
+      </model>
     </models>
   </group>
     
@@ -35,7 +37,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -45,7 +49,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -55,7 +61,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -65,7 +73,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -75,7 +85,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -85,7 +97,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -95,7 +109,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -105,7 +121,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -115,7 +133,9 @@
       <scale x="3" y="6" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "predio.jpg" />
+      </model>
     </models>
   </group>
 
@@ -131,7 +151,9 @@
       <scale x="5" y="15" z="5" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "arranha_ceus.jpg" />
+      </model>
     </models>
   </group>
 
@@ -141,7 +163,9 @@
       <scale x="5" y="15" z="5" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "arranha_ceus.jpg" />
+      </model>
     </models>
   </group>
 
@@ -151,7 +175,9 @@
       <scale x="5" y="15" z="5" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "arranha_ceus.jpg" />
+      </model>
     </models>
   </group>
 
@@ -161,7 +187,9 @@
       <scale x="5" y="15" z="5" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "arranha_ceus.jpg" />
+      </model>
     </models>
   </group>
 
@@ -177,7 +205,9 @@
       <scale x="5" y="10" z="5" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "afunilado.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -186,7 +216,9 @@
       <scale x="4" y="5" z="4" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "afunilado.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -195,7 +227,9 @@
       <scale x="3" y="4" z="3" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "afunilado.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -204,7 +238,9 @@
       <scale x="2" y="3" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "afunilado.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -213,7 +249,9 @@
       <scale x="1" y="2" z="1" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "afunilado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -229,7 +267,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -239,7 +279,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -249,7 +291,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -259,7 +303,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -269,7 +315,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -279,7 +327,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -289,7 +339,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -299,7 +351,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -309,7 +363,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -319,7 +375,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -329,7 +387,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -339,7 +399,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -349,7 +411,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -359,7 +423,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -369,7 +435,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -379,7 +447,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -389,7 +459,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -399,7 +471,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -409,7 +483,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -419,7 +495,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -429,7 +507,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -439,7 +519,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -449,7 +531,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -459,7 +543,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -469,7 +555,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -479,7 +567,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -489,7 +579,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -499,7 +591,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -509,7 +603,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -519,7 +615,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -529,7 +627,9 @@
       <scale x="2" y="4" z="2" />
     </transform>
     <models>
-      <model file="box.3d" />
+      <model file="box.3d">
+        <texture file = "casa.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -539,7 +639,9 @@
       <scale x="3" y="1.5" z="3" />
     </transform>
     <models>
-      <model file="telhado.3d" />
+      <model file="telhado.3d">
+        <texture file = "telhado.jpg" />
+      </model>
     </models>
   </group>
 
@@ -555,7 +657,9 @@
       <scale x="24" y="0" z="100" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -565,7 +669,9 @@
       <scale x="8" y="0" z="40" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -575,7 +681,9 @@
       <scale x="24" y="0" z="8" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -585,7 +693,9 @@
       <scale x="52" y="0" z="7" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -595,7 +705,9 @@
       <scale x="7" y="0" z="55" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -605,7 +717,9 @@
       <scale x="52" y="0" z="7" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -615,7 +729,9 @@
       <scale x="6" y="0" z="17" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -625,7 +741,9 @@
       <scale x="11" y="0" z="6" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -635,7 +753,9 @@
       <scale x="6" y="0" z="6" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -645,7 +765,9 @@
       <scale x="5" y="0" z="13" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -655,7 +777,9 @@
       <scale x="27" y="0" z="6" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -665,7 +789,9 @@
       <scale x="6" y="0" z="15" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -675,7 +801,9 @@
       <scale x="7" y="0" z="6" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -685,7 +813,9 @@
       <scale x="6" y="0" z="10" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -695,7 +825,9 @@
       <scale x="6" y="0" z="32" />
     </transform>
     <models>
-      <model file="rua.3d" />
+      <model file="rua.3d">
+        <texture file = "rua.jpg" />
+      </model>
     </models>
   </group>
 
@@ -710,7 +842,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -719,7 +853,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -729,7 +865,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -738,7 +876,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -748,7 +888,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -757,7 +899,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -767,7 +911,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -776,7 +922,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -786,7 +934,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -795,7 +945,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -805,7 +957,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -814,7 +968,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -824,7 +980,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -833,7 +991,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -843,7 +1003,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -852,7 +1014,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -862,7 +1026,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -871,7 +1037,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -881,7 +1049,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -890,7 +1060,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -900,7 +1072,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -909,7 +1083,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -919,7 +1095,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -928,7 +1106,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -938,7 +1118,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -947,7 +1129,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -957,7 +1141,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -966,7 +1152,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -976,7 +1164,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -985,7 +1175,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -995,7 +1187,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1004,7 +1198,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1014,7 +1210,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1023,7 +1221,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1033,7 +1233,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1042,7 +1244,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1052,7 +1256,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1061,7 +1267,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1071,7 +1279,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1080,7 +1290,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1090,7 +1302,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1099,7 +1313,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1109,7 +1325,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1118,7 +1336,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1128,7 +1348,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1137,7 +1359,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1147,7 +1371,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1156,7 +1382,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1166,7 +1394,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1175,7 +1405,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1185,7 +1417,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1194,7 +1428,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1204,7 +1440,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1213,7 +1451,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1223,7 +1463,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1232,7 +1474,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1242,7 +1486,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1251,7 +1497,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1261,7 +1509,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1270,7 +1520,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1280,7 +1532,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1289,7 +1543,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1299,7 +1555,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1308,7 +1566,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1318,7 +1578,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1327,7 +1589,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1337,7 +1601,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1346,7 +1612,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1356,7 +1624,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1365,7 +1635,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1375,7 +1647,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1384,7 +1658,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1394,7 +1670,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1403,7 +1681,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1413,7 +1693,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1422,7 +1704,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1432,7 +1716,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1441,7 +1727,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1451,7 +1739,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1460,7 +1750,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1470,7 +1762,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1479,7 +1773,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1489,7 +1785,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1498,7 +1796,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1508,7 +1808,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1517,7 +1819,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1527,7 +1831,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1536,7 +1842,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1546,7 +1854,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1555,7 +1865,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1565,7 +1877,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1574,7 +1888,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1584,7 +1900,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1593,7 +1911,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1603,7 +1923,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1612,7 +1934,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1622,7 +1946,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1631,7 +1957,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1641,7 +1969,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1650,7 +1980,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1660,7 +1992,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1669,7 +2003,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1679,7 +2015,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1688,7 +2026,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1698,7 +2038,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1707,7 +2049,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1717,7 +2061,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1726,7 +2072,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1736,7 +2084,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1745,7 +2095,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1755,7 +2107,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1764,7 +2118,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1774,7 +2130,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1783,7 +2141,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1793,7 +2153,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1802,7 +2164,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1812,7 +2176,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1821,7 +2187,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1831,7 +2199,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1840,7 +2210,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1850,7 +2222,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1859,7 +2233,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1869,7 +2245,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1878,7 +2256,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1888,7 +2268,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1897,7 +2279,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1907,7 +2291,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1916,7 +2302,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1926,7 +2314,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1935,7 +2325,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1945,7 +2337,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1954,7 +2348,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1964,7 +2360,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1973,7 +2371,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -1983,7 +2383,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -1992,7 +2394,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2002,7 +2406,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2011,7 +2417,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2021,7 +2429,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2030,7 +2440,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2040,7 +2452,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2049,7 +2463,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2059,7 +2475,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2068,7 +2486,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2078,7 +2498,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2087,7 +2509,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2097,7 +2521,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2106,7 +2532,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2116,7 +2544,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2125,7 +2555,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2135,7 +2567,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2144,7 +2578,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2154,7 +2590,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2163,7 +2601,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2173,7 +2613,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2182,7 +2624,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2192,7 +2636,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2201,7 +2647,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2211,7 +2659,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2220,7 +2670,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2230,7 +2682,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2239,7 +2693,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2249,7 +2705,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2258,7 +2716,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2268,7 +2728,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2277,7 +2739,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2287,7 +2751,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2296,7 +2762,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2306,7 +2774,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2315,7 +2785,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2325,7 +2797,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2334,7 +2808,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2344,7 +2820,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2353,7 +2831,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2363,7 +2843,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2372,7 +2854,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2382,7 +2866,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2391,7 +2877,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2401,7 +2889,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2410,7 +2900,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2420,7 +2912,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2429,7 +2923,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2439,7 +2935,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2448,7 +2946,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2458,7 +2958,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2467,7 +2969,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2477,7 +2981,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2486,7 +2992,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2496,7 +3004,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2505,7 +3015,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2515,7 +3027,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2524,7 +3038,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2534,7 +3050,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2543,7 +3061,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2553,7 +3073,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2562,7 +3084,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2572,7 +3096,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2581,7 +3107,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2591,7 +3119,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2600,7 +3130,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2610,7 +3142,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2619,7 +3153,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2629,7 +3165,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2638,7 +3176,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2648,7 +3188,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2657,7 +3199,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2667,7 +3211,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2676,7 +3222,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2686,7 +3234,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2695,7 +3245,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2705,7 +3257,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2714,7 +3268,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2724,7 +3280,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2733,7 +3291,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2743,7 +3303,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2752,7 +3314,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2762,7 +3326,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2771,7 +3337,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2781,7 +3349,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2790,7 +3360,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2800,7 +3372,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2809,7 +3383,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2819,7 +3395,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2828,7 +3406,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2838,7 +3418,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2847,7 +3429,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2857,7 +3441,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2866,7 +3452,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2876,7 +3464,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2885,7 +3475,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2895,7 +3487,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2904,7 +3498,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2914,7 +3510,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2923,7 +3521,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2933,7 +3533,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2942,7 +3544,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2952,7 +3556,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2961,7 +3567,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2971,7 +3579,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2980,7 +3590,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -2990,7 +3602,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -2999,7 +3613,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3009,7 +3625,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3018,7 +3636,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3028,7 +3648,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3037,7 +3659,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3047,7 +3671,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3056,7 +3682,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3066,7 +3694,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3075,7 +3705,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3085,7 +3717,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3094,7 +3728,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3104,7 +3740,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3113,7 +3751,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3123,7 +3763,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3132,7 +3774,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 
@@ -3142,7 +3786,9 @@
       <scale x="0.5" y="2" z="0.5" />
     </transform>
     <models>
-      <model file="cylinder.3d" />
+      <model file="cylinder.3d">
+        <texture file = "tronco.jpg" />
+      </model>
     </models>
   </group>
   <group>
@@ -3151,7 +3797,9 @@
       <scale x="1.5" y="1.5" z="1.5" />
     </transform>
     <models>
-      <model file="sphere.3d" />
+      <model file="sphere.3d">
+        <texture file = "copa.jpg" />
+      </model>
     </models>
   </group>
 </world>
