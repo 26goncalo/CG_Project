@@ -4,6 +4,12 @@ v 10 0 10
 v -10 0 -10
 v 10 0 -10
 
+# Coordenadas
+c 0 0
+c 1 0
+c 0 1
+c 1 1
+
 # Faces
 f 0 1 3 2
 f 2 3 1 0
