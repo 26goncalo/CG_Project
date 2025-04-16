@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <GL/glut.h>
+#include <math.h>
 
 #ifdef __cplusplus
 #include <vector>
@@ -16,6 +17,7 @@ using namespace std;
 //  Vetor global para armazenar os modelos com as suas transformações
 vector<ModelData> globalModelData;
 vector<GLuint> modelVBOs;
+vector<GLuint> normalVBOs;
 vector<int> modelVertexCounts;
 vector<GLuint> modelVBOsCurves;
 vector<int> modelVertexCountsCurves;
@@ -29,29 +31,62 @@ typedef struct
 void initModelData(ModelData *model)
 {
     model->vertices = NULL;
+    model->normais = NULL;
     model->floatCount = 0;
     model->capacity = 0;
 }
 
-void addModelVertex(ModelData *model, float x, float y, float z)
+Vertex3d computeNormal(Vertex3d v1, Vertex3d v2, Vertex3d v3)
 {
+    Vertex3d u = {v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
+    Vertex3d v = {v3.x - v1.x, v3.y - v1.y, v3.z - v1.z};
+    Vertex3d normal;
+    normal.x = u.y * v.z - u.z * v.y;
+    normal.y = u.z * v.x - u.x * v.z;
+    normal.z = u.x * v.y - u.y * v.x;
+    // Normaliza
+    float length = sqrt(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
+    if (length != 0.0f)
+    {
+        normal.x /= length;
+        normal.y /= length;
+        normal.z /= length;
+    }
+    return normal;
+}
+
+void addModelVertexAndNormal(ModelData *model, float vx, float vy, float vz,
+                             float nx, float ny, float nz)
+{
+    // Realocar se necessário
     if (model->floatCount + 3 > model->capacity)
     {
         if (model->capacity == 0)
             model->capacity = 256;
         else
             model->capacity *= 2;
-        float *newVertices = (float *)realloc(model->vertices, model->capacity * sizeof(float));
-        if (!newVertices)
+
+        model->vertices = (float *)realloc(model->vertices, model->capacity * sizeof(float));
+        model->normais = (float *)realloc(model->normais, model->capacity * sizeof(float));
+
+        if (!model->vertices || !model->normais)
         {
-            fprintf(stderr, "Erro: Falha ao realocar memória\n");
+            fprintf(stderr, "Erro ao realocar memória\n");
             exit(1);
         }
-        model->vertices = newVertices;
     }
-    model->vertices[model->floatCount++] = x;
-    model->vertices[model->floatCount++] = y;
-    model->vertices[model->floatCount++] = z;
+
+    model->vertices[model->floatCount] = vx;
+    model->normais[model->floatCount] = nx;
+    model->floatCount++;
+
+    model->vertices[model->floatCount] = vy;
+    model->normais[model->floatCount] = ny;
+    model->floatCount++;
+
+    model->vertices[model->floatCount] = vz;
+    model->normais[model->floatCount] = nz;
+    model->floatCount++;
 }
 
 void readModelFromFile(ModelData *modelData)
@@ -104,48 +139,27 @@ void readModelFromFile(ModelData *modelData)
             int count = 0;
             while ((token = strtok(NULL, " \t\n")) != NULL)
                 indices[count++] = atoi(token);
-            if (count < 3)
+            if (count < 4)
                 continue;
             if (count == 4)
             {
                 // Triangulação para quadriláteros
-                addModelVertex(modelData, fileVertices[indices[0]].x,
-                               fileVertices[indices[0]].y,
-                               fileVertices[indices[0]].z);
-                addModelVertex(modelData, fileVertices[indices[1]].x,
-                               fileVertices[indices[1]].y,
-                               fileVertices[indices[1]].z);
-                addModelVertex(modelData, fileVertices[indices[3]].x,
-                               fileVertices[indices[3]].y,
-                               fileVertices[indices[3]].z);
+                Vertex3d n1 = computeNormal(
+                    fileVertices[indices[0]],
+                    fileVertices[indices[1]],
+                    fileVertices[indices[2]]);
+                addModelVertexAndNormal(modelData, fileVertices[indices[0]].x, fileVertices[indices[0]].y, fileVertices[indices[0]].z, n1.x, n1.y, n1.z);
+                addModelVertexAndNormal(modelData, fileVertices[indices[1]].x, fileVertices[indices[1]].y, fileVertices[indices[1]].z, n1.x, n1.y, n1.z);
+                addModelVertexAndNormal(modelData, fileVertices[indices[2]].x, fileVertices[indices[2]].y, fileVertices[indices[2]].z, n1.x, n1.y, n1.z);
+                
 
-                addModelVertex(modelData, fileVertices[indices[1]].x,
-                               fileVertices[indices[1]].y,
-                               fileVertices[indices[1]].z);
-                addModelVertex(modelData, fileVertices[indices[2]].x,
-                               fileVertices[indices[2]].y,
-                               fileVertices[indices[2]].z);
-                addModelVertex(modelData, fileVertices[indices[3]].x,
-                               fileVertices[indices[3]].y,
-                               fileVertices[indices[3]].z);
-            }
-            else
-            {
-                for (int i = 1; i < count - 1; i++)
-                {
-                    addModelVertex(modelData,
-                                   fileVertices[indices[0]].x,
-                                   fileVertices[indices[0]].y,
-                                   fileVertices[indices[0]].z);
-                    addModelVertex(modelData,
-                                   fileVertices[indices[i]].x,
-                                   fileVertices[indices[i]].y,
-                                   fileVertices[indices[i]].z);
-                    addModelVertex(modelData,
-                                   fileVertices[indices[i + 1]].x,
-                                   fileVertices[indices[i + 1]].y,
-                                   fileVertices[indices[i + 1]].z);
-                }
+                Vertex3d n2 = computeNormal(
+                    fileVertices[indices[0]],
+                    fileVertices[indices[2]],
+                    fileVertices[indices[3]]);
+                addModelVertexAndNormal(modelData, fileVertices[indices[0]].x, fileVertices[indices[0]].y, fileVertices[indices[0]].z, n2.x, n2.y, n2.z);
+                addModelVertexAndNormal(modelData, fileVertices[indices[2]].x, fileVertices[indices[2]].y, fileVertices[indices[2]].z, n2.x, n2.y, n2.z);
+                addModelVertexAndNormal(modelData, fileVertices[indices[3]].x, fileVertices[indices[3]].y, fileVertices[indices[3]].z, n2.x, n2.y, n2.z);
             }
         }
     }
@@ -165,19 +179,31 @@ GLuint createModelVBO(ModelData modelData, int *vertexCountOut)
     return vbo;
 }
 
-void loadModel(ModelData model)
+GLuint createNormalsVBO(ModelData modelData)
 {
-    readModelFromFile(&model);
+    GLuint vbo;
+    glGenBuffers(1, &vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, modelData.floatCount * sizeof(float), modelData.normais, GL_STATIC_DRAW);
+    free(modelData.normais);
+    return vbo;
+}
+
+void loadModel(ModelData *model)
+{
+    readModelFromFile(model);
     int vertexCount;
-    GLuint vbo = createModelVBO(model, &vertexCount);
+    GLuint vbo = createModelVBO(*model, &vertexCount);
     modelVBOs.push_back(vbo);
     modelVertexCounts.push_back(vertexCount);
+    GLuint normalsVbo = createNormalsVBO(*model);
+    normalVBOs.push_back(normalsVbo);
     int animTIdx = 0, numPoints = 100;
-    for(animTIdx = 0; animTIdx<model.transform.animated_translations.count;){
-        GLuint vbo = createCatmullVBO(&model.transform.animated_translations, animTIdx, numPoints);
-        modelVBOsCurves.push_back(vbo);
+    for (animTIdx = 0; animTIdx < model->transform.animated_translations.count; animTIdx++)
+    {
+        GLuint curvesVbo = createCatmullVBO(&model->transform.animated_translations, animTIdx, numPoints);
+        modelVBOsCurves.push_back(curvesVbo);
         modelVertexCountsCurves.push_back(numPoints);
-        animTIdx++;
     }
 }
 
@@ -189,10 +215,12 @@ void addModelFile(const char *filename, Transform transform, TransformType trans
     md.modelFile[255] = '\0';
     md.transform = transform;
     md.transformOrderCount = transformOrderCount;
-    for (int i = 0; i < transformOrderCount; i++) {
+    for (int i = 0; i < transformOrderCount; i++)
+    {
         md.transformOrder[i] = transformOrder[i];
     }
-    for (int i = 0; i<3; i++){
+    for (int i = 0; i < 4; i++)
+    {
         md.diffuse[i] = diffuse[i];
         md.ambient[i] = ambient[i];
         md.specular[i] = specular[i];
@@ -204,14 +232,15 @@ void addModelFile(const char *filename, Transform transform, TransformType trans
     globalModelData.push_back(md);
 }
 
-
 // Função para construir um array de vértices da curva e criar um VBO
-GLuint createCatmullVBO(TranslationAnimated* ta, int idx, int npoints) {
+GLuint createCatmullVBO(TranslationAnimated *ta, int idx, int npoints)
+{
     std::vector<float> vertices(npoints * 3); // Cada ponto tem 3 floats (x,y,z)
     float pos[3], deriv[3];
 
     // Calcula os pontos da curva e guarda no vetor
-    for (int i = 0; i < npoints; i++) {
+    for (int i = 0; i < npoints; i++)
+    {
         float gt = float(i) / float(npoints);
         getGlobalCatmullRomPoint(gt, ta->numPoints[idx], ta->points[idx], pos, deriv);
         vertices[i * 3 + 0] = pos[0];

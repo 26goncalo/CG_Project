@@ -33,12 +33,6 @@ int main(int argc, char **argv)
     glutInitWindowSize(windowWidth, windowHeight);
     glutCreateWindow("CG Engine");
 
-    glewInit();
-    // Carrega os modelos especificados no arquivo de configuração
-    for (size_t i = 0; i < globalModelData.size(); i++)
-    {
-        loadModel(globalModelData[i]);
-    }
     // Registra callbacks do GLUT
     glutDisplayFunc(renderScene);
     glutIdleFunc(renderScene);
@@ -46,10 +40,32 @@ int main(int argc, char **argv)
     glutKeyboardFunc(keyboard);
     glutSpecialFunc(processSpecialKeys);
 
+    
+    #ifndef __APPLE__	
+    // init GLEW
+    glewInit();
+    #endif	
+    
     // Configurações do OpenGL
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
     glPolygonMode(GL_FRONT, GL_LINE);
+
+    glEnable(GL_LIGHTING);
+    for (size_t i = 0; i < globalLights.size(); i++) {
+        GLenum lightID = GL_LIGHT0 + i;
+        glEnable(lightID);
+    }
+    // glEnable(GL_NORMALIZE);
+    glEnable(GL_RESCALE_NORMAL);
+    float amb[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+	glLightModelfv(GL_LIGHT_MODEL_AMBIENT, amb);
+      
+    // Carrega os modelos especificados no arquivo de configuração
+    for (size_t i = 0; i < globalModelData.size(); i++)
+    {
+        loadModel(&globalModelData[i]);
+    }
 
     glutMainLoop();
     return 0;

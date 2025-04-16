@@ -14,7 +14,8 @@ extern "C"
     void changeSize(int w, int h);
     void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount,
         TransformType transformOrder[MAX_TRANSFORMS], float diffuse[3], float ambient[3],
-        float specular[3], float emissive[3], float shininess);
+        float specular[3], float emissive[3], float shininess, GLuint normalVBO);
+    void setupLights();
 
 #ifdef __cplusplus
 }

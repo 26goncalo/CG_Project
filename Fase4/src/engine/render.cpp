@@ -21,7 +21,7 @@ int indexVBOCurves = 0;
 
 void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount,
                TransformType transformOrder[MAX_TRANSFORMS], float diffuse[3], float ambient[3],
-               float specular[3], float emissive[3], float shininess)
+               float specular[3], float emissive[3], float shininess, GLuint normalVBO)
 {
     glPushMatrix();
 
@@ -83,11 +83,18 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOr
     }
 
     // Desenha o modelo
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glEnableClientState(GL_VERTEX_ARRAY);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glVertexPointer(3, GL_FLOAT, 0, 0);
+    
+    glEnableClientState(GL_NORMAL_ARRAY);
+    glBindBuffer(GL_ARRAY_BUFFER, normalVBO);
+    glNormalPointer(GL_FLOAT,0,0);
+
     glDrawArrays(GL_TRIANGLES, 0, vertexCount);
+
     glDisableClientState(GL_VERTEX_ARRAY);
+    glDisableClientState(GL_NORMAL_ARRAY);
 
     glPopMatrix();
 }
@@ -104,9 +111,12 @@ void renderScene(void)
               camLookAt[0], camLookAt[1], camLookAt[2],
               camUp[0], camUp[1], camUp[2]);
 
+    setupLights();
+
     // Aplica a escala global
     glScalef(scaleFactor, scaleFactor, scaleFactor);
 
+    glDisable(GL_LIGHTING);
     // Desenha os eixos
     glBegin(GL_LINES);
     // Eixo X (vermelho)
@@ -122,6 +132,7 @@ void renderScene(void)
     glVertex3f(0.0f, 0.0f, -10000.0f);
     glVertex3f(0.0f, 0.0f, 10000.0f);
     glEnd();
+    glEnable(GL_LIGHTING);
 
     // Aplica transformações na figura
     glTranslatef(posX, 0.0f, posZ);
@@ -131,11 +142,15 @@ void renderScene(void)
     // Desenha todos os modelos carregados
     for (size_t i = 0; i < modelVBOs.size(); i++)
     {
-        // glColor3f(globalModelData[i].color[0], globalModelData[i].color[1], globalModelData[i].color[2]);
+        glMaterialfv (GL_FRONT, GL_AMBIENT, globalModelData[i].ambient);
+	    glMaterialfv (GL_FRONT, GL_DIFFUSE, globalModelData[i].diffuse);
+	    glMaterialfv (GL_FRONT, GL_SPECULAR, globalModelData[i].specular);
+        glMaterialfv(GL_FRONT, GL_EMISSION, globalModelData[i].emissive);
+	    glMaterialf (GL_FRONT, GL_SHININESS, globalModelData[i].shininess);
         drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, 
             globalModelData[i].transformOrderCount, globalModelData[i].transformOrder, 
             globalModelData[i].diffuse, globalModelData[i].ambient, globalModelData[i].specular,
-            globalModelData[i].emissive, globalModelData[i].shininess);
+            globalModelData[i].emissive, globalModelData[i].shininess, normalVBOs[i]);
         if (i == modelVBOs.size()-1) indexVBOCurves = 0; 
     }
 
@@ -162,4 +177,31 @@ void changeSize(int w, int h)
     glViewport(0, 0, w, h);
     gluPerspective(camFov, ratio, camNear, camFar);
     glMatrixMode(GL_MODELVIEW);
+}
+
+void setupLights() {
+    float diffuse[4]  = {1.0f, 1.0f, 1.0f, 1.0f};  // branco
+    float specular[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+    for (size_t i = 0; i < globalLights.size(); i++) {
+        GLenum lightID = GL_LIGHT0 + i;
+        
+        // Configura os parâmetros de iluminação com base no tipo da luz
+        if (strcmp(globalLights[i].type, "point") == 0) {
+            float pos[4] = { globalLights[i].posX, globalLights[i].posY, globalLights[i].posZ, 1.0f };
+            glLightfv(lightID, GL_POSITION, pos);
+        }
+        else if (strcmp(globalLights[i].type, "directional") == 0) {
+            float pos[4] = { globalLights[i].dirX, globalLights[i].dirY, globalLights[i].dirZ, 0.0f };
+            glLightfv(lightID, GL_POSITION, pos);
+        }
+        else if (strcmp(globalLights[i].type, "spot") == 0) {
+            float pos[4] = { globalLights[i].posX, globalLights[i].posY, globalLights[i].posZ, 1.0f };
+            float direction[3] = { globalLights[i].dirX, globalLights[i].dirY, globalLights[i].dirZ };
+            glLightfv(lightID, GL_POSITION, pos);
+            glLightfv(lightID, GL_SPOT_DIRECTION, direction);
+            glLightf(lightID, GL_SPOT_CUTOFF, globalLights[i].cutoff);
+        }
+        glLightfv(lightID, GL_DIFFUSE, diffuse);
+        glLightfv(lightID, GL_SPECULAR, specular);
+    }
 }

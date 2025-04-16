@@ -1,12 +1,13 @@
 #ifndef NEW_TRANSLATION_ROTATION
 #define NEW_TRANSLATION_ROTATION
 
+#include <GL/glut.h>
+#include "config.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#include <GL/glut.h>
-#include "config.h"
 
 void buildRotMatrix(float *x, float *y, float *z, float *m);
 

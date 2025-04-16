@@ -10,8 +10,15 @@
 
 #ifdef __cplusplus
 #include <vector>
+#include <string>
 using namespace std;
 #endif
+
+#ifdef __cplusplus
+// Definição da variável global
+std::vector<Light> globalLights;
+#endif
+
 
 int windowWidth = 800;
 int windowHeight = 600;
@@ -21,11 +28,6 @@ float camRadius;
 extern float camPos[3];
 extern float camLookAt[3];
 extern float camUp[3];
-
-#ifdef __cplusplus
-//  Vetor global para armazenar luzes
-vector<Light> globalLights;
-#endif
 
 // Função recursiva para fazer parsing dos grupos e das transformações
 void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount)
@@ -167,10 +169,10 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                     char modelName[256];
                     char textureFile[256];
                     // Define valores padrão para o material
-                    float diffuse[3] = {200.0f, 200.0f, 200.0f};
-                    float ambient[3] = {50.0f, 50.0f, 50.0f};
-                    float specular[3] = {0.0f, 0.0f, 0.0f};
-                    float emissive[3] = {0.0f, 0.0f, 0.0f};
+                    float diffuse[4] = {200.0f/255.0f, 200.0f/255.0f, 200.0f/255.0f, 1.0f};
+                    float ambient[4] = {50.0f/255.0f, 50.0f/255.0f, 50.0f/255.0f, 1.0f};
+                    float specular[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+                    float emissive[4] = {0.0f, 0.0f, 0.0f, 1.0f};
                     float shininess = 0.0f;
                     if (sscanf(line, " <model file = \"%255[^\"]\"", modelName) == 1)
                     {
@@ -188,21 +190,37 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                             {
                                 sscanf(line, " <diffuse R = \"%f\" G = \"%f\" B = \"%f\"",
                                        &diffuse[0], &diffuse[1], &diffuse[2]);
+                                diffuse[0] = diffuse[0]/255.0f;
+                                diffuse[1] = diffuse[1]/255.0f;
+                                diffuse[2] = diffuse[2]/255.0f;
+                                diffuse[3] = 1.0f;
                             }
                             if (strstr(line, "<ambient") != NULL)
                             {
                                 sscanf(line, " <ambient R = \"%f\" G = \"%f\" B = \"%f\"",
                                        &ambient[0], &ambient[1], &ambient[2]);
+                                ambient[0] = ambient[0]/255.0f;
+                                ambient[1] = ambient[1]/255.0f;
+                                ambient[2] = ambient[2]/255.0f;
+                                ambient[3] = 1.0f;
                             }
                             if (strstr(line, "<specular") != NULL)
                             {
                                 sscanf(line, " <specular R = \"%f\" G = \"%f\" B = \"%f\"",
                                        &specular[0], &specular[1], &specular[2]);
+                                specular[0] = specular[0]/255.0f;
+                                specular[1] = specular[1]/255.0f;
+                                specular[2] = specular[2]/255.0f;
+                                specular[3] = 1.0f;
                             }
                             if (strstr(line, "<emissive") != NULL)
                             {
                                 sscanf(line, " <emissive R = \"%f\" G = \"%f\" B = \"%f\"",
                                        &emissive[0], &emissive[1], &emissive[2]);
+                                emissive[0] = emissive[0]/255.0f;
+                                emissive[1] = emissive[1]/255.0f;
+                                emissive[2] = emissive[2]/255.0f;
+                                emissive[3] = 1.0f;
                             }
                             if (strstr(line, "<shininess") != NULL)
                             {
@@ -357,7 +375,6 @@ void parseConfigFile(const char *filename)
                                    temp, &light.posX, &light.posY, &light.posZ,
                                    &light.dirX, &light.dirY, &light.dirZ, &light.cutoff);
                         }
-                        // CHAMAR FUNÇÃO PARA TRABAHAR COM A LIGHT
                         globalLights.push_back(light);
                     }
                 }
