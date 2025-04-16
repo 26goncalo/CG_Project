@@ -5,6 +5,7 @@
 // Definição dos vetores globais
 std::vector<Vertex> vertices;
 std::vector<Face> faces;
+std::vector<Coordenada> coordenadas;
 
 // -----------------------------------BOX----------------------------------
 void createBox(int half, int divisions)
@@ -21,6 +22,8 @@ void createBox(int half, int divisions)
             v.y = -half + j * step;
             v.z = half;
             vertices.push_back(v);
+            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
+            coordenadas.push_back(uv);
         }
     }
     for (int j = 0; j < divisions; ++j)
@@ -47,6 +50,8 @@ void createBox(int half, int divisions)
             v.y = -half + j * step;
             v.z = -half;
             vertices.push_back(v);
+            Coordenada uv = {1.0f - (float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
+            coordenadas.push_back(uv);
         }
     }
     for (int j = 0; j < divisions; ++j)
@@ -73,6 +78,8 @@ void createBox(int half, int divisions)
             v.y = -half + j * step;
             v.z = half - i * step;
             vertices.push_back(v);
+            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
+            coordenadas.push_back(uv);
         }
     }
     for (int j = 0; j < divisions; ++j)
@@ -99,6 +106,8 @@ void createBox(int half, int divisions)
             v.y = -half + j * step;
             v.z = -half + i * step;
             vertices.push_back(v);
+            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
+            coordenadas.push_back(uv);
         }
     }
     for (int j = 0; j < divisions; ++j)
@@ -125,6 +134,8 @@ void createBox(int half, int divisions)
             v.y = half;
             v.z = half - j * step;
             vertices.push_back(v);
+            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
+            coordenadas.push_back(uv);
         }
     }
     for (int j = 0; j < divisions; ++j)
@@ -151,6 +162,8 @@ void createBox(int half, int divisions)
             v.y = -half;
             v.z = -half + j * step;
             vertices.push_back(v);
+            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
+            coordenadas.push_back(uv);
         }
     }
     for (int j = 0; j < divisions; ++j)
@@ -181,6 +194,10 @@ void createPlane(float length, int divisions)
             v.y = 0;
             v.z = half - j * step;
             vertices.push_back(v);
+            Coordenada coord;
+            coord.u = (float)i / divisions;  // Mapeia a coordenada x para [0, 1]
+            coord.v = (float)j / divisions;  // Mapeia a coordenada z para [0, 1]
+            coordenadas.push_back(coord);
         }
     }
 
@@ -217,6 +234,10 @@ void createSphere(float radius, int slices, int stacks)
             v.y = radius * sin(beta);
             v.z = radius * cos(beta) * cos(alpha);
             vertices.push_back(v);
+            Coordenada coord;
+            coord.u = (float)j / slices;  // Mapeia o ângulo alpha para [0, 1]
+            coord.v = (float)i / stacks;  // Mapeia o ângulo beta para [0, 1]
+            coordenadas.push_back(coord);
         }
     }
 
@@ -250,6 +271,10 @@ void createCone(float bottomRadius, float height, int slices, int stacks)
             v.y = y;
             v.z = r * cos(angle);
             vertices.push_back(v);
+            Coordenada coord;
+            coord.u = (float)j / slices;  // Mapeia o ângulo ao redor do cone
+            coord.v = t;  // Mapeia a altura ao longo do cone
+            coordenadas.push_back(coord);
         }
     }
     for (int i = 0; i < stacks; i++)
@@ -267,6 +292,10 @@ void createCone(float bottomRadius, float height, int slices, int stacks)
     Vertex center = {0, 0, 0};
     vertices.push_back(center);
     int centerIndex = offset;
+    Coordenada centerCoord;
+    centerCoord.u = 0.0f;  // Centro da base tem u = 0
+    centerCoord.v = 0.0f;  // Centro da base tem v = 0
+    coordenadas.push_back(centerCoord);
     for (int j = 0; j <= slices; j++)
     {
         float angle = j * 2.0f * M_PI / slices;
@@ -275,6 +304,10 @@ void createCone(float bottomRadius, float height, int slices, int stacks)
         v.y = 0;
         v.z = bottomRadius * sin(angle);
         vertices.push_back(v);
+        Coordenada coord;
+        coord.u = (float)j / slices;  // Mapeia o ângulo ao redor da base
+        coord.v = 1.0f;  // Base tem coordenada v constante igual a 1
+        coordenadas.push_back(coord);
     }
     for (int j = 0; j < slices; j++)
     {
@@ -306,6 +339,12 @@ void createCylinder(float radius, float height, int slices)
         vertices.push_back(v);
         v.y = halfHeight;
         vertices.push_back(v);
+        Coordenada coord;
+        coord.u = (float)i / slices;  // mapeia o ângulo ao longo da circunferência
+        coord.v = 0.0f;  // Coordenada UV da base (não alteramos a altura aqui)
+        coordenadas.push_back(coord);
+        coord.v = 1.0f;  // Coordenada UV para o topo
+        coordenadas.push_back(coord);
     }
     for (int i = 0; i < slices; i++)
     {
@@ -321,6 +360,10 @@ void createCylinder(float radius, float height, int slices)
     Vertex topCenter = {0, halfHeight, 0};
     vertices.push_back(topCenter);
     int topCenterIndex = offset;
+    Coordenada centerCoord;
+    centerCoord.u = 0.5f;  // O centro da base terá u = 0.5
+    centerCoord.v = 0.5f;  // O centro da base terá v = 0.5
+    coordenadas.push_back(centerCoord);
     for (int i = 0; i <= slices; i++)
     {
         angle = i * 2.0f * M_PI / slices;
@@ -329,6 +372,10 @@ void createCylinder(float radius, float height, int slices)
         v.y = halfHeight;
         v.z = radius * cos(angle);
         vertices.push_back(v);
+        Coordenada coord;
+        coord.u = (float)i / slices;  // Mapeia o ângulo ao redor do topo
+        coord.v = 0.0f;
+        coordenadas.push_back(coord);
     }
     for (int i = 0; i < slices; i++)
     {
@@ -342,6 +389,10 @@ void createCylinder(float radius, float height, int slices)
     Vertex bottomCenter = {0, -halfHeight, 0};
     vertices.push_back(bottomCenter);
     int bottomCenterIndex = offset;
+    Coordenada bottomCenterCoord;
+    bottomCenterCoord.u = 0.5f;  // O centro da base terá u = 0.5
+    bottomCenterCoord.v = 0.5f;  // O centro da base terá v = 0.5
+    coordenadas.push_back(bottomCenterCoord);
     for (int i = 0; i <= slices; i++)
     {
         angle = i * 2.0f * M_PI / slices;
@@ -350,6 +401,10 @@ void createCylinder(float radius, float height, int slices)
         v.y = -halfHeight;
         v.z = radius * cos(angle);
         vertices.push_back(v);
+        Coordenada coord;
+        coord.u = (float)i / slices;  // Mapeia o ângulo ao redor da base
+        coord.v = 0.0f; 
+        coordenadas.push_back(coord);
     }
     for (int i = 0; i < slices; i++)
     {
@@ -377,6 +432,10 @@ void createTorus(float majorRadius, float minorRadius, int slices, int stacks)
             v.y = (majorRadius + minorRadius * cos(beta)) * sin(alpha);
             v.z = minorRadius * sin(beta);
             vertices.push_back(v);
+            Coordenada coord;
+            coord.u = (float)j / slices; // ao longo da circunferência exterior
+            coord.v = (float)i / stacks; // ao longo da secção circular interior
+            coordenadas.push_back(coord);
         }
     }
 
@@ -449,6 +508,10 @@ void createBezierPatches(const std::vector<std::vector<int>>& patches, const std
                 float v = (float)j / tessellationLevel;
                 Vertex p = computeBezierPoint(patchPoints, u, v);
                 vertices.push_back(p);
+                Coordenada uv;
+                uv.u = u;
+                uv.v = v;
+                coordenadas.push_back(uv);
             }
         }
 

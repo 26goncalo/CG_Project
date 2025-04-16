@@ -131,4 +131,13 @@ CMakeFiles/engine.dir/engine.cpp.o: \
  /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase4/src/engine/render.h \
  /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase4/src/engine/model.h \
  /home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase4/src/engine/new_translation_rotation.h \
- /usr/include/GL/glut.h /usr/include/GL/freeglut_std.h
+ /usr/include/GL/glut.h /usr/include/GL/freeglut_std.h \
+ /usr/include/IL/il.h /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
+ /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h \
+ /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/local_lim.h \
+ /usr/include/linux/limits.h \
+ /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
+ /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
+ /usr/include/x86_64-linux-gnu/bits/uio_lim.h

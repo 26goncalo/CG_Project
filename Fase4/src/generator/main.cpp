@@ -19,6 +19,7 @@ int handleSphere(int argc, char *argv[])
     std::string outputFile = argv[5];
 
     vertices.clear();
+    coordenadas.clear();
     faces.clear();
     createSphere(radius, slices, stacks);
     writeFile(outputFile);
@@ -37,6 +38,7 @@ int handlePlane(int argc, char *argv[])
     std::string outputFile = argv[4];
 
     vertices.clear();
+    coordenadas.clear();
     faces.clear();
     createPlane(length, divisions);
     writeFile(outputFile);
@@ -55,6 +57,7 @@ int handleBox(int argc, char *argv[])
     std::string outputFile = argv[4];
 
     vertices.clear();
+    coordenadas.clear();
     faces.clear();
     float half = length / 2.0f;
     createBox(half, divisions);
@@ -76,6 +79,7 @@ int handleCone(int argc, char *argv[])
     std::string outputFile = argv[6];
 
     vertices.clear();
+    coordenadas.clear();
     faces.clear();
     createCone(radius, height, slices, stacks);
     writeFile(outputFile);
@@ -95,6 +99,7 @@ int handleCylinder(int argc, char *argv[])
     std::string outputFile = argv[5];
 
     vertices.clear();
+    coordenadas.clear();
     faces.clear();
     createCylinder(radius, height, slices);
     writeFile(outputFile);
@@ -115,6 +120,7 @@ int handleTorus(int argc, char *argv[])
     std::string outputFile = argv[6];
 
     vertices.clear();
+    coordenadas.clear();
     faces.clear();
     createTorus(majorRadius, minorRadius, slices, stacks);
     writeFile(outputFile);
@@ -133,6 +139,7 @@ int handleBezier(int argc, char *argv[])
     std::string outputFile = argv[4];
 
     vertices.clear();
+    coordenadas.clear();
     faces.clear();
     ModeloBezier model = lerFicheiroBezier("../../patches/" + control_pointsFile);
     createBezierPatches(model.patches, model.pontosControlo, tesselationLevel);

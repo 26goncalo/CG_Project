@@ -19,6 +19,12 @@ void writeFile(const std::string &outputFile)
     {
         file << "v " << v.x << " " << v.y << " " << v.z << "\n";
     }
+    // Escreve oas coordenadas u, v
+    file << "\n# Coordenadas\n";
+    for (const auto &c : coordenadas)
+    {
+        file << "c " << c.u << " " << c.v << "\n";
+    }
     // Escreve as faces
     file << "\n# Faces\n";
     for (const auto &f : faces)

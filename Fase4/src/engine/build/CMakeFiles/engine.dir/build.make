@@ -191,14 +191,6 @@ engine: CMakeFiles/engine.dir/build.make
 engine: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 engine: /usr/lib/x86_64-linux-gnu/libGLX.so
 engine: /usr/lib/x86_64-linux-gnu/libGLU.so
-engine: /usr/lib/x86_64-linux-gnu/libOpenGL.so
-engine: /usr/lib/x86_64-linux-gnu/libGLX.so
-engine: /usr/lib/x86_64-linux-gnu/libGLU.so
-engine: /usr/lib/x86_64-linux-gnu/libglut.so
-engine: /usr/lib/x86_64-linux-gnu/libGLEW.so
-engine: /usr/lib/x86_64-linux-gnu/libOpenGL.so
-engine: /usr/lib/x86_64-linux-gnu/libGLX.so
-engine: /usr/lib/x86_64-linux-gnu/libGLU.so
 engine: /usr/lib/x86_64-linux-gnu/libglut.so
 engine: /usr/lib/x86_64-linux-gnu/libGLEW.so
 engine: CMakeFiles/engine.dir/link.txt

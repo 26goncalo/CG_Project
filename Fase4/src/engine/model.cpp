@@ -5,19 +5,21 @@
 #include <string.h>
 #include <GL/glut.h>
 #include <math.h>
+#include <IL/il.h>
 
 #ifdef __cplusplus
 #include <vector>
 #include <string>
 using namespace std;
 #endif
+#include <cfloat>
 
 // Vetores globais para armazenar os nomes dos modelos e os dados do VBO
 #ifdef __cplusplus
-//  Vetor global para armazenar os modelos com as suas transformações
 vector<ModelData> globalModelData;
 vector<GLuint> modelVBOs;
 vector<GLuint> normalVBOs;
+vector<GLuint> textureVBOs;
 vector<int> modelVertexCounts;
 vector<GLuint> modelVBOsCurves;
 vector<int> modelVertexCountsCurves;
@@ -28,11 +30,17 @@ typedef struct
     float x, y, z;
 } Vertex3d;
 
+typedef struct
+{
+    float u, v;
+} Vertex2d;
+
 void initModelData(ModelData *model)
 {
     model->vertices = NULL;
     model->normais = NULL;
     model->floatCount = 0;
+    model->coordenadasCount = 0;
     model->capacity = 0;
 }
 
@@ -56,24 +64,26 @@ Vertex3d computeNormal(Vertex3d v1, Vertex3d v2, Vertex3d v3)
 }
 
 void addModelVertexAndNormal(ModelData *model, float vx, float vy, float vz,
-                             float nx, float ny, float nz)
+                             float nx, float ny, float nz,
+                             float u, float v)
 {
     // Realocar se necessário
-    if (model->floatCount + 3 > model->capacity)
-    {
+    if (model->floatCount + 3 > model->capacity) {
         if (model->capacity == 0)
             model->capacity = 256;
         else
             model->capacity *= 2;
-
-        model->vertices = (float *)realloc(model->vertices, model->capacity * sizeof(float));
-        model->normais = (float *)realloc(model->normais, model->capacity * sizeof(float));
-
-        if (!model->vertices || !model->normais)
-        {
+        float *newVertices = (float *)realloc(model->vertices, model->capacity * sizeof(float));
+        float *newNormais = (float *)realloc(model->normais, model->capacity * sizeof(float));
+        int texCapacity = (model->capacity / 3) * 2;
+        float *newTexturas = (float *)realloc(model->texturas, texCapacity * sizeof(float));
+        if (!newVertices || !newNormais || !newTexturas) {
             fprintf(stderr, "Erro ao realocar memória\n");
             exit(1);
         }
+        model->vertices = newVertices;
+        model->normais = newNormais;
+        model->texturas = newTexturas;
     }
 
     model->vertices[model->floatCount] = vx;
@@ -87,6 +97,11 @@ void addModelVertexAndNormal(ModelData *model, float vx, float vy, float vz,
     model->vertices[model->floatCount] = vz;
     model->normais[model->floatCount] = nz;
     model->floatCount++;
+
+    model->texturas[model->coordenadasCount] = u;
+    model->coordenadasCount++;
+    model->texturas[model->coordenadasCount] = v;
+    model->coordenadasCount++;
 }
 
 void readModelFromFile(ModelData *modelData)
@@ -96,12 +111,14 @@ void readModelFromFile(ModelData *modelData)
     FILE *f = fopen(filePath, "r");
     if (!f)
     {
-        fprintf(stderr, "Não foi possível abrir o arquivo %s\n", modelData->modelFile);
+        fprintf(stderr, "Não foi possível abrir o ficheiro %s\n", modelData->modelFile);
         exit(1);
     }
 
     Vertex3d *fileVertices = NULL;
+    Vertex2d *fileTexCoords = NULL;
     int vertexCount = 0, vertexCapacity = 0;
+    int texCount = 0, texCapacity = 0;
 
     char line[256];
     while (fgets(line, sizeof(line), f))
@@ -132,34 +149,52 @@ void readModelFromFile(ModelData *modelData)
                 vertexCount++;
             }
         }
+        else if (line[0] == 'c')
+        {
+            float u, v;
+            if (sscanf(line, "c %f %f", &u, &v) == 2)
+            {
+                if (texCount >= texCapacity)
+                {
+                    texCapacity = texCapacity == 0 ? 128 : texCapacity * 2;
+                    fileTexCoords = (Vertex2d *)realloc(fileTexCoords, texCapacity * sizeof(Vertex2d));
+                    if (!fileTexCoords) { fprintf(stderr, "Erro ao alocar memória\n"); exit(1); }
+                }
+                fileTexCoords[texCount++] = (Vertex2d){u, v};
+            }
+        }
         else if (line[0] == 'f')
         {
-            char *token = strtok(line, " \t\n");
-            int indices[64];
-            int count = 0;
-            while ((token = strtok(NULL, " \t\n")) != NULL)
-                indices[count++] = atoi(token);
-            if (count < 4)
-                continue;
-            if (count == 4)
+            int idx[4];
+            if (sscanf(line, "f %d %d %d %d", &idx[0], &idx[1], &idx[2], &idx[3]) == 4)
             {
-                // Triangulação para quadriláteros
-                Vertex3d n1 = computeNormal(
-                    fileVertices[indices[0]],
-                    fileVertices[indices[1]],
-                    fileVertices[indices[2]]);
-                addModelVertexAndNormal(modelData, fileVertices[indices[0]].x, fileVertices[indices[0]].y, fileVertices[indices[0]].z, n1.x, n1.y, n1.z);
-                addModelVertexAndNormal(modelData, fileVertices[indices[1]].x, fileVertices[indices[1]].y, fileVertices[indices[1]].z, n1.x, n1.y, n1.z);
-                addModelVertexAndNormal(modelData, fileVertices[indices[2]].x, fileVertices[indices[2]].y, fileVertices[indices[2]].z, n1.x, n1.y, n1.z);
-                
+                Vertex3d n1 = computeNormal(fileVertices[idx[0]], fileVertices[idx[1]], fileVertices[idx[2]]);
+                addModelVertexAndNormal(modelData,
+                    fileVertices[idx[0]].x, fileVertices[idx[0]].y, fileVertices[idx[0]].z,
+                    n1.x, n1.y, n1.z,
+                    fileTexCoords[idx[0]].u, fileTexCoords[idx[0]].v);
+                addModelVertexAndNormal(modelData,
+                    fileVertices[idx[1]].x, fileVertices[idx[1]].y, fileVertices[idx[1]].z,
+                    n1.x, n1.y, n1.z,
+                    fileTexCoords[idx[1]].u, fileTexCoords[idx[1]].v);
+                addModelVertexAndNormal(modelData,
+                    fileVertices[idx[2]].x, fileVertices[idx[2]].y, fileVertices[idx[2]].z,
+                    n1.x, n1.y, n1.z,
+                    fileTexCoords[idx[2]].u, fileTexCoords[idx[2]].v);
 
-                Vertex3d n2 = computeNormal(
-                    fileVertices[indices[0]],
-                    fileVertices[indices[2]],
-                    fileVertices[indices[3]]);
-                addModelVertexAndNormal(modelData, fileVertices[indices[0]].x, fileVertices[indices[0]].y, fileVertices[indices[0]].z, n2.x, n2.y, n2.z);
-                addModelVertexAndNormal(modelData, fileVertices[indices[2]].x, fileVertices[indices[2]].y, fileVertices[indices[2]].z, n2.x, n2.y, n2.z);
-                addModelVertexAndNormal(modelData, fileVertices[indices[3]].x, fileVertices[indices[3]].y, fileVertices[indices[3]].z, n2.x, n2.y, n2.z);
+                Vertex3d n2 = computeNormal(fileVertices[idx[0]], fileVertices[idx[2]], fileVertices[idx[3]]);
+                addModelVertexAndNormal(modelData,
+                    fileVertices[idx[0]].x, fileVertices[idx[0]].y, fileVertices[idx[0]].z,
+                    n2.x, n2.y, n2.z,
+                    fileTexCoords[idx[0]].u, fileTexCoords[idx[0]].v);
+                addModelVertexAndNormal(modelData,
+                    fileVertices[idx[2]].x, fileVertices[idx[2]].y, fileVertices[idx[2]].z,
+                    n2.x, n2.y, n2.z,
+                    fileTexCoords[idx[2]].u, fileTexCoords[idx[2]].v);
+                addModelVertexAndNormal(modelData,
+                    fileVertices[idx[3]].x, fileVertices[idx[3]].y, fileVertices[idx[3]].z,
+                    n2.x, n2.y, n2.z,
+                    fileTexCoords[idx[3]].u, fileTexCoords[idx[3]].v);
             }
         }
     }
@@ -189,6 +224,17 @@ GLuint createNormalsVBO(ModelData modelData)
     return vbo;
 }
 
+//atualizar função
+GLuint createTexturesVBO(ModelData modelData)
+{
+    GLuint vbo;
+    glGenBuffers(1, &vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, modelData.coordenadasCount * sizeof(float), modelData.texturas, GL_STATIC_DRAW);
+    free(modelData.texturas);
+    return vbo;
+}
+
 void loadModel(ModelData *model)
 {
     readModelFromFile(model);
@@ -198,12 +244,38 @@ void loadModel(ModelData *model)
     modelVertexCounts.push_back(vertexCount);
     GLuint normalsVbo = createNormalsVBO(*model);
     normalVBOs.push_back(normalsVbo);
+    GLuint texturesVbo = createTexturesVBO(*model);
+    textureVBOs.push_back(texturesVbo);
+    if (model->textureFile && strlen(model->textureFile) > 0) {
+        loadTexture(model);
+    }
     int animTIdx = 0, numPoints = 100;
     for (animTIdx = 0; animTIdx < model->transform.animated_translations.count; animTIdx++)
     {
         GLuint curvesVbo = createCatmullVBO(&model->transform.animated_translations, animTIdx, numPoints);
         modelVBOsCurves.push_back(curvesVbo);
         modelVertexCountsCurves.push_back(numPoints);
+    }
+}
+
+void loadTexture(ModelData *model){
+    unsigned int t;
+    ilGenImages(1, &t);
+    ilBindImage(t);
+    if (ilLoadImage((ILstring)model->textureFile)) {
+        ilConvertImage(IL_RGBA, IL_UNSIGNED_BYTE);
+        unsigned char* texData = ilGetData();
+        int tw = ilGetInteger(IL_IMAGE_WIDTH);
+        int th = ilGetInteger(IL_IMAGE_HEIGHT);
+        glGenTextures(1, &model->textureID);
+        glBindTexture(GL_TEXTURE_2D, model->textureID);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, tw, th, 0, GL_RGBA, GL_UNSIGNED_BYTE, texData);
+        glGenerateMipmap(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, 0);
     }
 }
 

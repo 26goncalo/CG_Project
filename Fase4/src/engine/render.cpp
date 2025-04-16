@@ -21,7 +21,7 @@ int indexVBOCurves = 0;
 
 void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOrderCount,
                TransformType transformOrder[MAX_TRANSFORMS], float diffuse[3], float ambient[3],
-               float specular[3], float emissive[3], float shininess, GLuint normalVBO)
+               float specular[3], float emissive[3], float shininess, GLuint normalVBO, GLuint textureVBO)
 {
     glPushMatrix();
 
@@ -91,10 +91,15 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOr
     glBindBuffer(GL_ARRAY_BUFFER, normalVBO);
     glNormalPointer(GL_FLOAT,0,0);
 
+    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    glBindBuffer(GL_ARRAY_BUFFER, textureVBO);
+    glTexCoordPointer(2, GL_FLOAT, 0, 0);
+
     glDrawArrays(GL_TRIANGLES, 0, vertexCount);
 
     glDisableClientState(GL_VERTEX_ARRAY);
     glDisableClientState(GL_NORMAL_ARRAY);
+    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
 
     glPopMatrix();
 }
@@ -142,6 +147,7 @@ void renderScene(void)
     // Desenha todos os modelos carregados
     for (size_t i = 0; i < modelVBOs.size(); i++)
     {
+        glBindTexture(GL_TEXTURE_2D, globalModelData[i].textureID);
         glMaterialfv (GL_FRONT, GL_AMBIENT, globalModelData[i].ambient);
 	    glMaterialfv (GL_FRONT, GL_DIFFUSE, globalModelData[i].diffuse);
 	    glMaterialfv (GL_FRONT, GL_SPECULAR, globalModelData[i].specular);
@@ -150,8 +156,9 @@ void renderScene(void)
         drawModel(modelVBOs[i], modelVertexCounts[i], globalModelData[i].transform, 
             globalModelData[i].transformOrderCount, globalModelData[i].transformOrder, 
             globalModelData[i].diffuse, globalModelData[i].ambient, globalModelData[i].specular,
-            globalModelData[i].emissive, globalModelData[i].shininess, normalVBOs[i]);
+            globalModelData[i].emissive, globalModelData[i].shininess, normalVBOs[i], textureVBOs[i]);
         if (i == modelVBOs.size()-1) indexVBOCurves = 0; 
+        glBindTexture(GL_TEXTURE_2D, 0);
     }
 
     frame++;

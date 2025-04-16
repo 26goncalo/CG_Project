@@ -7,6 +7,7 @@
 #include "render.h"
 #include <GL/glew.h>
 #include <GL/glut.h>
+#include <IL/il.h>
 #include <vector>
 #include <string>
 
@@ -49,7 +50,7 @@ int main(int argc, char **argv)
     // Configurações do OpenGL
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
-    glPolygonMode(GL_FRONT, GL_LINE);
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
     glEnable(GL_LIGHTING);
     for (size_t i = 0; i < globalLights.size(); i++) {
@@ -60,6 +61,11 @@ int main(int argc, char **argv)
     glEnable(GL_RESCALE_NORMAL);
     float amb[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 	glLightModelfv(GL_LIGHT_MODEL_AMBIENT, amb);
+
+	ilInit();
+    ilEnable(IL_ORIGIN_SET);
+    ilOriginFunc(IL_ORIGIN_LOWER_LEFT);
+    glEnable(GL_TEXTURE_2D);
       
     // Carrega os modelos especificados no arquivo de configuração
     for (size_t i = 0; i < globalModelData.size(); i++)

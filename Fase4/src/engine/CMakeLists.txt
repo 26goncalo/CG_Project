@@ -1,96 +1,89 @@
 cmake_minimum_required(VERSION 3.5)
 
-# Project Name
-PROJECT(engine)
+# Nome do Projeto
+project(engine)
 
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
-# Forçar o uso do GLVND
+# Forçar o uso do GLVND (em sistemas que o suportem)
 set(OpenGL_GL_PREFERENCE GLVND)
 
-# Lista de arquivos fonte
+# Lista de ficheiros fonte
 set(SOURCES
     engine.cpp
     config.cpp
-	new_translation_rotation.cpp
+    new_translation_rotation.cpp
     camera.cpp
     input.cpp
     model.cpp
     render.cpp
 )
 
-# Cria o executável usando os arquivos fonte listados
+# Cria o executável
 add_executable(${PROJECT_NAME} ${SOURCES})
 
-# Local onde os headers estão (supondo que estão no mesmo diretório dos .cpp)
+# Incluir headers do diretório atual
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
+# Encontrar OpenGL
 find_package(OpenGL REQUIRED)
-include_directories(${OpenGL_INCLUDE_DIRS})
-link_directories(${OpenGL_LIBRARY_DIRS})
-add_definitions(${OpenGL_DEFINITIONS})
-
 if(NOT OPENGL_FOUND)
-    message(ERROR " OPENGL not found!")
-endif(NOT OPENGL_FOUND)
-target_include_directories(${PROJECT_NAME} PRIVATE ${OPENGL_INCLUDE_DIRS})
-target_link_libraries(${PROJECT_NAME} ${OPENGL_LIBRARIES})
+    message(FATAL_ERROR "OpenGL não encontrado!")
+endif()
 
-if  (WIN32)
+# Encontrar GLUT
+find_package(GLUT REQUIRED)
+if(NOT GLUT_FOUND)
+    message(FATAL_ERROR "GLUT não encontrado!")
+endif()
 
-	message(STATUS "Toolkits_DIR set to: " ${TOOLKITS_FOLDER})
-	set(TOOLKITS_FOLDER "" CACHE PATH "Path to Toolkits folder")
-	
-	if (NOT EXISTS "${TOOLKITS_FOLDER}/glut/GL/glut.h" OR NOT EXISTS "${TOOLKITS_FOLDER}/glut/glut32.lib")
-		message(ERROR ": GLUT not found")
-	endif (NOT EXISTS "${TOOLKITS_FOLDER}/glut/GL/glut.h" OR NOT EXISTS "${TOOLKITS_FOLDER}/glut/glut32.lib")	
-	
-	if (NOT EXISTS "${TOOLKITS_FOLDER}/glew/GL/glew.h" OR NOT EXISTS "${TOOLKITS_FOLDER}/glew/glew32.lib")
-		message(ERROR ": GLEW not found")
-	endif (NOT EXISTS "${TOOLKITS_FOLDER}/glew/GL/glew.h" OR NOT EXISTS "${TOOLKITS_FOLDER}/glew/glew32.lib")	
+# Incluir e ligar bibliotecas
+include_directories(${OpenGL_INCLUDE_DIRS} ${GLUT_INCLUDE_DIRS})
+link_directories(${OpenGL_LIBRARY_DIRS} ${GLUT_LIBRARY_DIRS})
 
-	
-	include_directories(${TOOLKITS_FOLDER}/glut ${TOOLKITS_FOLDER}/glew)
-	target_link_libraries(${PROJECT_NAME} ${OPENGL_LIBRARIES} 
-										  ${TOOLKITS_FOLDER}/glut/glut32.lib 
-										  ${TOOLKITS_FOLDER}/glew/glew32.lib )
-	
-	if (EXISTS "${TOOLKITS_FOLDER}/glut/glut32.dll"  AND EXISTS "${TOOLKITS_FOLDER}/glew/glew32.dll")
-		file(COPY ${TOOLKITS_FOLDER}/glut/glut32.dll DESTINATION ${CMAKE_BINARY_DIR})
-		file(COPY ${TOOLKITS_FOLDER}/glew/glew32.dll DESTINATION ${CMAKE_BINARY_DIR})
-	endif(EXISTS "${TOOLKITS_FOLDER}/glut/glut32.dll"  AND EXISTS "${TOOLKITS_FOLDER}/glew/glew32.dll")	
-	
-	set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT ${PROJECT_NAME})
-	
-else (WIN32) #Linux and Mac
+# Configuração específica para cada sistema operativo
+if(WIN32)
+    message(STATUS "Toolkits_DIR definido como: ${TOOLKITS_FOLDER}")
+    set(TOOLKITS_FOLDER "" CACHE PATH "Caminho para a pasta dos Toolkits")
 
-	set( CMAKE_CXX_FLAGS  "${CMAKE_CXX_FLAGS} Wno-deprecated")
+    if (NOT EXISTS "${TOOLKITS_FOLDER}/glut/GL/glut.h" OR NOT EXISTS "${TOOLKITS_FOLDER}/glut/glut32.lib")
+        message(FATAL_ERROR "GLUT não encontrado no TOOLKITS_FOLDER")
+    endif()
 
-	find_package(GLUT REQUIRED)
-	include_directories(${GLUT_INCLUDE_DIR})
-	link_directories(${GLUT_LIBRARY_DIRS})
-	add_definitions(${GLUT_DEFINITIONS})
-	
-	if (NOT APPLE)
-		find_package(GLEW REQUIRED)
-		include_directories(${GLEW_INCLUDE_DIRS})
-		link_libraries(${GLEW_LIBRARIES})
-		target_link_libraries(${PROJECT_NAME} ${OPENGL_LIBRARIES} ${GLUT_LIBRARIES} ${GLEW_LIBRARIES})
-	else (NOT APPLE)
-		target_link_libraries(${PROJECT_NAME} ${OPENGL_LIBRARIES} ${GLUT_LIBRARIES} )
-	endif(NOT APPLE)
+    if (NOT EXISTS "${TOOLKITS_FOLDER}/glew/GL/glew.h" OR NOT EXISTS "${TOOLKITS_FOLDER}/glew/glew32.lib")
+        message(FATAL_ERROR "GLEW não encontrado no TOOLKITS_FOLDER")
+    endif()
 
-	target_link_libraries(${PROJECT_NAME} ${OPENGL_LIBRARIES} ${GLUT_LIBRARIES} )
-	if(NOT GLUT_FOUND)
-	   message(ERROR ": GLUT not found!")
-	endif(NOT GLUT_FOUND)
-	
-endif(WIN32)
+    include_directories(${TOOLKITS_FOLDER}/glut ${TOOLKITS_FOLDER}/glew)
+    target_link_libraries(${PROJECT_NAME}
+        ${OPENGL_LIBRARIES}
+        ${TOOLKITS_FOLDER}/glut/glut32.lib
+        ${TOOLKITS_FOLDER}/glew/glew32.lib
+    )
 
+    # Copiar DLLs para a pasta de build
+    if (EXISTS "${TOOLKITS_FOLDER}/glut/glut32.dll" AND EXISTS "${TOOLKITS_FOLDER}/glew/glew32.dll")
+        file(COPY ${TOOLKITS_FOLDER}/glut/glut32.dll DESTINATION ${CMAKE_BINARY_DIR})
+        file(COPY ${TOOLKITS_FOLDER}/glew/glew32.dll DESTINATION ${CMAKE_BINARY_DIR})
+    endif()
 
+else() # Linux e macOS
 
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-deprecated")
 
+    find_package(GLEW REQUIRED)
+    find_package(DevIL REQUIRED)
 
+    include_directories(${GLEW_INCLUDE_DIRS} ${DevIL_INCLUDE_DIRS})
+    link_directories(${GLEW_LIBRARY_DIRS} ${DevIL_LIBRARY_DIRS})
 
+    target_link_libraries(${PROJECT_NAME}
+        ${OPENGL_LIBRARIES}
+        ${GLUT_LIBRARIES}
+        ${GLEW_LIBRARIES}
+        IL
+        ILU
+        ILUT
+    )
 
-
+endif()

@@ -7,27 +7,23 @@
 #include <math.h>
 #include <time.h>
 #include <float.h>
+#include <string>
 
 #ifdef __cplusplus
 #include <vector>
-#include <string>
-using namespace std;
 #endif
 
-#ifdef __cplusplus
-// Definição da variável global
+int windowWidth = 800;          
+int windowHeight = 600;       
+float camFov = 45.0f;           
+float camNear = 0.1f;           
+float camFar = 100.0f;         
+float camRadius = 10.0f;        
+
+TransformType transformOrder[MAX_TRANSFORMS];
+int transformOrderCount = 0;
+
 std::vector<Light> globalLights;
-#endif
-
-
-int windowWidth = 800;
-int windowHeight = 600;
-float camFov = 60.0f, camNear = 1.0f, camFar = 100.0f;
-float camRadius;
-
-extern float camPos[3];
-extern float camLookAt[3];
-extern float camUp[3];
 
 // Função recursiva para fazer parsing dos grupos e das transformações
 void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrder[MAX_TRANSFORMS], int transformOrderCount)
@@ -176,6 +172,7 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                     float shininess = 0.0f;
                     if (sscanf(line, " <model file = \"%255[^\"]\"", modelName) == 1)
                     {
+                        char fullPathTextureFile[512];
                         while (fgets(line, sizeof(line), f))
                         {
                             if (strstr(line, "</model>") != NULL)
@@ -184,6 +181,7 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                             if (strstr(line, "<texture") != NULL)
                             {
                                 sscanf(line, " <texture file = \"%255[^\"]\"", textureFile);
+                                snprintf(fullPathTextureFile, sizeof(fullPathTextureFile), "../../../tests/%s", textureFile);
                             }
                             // Processa o bloco de cor
                             if (strstr(line, "<diffuse") != NULL)
@@ -229,7 +227,7 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                         }
                         // Adiciona o modelo com a transformação acumulada
                         addModelFile(modelName, currentTransform, transformOrder, transformOrderCount,
-                                     diffuse, ambient, specular, emissive, shininess, textureFile);
+                                     diffuse, ambient, specular, emissive, shininess, fullPathTextureFile);
                     }
                 }
             }

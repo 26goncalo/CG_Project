@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/goncalo/3_ano/2sem/CG/Computer_Graphics_Project/Fase4/src/engine
 
-CXX_FLAGS = 
+CXX_FLAGS =  -Wno-deprecated
 

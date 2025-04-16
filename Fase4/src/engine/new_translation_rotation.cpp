@@ -77,6 +77,7 @@ void getGlobalCatmullRomPoint(float gt, int numPoints, float points[][3], float 
 // Função para desenhar a órbita baseada em Catmull-Rom
 void renderCatmullRomCurve(GLuint vboCurves, int vertexCountCurves) {
     glDisable(GL_LIGHTING);
+    glDisable(GL_TEXTURE_2D);
     // Configura a cor desejada para a curva
     glColor3f(0.3f, 0.3f, 0.3f);
     // Liga o VBO e configura o array de vértices
@@ -88,6 +89,7 @@ void renderCatmullRomCurve(GLuint vboCurves, int vertexCountCurves) {
     glDrawArrays(GL_LINE_LOOP, 0, vertexCountCurves);
 
     glDisableClientState(GL_VERTEX_ARRAY);
+    glEnable(GL_TEXTURE_2D);
     glEnable(GL_LIGHTING);
 }
 

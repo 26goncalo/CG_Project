@@ -11,7 +11,7 @@ extern float viewerZ;
 
 float scaleFactor = 1.0f; // Valor inicial (sem escala)
 
-int fillMode = 0;  // 0 (GL_LINE), 1 (GL_FILL)
+int fillMode = 1;  // 0 (GL_LINE), 1 (GL_FILL)
 
 void keyboard(unsigned char key, int x, int y)
 {
