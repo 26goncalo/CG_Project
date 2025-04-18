@@ -44,25 +44,6 @@ void initModelData(ModelData *model)
     model->capacity = 0;
 }
 
-Vertex3d computeNormal(Vertex3d v1, Vertex3d v2, Vertex3d v3)
-{
-    Vertex3d u = {v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
-    Vertex3d v = {v3.x - v1.x, v3.y - v1.y, v3.z - v1.z};
-    Vertex3d normal;
-    normal.x = u.y * v.z - u.z * v.y;
-    normal.y = u.z * v.x - u.x * v.z;
-    normal.z = u.x * v.y - u.y * v.x;
-    // Normaliza
-    float length = sqrt(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
-    if (length != 0.0f)
-    {
-        normal.x /= length;
-        normal.y /= length;
-        normal.z /= length;
-    }
-    return normal;
-}
-
 void addModelVertexAndNormal(ModelData *model, float vx, float vy, float vz,
                              float nx, float ny, float nz,
                              float u, float v)
@@ -116,9 +97,11 @@ void readModelFromFile(ModelData *modelData)
     }
 
     Vertex3d *fileVertices = NULL;
+    Vertex3d *fileNormals = NULL;
     Vertex2d *fileTexCoords = NULL;
     int vertexCount = 0, vertexCapacity = 0;
     int texCount = 0, texCapacity = 0;
+    int normalsCount = 0;
 
     char line[256];
     while (fgets(line, sizeof(line), f))
@@ -137,6 +120,7 @@ void readModelFromFile(ModelData *modelData)
                     else
                         vertexCapacity *= 2;
                     fileVertices = (Vertex3d *)realloc(fileVertices, vertexCapacity * sizeof(Vertex3d));
+                    fileNormals = (Vertex3d *)realloc(fileNormals, vertexCapacity * sizeof(Vertex3d));
                     if (!fileVertices)
                     {
                         fprintf(stderr, "Erro ao alocar memória\n");
@@ -147,6 +131,17 @@ void readModelFromFile(ModelData *modelData)
                 fileVertices[vertexCount].y = y;
                 fileVertices[vertexCount].z = z;
                 vertexCount++;
+            }
+        }
+        else if (line[0] == 'n')
+        {
+            float x, y, z;
+            if (sscanf(line, "n %f %f %f", &x, &y, &z) == 3)
+            {
+                fileNormals[normalsCount].x = x;
+                fileNormals[normalsCount].y = y;
+                fileNormals[normalsCount].z = z;
+                normalsCount++;
             }
         }
         else if (line[0] == 'c')
@@ -168,38 +163,38 @@ void readModelFromFile(ModelData *modelData)
             int idx[4];
             if (sscanf(line, "f %d %d %d %d", &idx[0], &idx[1], &idx[2], &idx[3]) == 4)
             {
-                Vertex3d n1 = computeNormal(fileVertices[idx[0]], fileVertices[idx[1]], fileVertices[idx[2]]);
                 addModelVertexAndNormal(modelData,
                     fileVertices[idx[0]].x, fileVertices[idx[0]].y, fileVertices[idx[0]].z,
-                    n1.x, n1.y, n1.z,
+                    fileNormals[idx[0]].x, fileNormals[idx[0]].y, fileNormals[idx[0]].z,
                     fileTexCoords[idx[0]].u, fileTexCoords[idx[0]].v);
                 addModelVertexAndNormal(modelData,
                     fileVertices[idx[1]].x, fileVertices[idx[1]].y, fileVertices[idx[1]].z,
-                    n1.x, n1.y, n1.z,
+                    fileNormals[idx[1]].x, fileNormals[idx[1]].y, fileNormals[idx[1]].z,
                     fileTexCoords[idx[1]].u, fileTexCoords[idx[1]].v);
                 addModelVertexAndNormal(modelData,
                     fileVertices[idx[2]].x, fileVertices[idx[2]].y, fileVertices[idx[2]].z,
-                    n1.x, n1.y, n1.z,
+                    fileNormals[idx[2]].x, fileNormals[idx[2]].y, fileNormals[idx[2]].z,
                     fileTexCoords[idx[2]].u, fileTexCoords[idx[2]].v);
 
-                Vertex3d n2 = computeNormal(fileVertices[idx[0]], fileVertices[idx[2]], fileVertices[idx[3]]);
                 addModelVertexAndNormal(modelData,
                     fileVertices[idx[0]].x, fileVertices[idx[0]].y, fileVertices[idx[0]].z,
-                    n2.x, n2.y, n2.z,
+                    fileNormals[idx[0]].x, fileNormals[idx[0]].y, fileNormals[idx[0]].z,
                     fileTexCoords[idx[0]].u, fileTexCoords[idx[0]].v);
                 addModelVertexAndNormal(modelData,
                     fileVertices[idx[2]].x, fileVertices[idx[2]].y, fileVertices[idx[2]].z,
-                    n2.x, n2.y, n2.z,
+                    fileNormals[idx[2]].x, fileNormals[idx[2]].y, fileNormals[idx[2]].z,
                     fileTexCoords[idx[2]].u, fileTexCoords[idx[2]].v);
                 addModelVertexAndNormal(modelData,
                     fileVertices[idx[3]].x, fileVertices[idx[3]].y, fileVertices[idx[3]].z,
-                    n2.x, n2.y, n2.z,
+                    fileNormals[idx[3]].x, fileNormals[idx[3]].y, fileNormals[idx[3]].z,
                     fileTexCoords[idx[3]].u, fileTexCoords[idx[3]].v);
             }
         }
     }
     fclose(f);
     free(fileVertices);
+    free(fileNormals);
+    free(fileTexCoords);
 }
 
 GLuint createModelVBO(ModelData modelData, int *vertexCountOut)
@@ -224,7 +219,6 @@ GLuint createNormalsVBO(ModelData modelData)
     return vbo;
 }
 
-//atualizar função
 GLuint createTexturesVBO(ModelData modelData)
 {
     GLuint vbo;

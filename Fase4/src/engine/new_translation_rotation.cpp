@@ -74,7 +74,7 @@ void getGlobalCatmullRomPoint(float gt, int numPoints, float points[][3], float 
     getCatmullRomPoint(t, points[indices[0]], points[indices[1]], points[indices[2]], points[indices[3]], pos, deriv);
 }
 
-// Função para desenhar a órbita baseada em Catmull-Rom
+// Função para desenhar a órbita com base em Catmull-Rom
 void renderCatmullRomCurve(GLuint vboCurves, int vertexCountCurves) {
     glDisable(GL_LIGHTING);
     glDisable(GL_TEXTURE_2D);
@@ -95,7 +95,6 @@ void renderCatmullRomCurve(GLuint vboCurves, int vertexCountCurves) {
 
 // Aplica a translação animada (com ou sem alinhamento) para a animação com índice 'idx'
 void applyAnimatedTranslation(TranslationAnimated* ta, int idx) {
-    // glColor3f(color[0], color[1], color[2]);
     int elapsedTime = glutGet(GLUT_ELAPSED_TIME);
     float totalTime = ta->time[idx];
     int nPoints = ta->numPoints[idx];
@@ -105,7 +104,6 @@ void applyAnimatedTranslation(TranslationAnimated* ta, int idx) {
         exit(EXIT_FAILURE);
     }
     
-
     // Calcula a fração de tempo decorrido na animação atual
     float gt = fmod(elapsedTime / 1000.0f, totalTime) / totalTime;
     float tGlobal = gt * nPoints;
@@ -128,7 +126,7 @@ void applyAnimatedTranslation(TranslationAnimated* ta, int idx) {
         pos, deriv);
 
 
-    // Se o alinhamento estiver activo, calcular a orientação com base na derivada
+    // Se o alinhamento estiver activo, calcula a orientação com base na derivada
     if (ta->align[idx]) {
         float x[3], y[3] = {0, 1, 0}, z[3], m[16];
         memcpy(x, deriv, sizeof(float)*3);

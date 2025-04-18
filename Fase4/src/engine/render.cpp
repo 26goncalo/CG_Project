@@ -23,7 +23,7 @@ void drawModel(GLuint vbo, int vertexCount, Transform transform, int transformOr
                TransformType transformOrder[MAX_TRANSFORMS], float diffuse[3], float ambient[3],
                float specular[3], float emissive[3], float shininess, GLuint normalVBO, GLuint textureVBO)
 {
-    glPushMatrix();
+    glPushMatrix();   
 
     // Índices para cada tipo de transformação
     int tIdx = 0, animTIdx = 0, rIdxAngle = 0, rIdxTime = 0, sIdx = 0;
@@ -139,7 +139,7 @@ void renderScene(void)
     glEnd();
     glEnable(GL_LIGHTING);
 
-    // Aplica transformações na figura
+    // Aplica transformações à figura
     glTranslatef(posX, 0.0f, posZ);
     glRotatef(rotationAngle, 0.0f, 1.0f, 0.0f);
     glRotatef(rotationAngleX, 1.0f, 0.0f, 0.0f);

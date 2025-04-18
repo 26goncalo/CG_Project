@@ -6,7 +6,6 @@
 
 void writeFile(const std::string &outputFile)
 {
-    // Ajuste o caminho conforme necessário
     std::ofstream file("../../models/" + outputFile);
     if (!file)
     {
@@ -19,7 +18,13 @@ void writeFile(const std::string &outputFile)
     {
         file << "v " << v.x << " " << v.y << " " << v.z << "\n";
     }
-    // Escreve oas coordenadas u, v
+    // Escreve as normais
+    file << "\n# Normais\n";
+    for (const auto &n : normals)
+    {
+        file << "n " << n.x << " " << n.y << " " << n.z << "\n";
+    }
+    // Escreve as coordenadas u, v
     file << "\n# Coordenadas\n";
     for (const auto &c : coordenadas)
     {

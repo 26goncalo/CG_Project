@@ -1,10 +1,10 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-// Atualiza a posição da câmera com base em coordenadas esféricas
+// Atualiza a posição da câmara com base em coordenadas esféricas
 void updateCameraPosition();
 
-// Variáveis globais da câmera
+// Variáveis globais da câmara
 extern float camRadius;
 extern float camTheta;
 extern float camPhi;

@@ -58,7 +58,6 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                     char *timeAttr = strstr(line, "time = ");
                     if (timeAttr != NULL)
                     {
-                        // ---- TRANSLATE ANIMADO ----
                         int idx = currentTransform.animated_translations.count;
 
                         // Extrai tempo
@@ -90,7 +89,6 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
                     }
                     else if (currentTransform.static_translations.count < MAX_TRANSFORMS)
                     {
-                        // ---- TRANSLATE ESTÁTICO ----
                         int idx = currentTransform.static_translations.count;
                         sscanf(line, " <translate x = \"%f\" y = \"%f\" z = \"%f\"",
                                &currentTransform.static_translations.values[idx][0],
@@ -245,26 +243,26 @@ void parseGroup(FILE *f, Transform *parentTransform, TransformType transformOrde
     }
 }
 
-// Função que lê o arquivo XML e atualiza as variáveis globais
+// Função que lê o ficheiro XML e atualiza as variáveis globais
 void parseConfigFile(const char *filename)
 {
     char filePath[256];
-    sprintf(filePath, "../../../tests/%s", filename); // caminho relativo
+    sprintf(filePath, "../../../tests/%s", filename); // Caminho relativo
     FILE *f = fopen(filePath, "r");
     if (!f)
     {
-        printf("Arquivo .xml não encontrado\n");
+        printf("Ficheiro .xml não encontrado\n");
         return;
     }
     char line[256];
     while (fgets(line, sizeof(line), f))
     {
-        // Remove comentário inline, se existir
+        // Remove comentário, se existir
         char *comment = strstr(line, "<!--");
         if (comment != NULL)
             *comment = '\0';
 
-        // Se a linha for vazia ou conter só espaços, ignora-a
+        // Se a linha for vazia ou contiver só espaços, ignora-a
         if (strlen(line) == 0 || strspn(line, " \t\n") == strlen(line))
             continue;
         // Tag <window>
@@ -277,7 +275,7 @@ void parseConfigFile(const char *filename)
                 windowHeight = h;
             }
         }
-        // Tag <position> da câmera
+        // Tag <position> da câmara
         else if (strstr(line, "<position") != NULL)
         {
             float x, y, z;
@@ -289,7 +287,7 @@ void parseConfigFile(const char *filename)
                 camRadius = sqrt((camPos[0]) * (camPos[0]) +
                                  (camPos[1]) * (camPos[1]) +
                                  (camPos[2]) * (camPos[2]));
-                // Calcula coordenadas esféricas para a câmera
+                // Calcula coordenadas esféricas para a câmara
                 float r = sqrt(x * x + y * y + z * z);
                 if (r > 0)
                 {
@@ -334,7 +332,7 @@ void parseConfigFile(const char *filename)
         // Processamento do bloco de luzes
         else if (strstr(line, "<lights") != NULL)
         {
-            // Enquanto não se encontrar o fim do bloco de luzes
+            // Enquanto não encontrar o fim do bloco de luzes
             while (fgets(line, sizeof(line), f))
             {
                 comment = strstr(line, "<!--");

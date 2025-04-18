@@ -3,7 +3,7 @@
 
 #include <vector>
 
-// Estruturas para armazenar vértices e faces e coordenadas
+// Estruturas para armazenar vértices, faces e coordenadas
 struct Vertex
 {
     float x, y, z;
@@ -23,6 +23,7 @@ struct Coordenada
 extern std::vector<Vertex> vertices;
 extern std::vector<Face> faces;
 extern std::vector<Coordenada> coordenadas;
+extern std::vector<Vertex> normals;
 
 // Funções para criação das primitivas
 void createBox(int half, int divisions);

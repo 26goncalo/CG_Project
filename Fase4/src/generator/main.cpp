@@ -5,7 +5,7 @@
 #include "utils.h"
 #include "parse_bezier.h"
 
-// Funções para tratamento dos argumentos
+// Funções para tratar os argumentos
 int handleSphere(int argc, char *argv[])
 {
     if (argc != 6)
@@ -21,6 +21,7 @@ int handleSphere(int argc, char *argv[])
     vertices.clear();
     coordenadas.clear();
     faces.clear();
+    normals.clear();
     createSphere(radius, slices, stacks);
     writeFile(outputFile);
     return 0;
@@ -40,6 +41,7 @@ int handlePlane(int argc, char *argv[])
     vertices.clear();
     coordenadas.clear();
     faces.clear();
+    normals.clear();
     createPlane(length, divisions);
     writeFile(outputFile);
     return 0;
@@ -59,6 +61,7 @@ int handleBox(int argc, char *argv[])
     vertices.clear();
     coordenadas.clear();
     faces.clear();
+    normals.clear();
     float half = length / 2.0f;
     createBox(half, divisions);
     writeFile(outputFile);
@@ -81,6 +84,7 @@ int handleCone(int argc, char *argv[])
     vertices.clear();
     coordenadas.clear();
     faces.clear();
+    normals.clear();
     createCone(radius, height, slices, stacks);
     writeFile(outputFile);
     return 0;
@@ -101,6 +105,7 @@ int handleCylinder(int argc, char *argv[])
     vertices.clear();
     coordenadas.clear();
     faces.clear();
+    normals.clear();
     createCylinder(radius, height, slices);
     writeFile(outputFile);
     return 0;
@@ -110,7 +115,7 @@ int handleTorus(int argc, char *argv[])
 {
     if (argc != 7)
     {
-        printError("Número de argumentos inválidos para 'cylinder'");
+        printError("Número de argumentos inválidos para 'torus'");
         return -1;
     }
     float majorRadius = std::stof(argv[2]);
@@ -122,6 +127,7 @@ int handleTorus(int argc, char *argv[])
     vertices.clear();
     coordenadas.clear();
     faces.clear();
+    normals.clear();
     createTorus(majorRadius, minorRadius, slices, stacks);
     writeFile(outputFile);
     return 0;
@@ -141,6 +147,7 @@ int handleBezier(int argc, char *argv[])
     vertices.clear();
     coordenadas.clear();
     faces.clear();
+    normals.clear();
     ModeloBezier model = lerFicheiroBezier("../../patches/" + control_pointsFile);
     createBezierPatches(model.patches, model.pontosControlo, tesselationLevel);
     writeFile(outputFile);

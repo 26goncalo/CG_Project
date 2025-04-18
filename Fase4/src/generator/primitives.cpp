@@ -6,175 +6,178 @@
 std::vector<Vertex> vertices;
 std::vector<Face> faces;
 std::vector<Coordenada> coordenadas;
+std::vector<Vertex> normals;
+
+Vertex normalize(const Vertex &v)
+{
+    float length = sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+    if (length != 0.0f)
+    {
+        return {v.x / length, v.y / length, v.z / length};
+    }else{
+        return {0.0, 0.0, 0.0};
+    }
+}
 
 // -----------------------------------BOX----------------------------------
-void createBox(int half, int divisions)
+void createBox(int halfInt, int divisions)
 {
+    float half = (float)halfInt;
     float step = (2.0f * half) / divisions;
-    int offset = vertices.size();
-    // FRONT FACE
-    for (int j = 0; j <= divisions; ++j)
+
+    // 1) FRONT FACE (normal = +Z)
     {
-        for (int i = 0; i <= divisions; ++i)
-        {
-            Vertex v;
-            v.x = -half + i * step;
-            v.y = -half + j * step;
-            v.z = half;
-            vertices.push_back(v);
-            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
-            coordenadas.push_back(uv);
+        int offset = vertices.size();
+        for (int j = 0; j <= divisions; ++j) {
+            for (int i = 0; i <= divisions; ++i) {
+                Vertex v = {
+                    -half + i * step,
+                    -half + j * step,
+                     half
+                };
+                vertices.push_back(v);
+                normals.push_back(normalize({0.0f, 0.0f, 1.0f}));
+                coordenadas.push_back({ (float)i / divisions, (float)j / divisions });
+            }
         }
-    }
-    for (int j = 0; j < divisions; ++j)
-    {
-        for (int i = 0; i < divisions; ++i)
-        {
-            int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + j * (divisions + 1) + (i + 1);
-            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + (j + 1) * (divisions + 1) + i;
-            faces.push_back({v0, v1, v2, v3});
+        for (int j = 0; j < divisions; ++j) {
+            for (int i = 0; i < divisions; ++i) {
+                int v0 = offset + j * (divisions + 1) + i;
+                int v1 = offset + j * (divisions + 1) + (i + 1);
+                int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
+                int v3 = offset + (j + 1) * (divisions + 1) + i;
+                faces.push_back({ v0, v1, v2, v3 });
+            }
         }
     }
 
-    // BACK FACE
-    step = (2.0f * half) / divisions;
-    offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j)
+    // 2) BACK FACE (normal = -Z)
     {
-        for (int i = 0; i <= divisions; ++i)
-        {
-            Vertex v;
-            v.x = -half + i * step;
-            v.y = -half + j * step;
-            v.z = -half;
-            vertices.push_back(v);
-            Coordenada uv = {1.0f - (float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
-            coordenadas.push_back(uv);
+        int offset = vertices.size();
+        for (int j = 0; j <= divisions; ++j) {
+            for (int i = 0; i <= divisions; ++i) {
+                Vertex v = {
+                    -half + i * step,
+                    -half + j * step,
+                    -half
+                };
+                vertices.push_back(v);
+                normals.push_back(normalize({0.0f, 0.0f, -1.0f}));
+                coordenadas.push_back({ 1.0f - (float)i / divisions, (float)j / divisions });
+            }
         }
-    }
-    for (int j = 0; j < divisions; ++j)
-    {
-        for (int i = 0; i < divisions; ++i)
-        {
-            int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + (j + 1) * (divisions + 1) + i;
-            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + j * (divisions + 1) + (i + 1);
-            faces.push_back({v0, v1, v2, v3});
-        }
-    }
-
-    // RIGHT FACE
-    step = (2.0f * half) / divisions;
-    offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j)
-    {
-        for (int i = 0; i <= divisions; ++i)
-        {
-            Vertex v;
-            v.x = half;
-            v.y = -half + j * step;
-            v.z = half - i * step;
-            vertices.push_back(v);
-            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
-            coordenadas.push_back(uv);
-        }
-    }
-    for (int j = 0; j < divisions; ++j)
-    {
-        for (int i = 0; i < divisions; ++i)
-        {
-            int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + j * (divisions + 1) + (i + 1);
-            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + (j + 1) * (divisions + 1) + i;
-            faces.push_back({v0, v1, v2, v3});
+        for (int j = 0; j < divisions; ++j) {
+            for (int i = 0; i < divisions; ++i) {
+                int v0 = offset + j * (divisions + 1) + i;
+                int v1 = offset + (j + 1) * (divisions + 1) + i;
+                int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
+                int v3 = offset + j * (divisions + 1) + (i + 1);
+                faces.push_back({ v0, v1, v2, v3 });
+            }
         }
     }
 
-    // LEFT FACE
-    step = (2.0f * half) / divisions;
-    offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j)
+    // 3) RIGHT FACE (normal = +X)
     {
-        for (int i = 0; i <= divisions; ++i)
-        {
-            Vertex v;
-            v.x = -half;
-            v.y = -half + j * step;
-            v.z = -half + i * step;
-            vertices.push_back(v);
-            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
-            coordenadas.push_back(uv);
+        int offset = vertices.size();
+        for (int j = 0; j <= divisions; ++j) {
+            for (int i = 0; i <= divisions; ++i) {
+                Vertex v = {
+                     half,
+                    -half + j * step,
+                     half - i * step
+                };
+                vertices.push_back(v);
+                normals.push_back(normalize({1.0f, 0.0f, 0.0f}));
+                coordenadas.push_back({ (float)i / divisions, (float)j / divisions });
+            }
         }
-    }
-    for (int j = 0; j < divisions; ++j)
-    {
-        for (int i = 0; i < divisions; ++i)
-        {
-            int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + j * (divisions + 1) + (i + 1);
-            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + (j + 1) * (divisions + 1) + i;
-            faces.push_back({v0, v1, v2, v3});
-        }
-    }
-
-    // TOP FACE
-    step = (2.0f * half) / divisions;
-    offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j)
-    {
-        for (int i = 0; i <= divisions; ++i)
-        {
-            Vertex v;
-            v.x = -half + i * step;
-            v.y = half;
-            v.z = half - j * step;
-            vertices.push_back(v);
-            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
-            coordenadas.push_back(uv);
-        }
-    }
-    for (int j = 0; j < divisions; ++j)
-    {
-        for (int i = 0; i < divisions; ++i)
-        {
-            int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + j * (divisions + 1) + (i + 1);
-            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + (j + 1) * (divisions + 1) + i;
-            faces.push_back({v0, v1, v2, v3});
+        for (int j = 0; j < divisions; ++j) {
+            for (int i = 0; i < divisions; ++i) {
+                int v0 = offset + j * (divisions + 1) + i;
+                int v1 = offset + j * (divisions + 1) + (i + 1);
+                int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
+                int v3 = offset + (j + 1) * (divisions + 1) + i;
+                faces.push_back({ v0, v1, v2, v3 });
+            }
         }
     }
 
-    // BOTTOM FACE
-    step = (2.0f * half) / divisions;
-    offset = vertices.size();
-    for (int j = 0; j <= divisions; ++j)
+    // 4) LEFT FACE (normal = -X)
     {
-        for (int i = 0; i <= divisions; ++i)
-        {
-            Vertex v;
-            v.x = -half + i * step;
-            v.y = -half;
-            v.z = -half + j * step;
-            vertices.push_back(v);
-            Coordenada uv = {(float)i / divisions, (float)j / divisions};  // u = i / divisions, v = j / divisions
-            coordenadas.push_back(uv);
+        int offset = vertices.size();
+        for (int j = 0; j <= divisions; ++j) {
+            for (int i = 0; i <= divisions; ++i) {
+                Vertex v = {
+                    -half,
+                    -half + j * step,
+                    -half + i * step
+                };
+                vertices.push_back(v);
+                normals.push_back(normalize({-1.0f, 0.0f, 0.0f}));
+                coordenadas.push_back({ (float)i / divisions, (float)j / divisions });
+            }
+        }
+        for (int j = 0; j < divisions; ++j) {
+            for (int i = 0; i < divisions; ++i) {
+                int v0 = offset + j * (divisions + 1) + i;
+                int v1 = offset + j * (divisions + 1) + (i + 1);
+                int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
+                int v3 = offset + (j + 1) * (divisions + 1) + i;
+                faces.push_back({ v0, v1, v2, v3 });
+            }
         }
     }
-    for (int j = 0; j < divisions; ++j)
+
+    // 5) TOP FACE (normal = +Y)
     {
-        for (int i = 0; i < divisions; ++i)
-        {
-            int v0 = offset + j * (divisions + 1) + i;
-            int v1 = offset + j * (divisions + 1) + (i + 1);
-            int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = offset + (j + 1) * (divisions + 1) + i;
-            faces.push_back({v0, v1, v2, v3});
+        int offset = vertices.size();
+        for (int j = 0; j <= divisions; ++j) {
+            for (int i = 0; i <= divisions; ++i) {
+                Vertex v = {
+                    -half + i * step,
+                     half,
+                     half - j * step
+                };
+                vertices.push_back(v);
+                normals.push_back(normalize({0.0f, 1.0f, 0.0f}));
+                coordenadas.push_back({ (float)i / divisions, (float)j / divisions });
+            }
+        }
+        for (int j = 0; j < divisions; ++j) {
+            for (int i = 0; i < divisions; ++i) {
+                int v0 = offset + j * (divisions + 1) + i;
+                int v1 = offset + j * (divisions + 1) + (i + 1);
+                int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
+                int v3 = offset + (j + 1) * (divisions + 1) + i;
+                faces.push_back({ v3, v0, v1, v2 });
+            }
+        }
+    }
+
+    // 6) BOTTOM FACE (normal = -Y)
+    {
+        int offset = vertices.size();
+        for (int j = 0; j <= divisions; ++j) {
+            for (int i = 0; i <= divisions; ++i) {
+                Vertex v = {
+                    -half + i * step,
+                    -half,
+                    -half + j * step
+                };
+                vertices.push_back(v);
+                normals.push_back(normalize({0.0f, -1.0f, 0.0f}));
+                coordenadas.push_back({ (float)i / divisions, (float)j / divisions });
+            }
+        }
+        for (int j = 0; j < divisions; ++j) {
+            for (int i = 0; i < divisions; ++i) {
+                int v0 = offset + j * (divisions + 1) + i;
+                int v1 = offset + j * (divisions + 1) + (i + 1);
+                int v2 = offset + (j + 1) * (divisions + 1) + (i + 1);
+                int v3 = offset + (j + 1) * (divisions + 1) + i;
+                faces.push_back({ v0, v1, v2, v3 });
+            }
         }
     }
 }
@@ -185,33 +188,59 @@ void createPlane(float length, int divisions)
     float half = length / 2.0f;
     float step = length / divisions;
 
-    for (int j = 0; j <= divisions; ++j)
-    {
-        for (int i = 0; i <= divisions; ++i)
-        {
+    // Offset inicial no array de vértices
+    int offset = vertices.size();
+
+    // 1) Gerar vértices, normais e UVs
+    for (int j = 0; j <= divisions; ++j) {
+        for (int i = 0; i <= divisions; ++i) {
             Vertex v;
             v.x = -half + i * step;
-            v.y = 0;
-            v.z = half - j * step;
+            v.y = 0.0f;
+            v.z =  half - j * step;
+
+            // Coordenada UV
+            Coordenada uv;
+            uv.u = (float)i / divisions;
+            uv.v = (float)j / divisions;
+
+            //Vértice da face superior
             vertices.push_back(v);
-            Coordenada coord;
-            coord.u = (float)i / divisions;  // Mapeia a coordenada x para [0, 1]
-            coord.v = (float)j / divisions;  // Mapeia a coordenada z para [0, 1]
-            coordenadas.push_back(coord);
+            normals.push_back(normalize({0.0f, 1.0f, 0.0f}));
+            coordenadas.push_back(uv);
+
+            //Vértice da face inferior
+            vertices.push_back(v);
+            normals.push_back(normalize({0.0f, -1.0f, 0.0f}));
+            coordenadas.push_back(uv);
         }
     }
 
-    for (int j = 0; j < divisions; ++j)
-    {
-        for (int i = 0; i < divisions; ++i)
-        {
-            int v0 = j * (divisions + 1) + i;
-            int v1 = j * (divisions + 1) + (i + 1);
-            int v2 = (j + 1) * (divisions + 1) + (i + 1);
-            int v3 = (j + 1) * (divisions + 1) + i;
-            faces.push_back({v0, v1, v2, v3});
-            // Face inferior (duplicando o triângulo)
-            faces.push_back({v3, v2, v1, v0});
+    // 2) Gerar faces, tanto superior como inferior
+    for (int j = 0; j < divisions; ++j) {
+        for (int i = 0; i < divisions; ++i) {
+            // Índice do vértice inicial no grid
+            int idx = j * (divisions + 1) + i;
+            // Cada vértice foi duplicado, logo cada idx ocupa duas posições consecutivas
+            int base = offset + idx * 2;
+
+            // Índices dos quatro vértices da face superior
+            int v0 = base;
+            int v1 = base + 2;
+            int v2 = base + 2 + (divisions + 1) * 2;
+            int v3 = base +     (divisions + 1) * 2;
+
+            // Face superior
+            faces.push_back({ v0, v1, v2, v3 });
+
+            // Índices correspondentes na face inferior (cada +1)
+            int w0 = v0 + 1;
+            int w1 = v1 + 1;
+            int w2 = v2 + 1;
+            int w3 = v3 + 1;
+
+            // Face inferior
+            faces.push_back({ w0, w3, w2, w1 });
         }
     }
 }
@@ -219,104 +248,142 @@ void createPlane(float length, int divisions)
 // -----------------------------------SPHERE----------------------------------
 void createSphere(float radius, int slices, int stacks)
 {
-    int offset = vertices.size();
     float betaStep = M_PI / stacks;
     float alphaStep = 2.0f * M_PI / slices;
 
-    for (int i = 0; i <= stacks; ++i)
-    {
-        float beta = -M_PI / 2 + i * betaStep;
-        for (int j = 0; j <= slices; ++j)
-        {
-            float alpha = j * alphaStep;
-            Vertex v;
-            v.x = radius * cos(beta) * sin(alpha);
-            v.y = radius * sin(beta);
-            v.z = radius * cos(beta) * cos(alpha);
-            vertices.push_back(v);
-            Coordenada coord;
-            coord.u = (float)j / slices;  // Mapeia o ângulo alpha para [0, 1]
-            coord.v = (float)i / stacks;  // Mapeia o ângulo beta para [0, 1]
-            coordenadas.push_back(coord);
-        }
-    }
-
     for (int i = 0; i < stacks; ++i)
     {
+        float beta = -M_PI / 2 + i * betaStep;
+        float nextBeta = beta + betaStep;
+
         for (int j = 0; j < slices; ++j)
         {
-            int first = offset + i * (slices + 1) + j;
-            int second = first + (slices + 1);
-            faces.push_back({first, first + 1, second + 1, second});
+            float alpha = j * alphaStep;
+            float nextAlpha = alpha + alphaStep;
+
+            // Vértice 0
+            Vertex v0 = {
+                (float)(radius * cos(beta) * sin(alpha)),
+                (float)(radius * sin(beta)),
+                (float)(radius * cos(beta) * cos(alpha))};
+            vertices.push_back(v0);
+            normals.push_back(normalize(v0));
+            coordenadas.push_back({(float)j / slices, (float)i / stacks});
+
+            // Vértice 1
+            Vertex v1 = {
+                (float)(radius * cos(beta) * sin(nextAlpha)),
+                (float)(radius * sin(beta)),
+                (float)(radius * cos(beta) * cos(nextAlpha))};
+            vertices.push_back(v1);
+            normals.push_back(normalize(v1));
+            coordenadas.push_back({(float)(j + 1) / slices, (float)i / stacks});
+
+            // Vértice 2
+            Vertex v2 = {
+                (float)(radius * cos(nextBeta) * sin(nextAlpha)),
+                (float)(radius * sin(nextBeta)),
+                (float)(radius * cos(nextBeta) * cos(nextAlpha))};
+            vertices.push_back(v2);
+            normals.push_back(normalize(v2));
+            coordenadas.push_back({(float)(j + 1) / slices, (float)(i + 1) / stacks});
+
+            // Vértice 3
+            Vertex v3 = {
+                (float)(radius * cos(nextBeta) * sin(alpha)),
+                (float)(radius * sin(nextBeta)),
+                (float)(radius * cos(nextBeta) * cos(alpha))};
+            vertices.push_back(v3);
+            normals.push_back(normalize(v3));
+            coordenadas.push_back({(float)j / slices, (float)(i + 1) / stacks});
+
+            int base = vertices.size() - 4;
+            faces.push_back({base + 3, base, base + 1, base + 2});
         }
     }
 }
 
+
 // -----------------------------------CONE----------------------------------
 void createCone(float bottomRadius, float height, int slices, int stacks)
 {
-    int offset;
     // LATERAL
-    offset = vertices.size();
+    int offset = vertices.size();
     for (int i = 0; i <= stacks; i++)
     {
         float t = (float)i / stacks;
         float r = bottomRadius * (1 - t);
         float y = height * t;
+
         for (int j = 0; j <= slices; j++)
         {
             float angle = j * 2.0f * M_PI / slices;
-            Vertex v;
-            v.x = r * sin(angle);
-            v.y = y;
-            v.z = r * cos(angle);
-            vertices.push_back(v);
+            float x = r * sin(angle);
+            float z = r * cos(angle);
+
+            Vertex pos = {x, y, z};
+            vertices.push_back(pos);
+
+            // Normal da lateral
+            if(i==stacks){ // Topo
+                normals.push_back({0.0f, 1.0f, 0.0f});
+            }else{
+                float nx = sin(angle);
+                float ny = bottomRadius / height;
+                float nz = cos(angle);
+                normals.push_back(normalize({nx, ny, nz}));
+            }
+
             Coordenada coord;
-            coord.u = (float)j / slices;  // Mapeia o ângulo ao redor do cone
-            coord.v = t;  // Mapeia a altura ao longo do cone
+            coord.u = (float)j / slices;
+            coord.v = t;
             coordenadas.push_back(coord);
         }
     }
+
     for (int i = 0; i < stacks; i++)
     {
         for (int j = 0; j < slices; j++)
         {
             int first = offset + i * (slices + 1) + j;
             int second = first + (slices + 1);
-            faces.push_back({first, first + 1, second + 1, second});
+            faces.push_back({first + 1, second + 1, second, first});
+
         }
     }
+    
 
     // BASE
     offset = vertices.size();
     Vertex center = {0, 0, 0};
     vertices.push_back(center);
-    int centerIndex = offset;
-    Coordenada centerCoord;
-    centerCoord.u = 0.0f;  // Centro da base tem u = 0
-    centerCoord.v = 0.0f;  // Centro da base tem v = 0
-    coordenadas.push_back(centerCoord);
+    normals.push_back({0, -1, 0}); // Normal da base
+    coordenadas.push_back({0.5f, 0.5f}); // Centro UV da base
+
     for (int j = 0; j <= slices; j++)
     {
         float angle = j * 2.0f * M_PI / slices;
-        Vertex v;
-        v.x = bottomRadius * cos(angle);
-        v.y = 0;
-        v.z = bottomRadius * sin(angle);
+        float x = bottomRadius * cos(angle);
+        float z = bottomRadius * sin(angle);
+        Vertex v = {x, 0, z};
         vertices.push_back(v);
+        normals.push_back({0, -1, 0}); // Normal para baixo
+
         Coordenada coord;
-        coord.u = (float)j / slices;  // Mapeia o ângulo ao redor da base
-        coord.v = 1.0f;  // Base tem coordenada v constante igual a 1
+        coord.u = (x / (2 * bottomRadius)) + 0.5f;
+        coord.v = (z / (2 * bottomRadius)) + 0.5f;
         coordenadas.push_back(coord);
     }
+
     for (int j = 0; j < slices; j++)
     {
-        int p0 = centerIndex;
-        int p1 = centerIndex + 1 + j;
-        int p2 = centerIndex + 1 + ((j + 1) % (slices + 1));
+        int p0 = offset;
+        int p1 = offset + 1 + j;
+        int p2 = offset + 1 + ((j + 1) % (slices + 1));
         faces.push_back({p0, p1, p2, p2});
     }
 }
+
 
 // -----------------------------------CYLINDER----------------------------------
 void createCylinder(float radius, float height, int slices)
@@ -332,20 +399,38 @@ void createCylinder(float radius, float height, int slices)
         angle = i * 2.0f * M_PI / slices;
         float x = radius * sin(angle);
         float z = radius * cos(angle);
+
+        // Vértice para a face lateral (em baixo)
         Vertex v;
         v.x = x;
         v.y = -halfHeight;
         v.z = z;
         vertices.push_back(v);
+
+        // Normal da face lateral (direção do vetor normal)
+        Vertex normal;
+        normal.x = x;
+        normal.y = 0.0f;
+        normal.z = z;
+        normals.push_back(normal);
+
+        // Vértice para a face lateral (em cima)
         v.y = halfHeight;
         vertices.push_back(v);
+
+        // Normal da face lateral
+        normals.push_back(normal);
+
+        // Coordenada de textura
         Coordenada coord;
-        coord.u = (float)i / slices;  // mapeia o ângulo ao longo da circunferência
-        coord.v = 0.0f;  // Coordenada UV da base (não alteramos a altura aqui)
+        coord.u = (float)i / slices;  // Mapeia o ângulo ao longo da circunferência
+        coord.v = 0.0f;  // Coordenada UV da base
         coordenadas.push_back(coord);
         coord.v = 1.0f;  // Coordenada UV para o topo
         coordenadas.push_back(coord);
     }
+
+    // Faces laterais (quadrados)
     for (int i = 0; i < slices; i++)
     {
         int v0 = offset + 2 * i;
@@ -355,15 +440,22 @@ void createCylinder(float radius, float height, int slices)
         faces.push_back({v0, v1, v2, v3});
     }
 
-    // Disco Superior
+    // Base Superior
     offset = vertices.size();
     Vertex topCenter = {0, halfHeight, 0};
     vertices.push_back(topCenter);
     int topCenterIndex = offset;
+
+    // Normal do topo
+    Vertex topNormal = {0.0f, 1.0f, 0.0f};
+    normals.push_back(topNormal);
+
     Coordenada centerCoord;
     centerCoord.u = 0.5f;  // O centro da base terá u = 0.5
     centerCoord.v = 0.5f;  // O centro da base terá v = 0.5
     coordenadas.push_back(centerCoord);
+
+    // Vértices do topo
     for (int i = 0; i <= slices; i++)
     {
         angle = i * 2.0f * M_PI / slices;
@@ -372,27 +464,42 @@ void createCylinder(float radius, float height, int slices)
         v.y = halfHeight;
         v.z = radius * cos(angle);
         vertices.push_back(v);
+
+        // Normal do topo (sempre (0, 1, 0))
+        normals.push_back(topNormal);
+
         Coordenada coord;
-        coord.u = (float)i / slices;  // Mapeia o ângulo ao redor do topo
-        coord.v = 0.0f;
+        coord.u = 0.5f - 0.5f * sin(angle);
+        coord.v = 0.5f + 0.5f * cos(angle);
         coordenadas.push_back(coord);
     }
+
+    // Faces do topo (usando 4 vértices)
     for (int i = 0; i < slices; i++)
     {
+        int v0 = topCenterIndex;
         int v1 = topCenterIndex + 1 + i;
-        int v2 = topCenterIndex + 1 + i + 1;
-        faces.push_back({topCenterIndex, v1, v2, v2});
+        int v2 = topCenterIndex + 1 + ((i + 1) % slices);
+        int v3 = topCenterIndex + 1 + ((i + 1) % slices);
+        faces.push_back({v0, v1, v2, v3});
     }
 
-    // Disco Inferior
+    // Base Inferior
     offset = vertices.size();
     Vertex bottomCenter = {0, -halfHeight, 0};
     vertices.push_back(bottomCenter);
     int bottomCenterIndex = offset;
+
+    // Normal do fundo
+    Vertex bottomNormal = {0.0f, -1.0f, 0.0f};
+    normals.push_back(bottomNormal);
+
     Coordenada bottomCenterCoord;
-    bottomCenterCoord.u = 0.5f;  // O centro da base terá u = 0.5
-    bottomCenterCoord.v = 0.5f;  // O centro da base terá v = 0.5
+    bottomCenterCoord.u = 0.5f;
+    bottomCenterCoord.v = 0.5f;
     coordenadas.push_back(bottomCenterCoord);
+
+    // Vértices do fundo
     for (int i = 0; i <= slices; i++)
     {
         angle = i * 2.0f * M_PI / slices;
@@ -401,52 +508,80 @@ void createCylinder(float radius, float height, int slices)
         v.y = -halfHeight;
         v.z = radius * cos(angle);
         vertices.push_back(v);
+
+        // Normal do fundo (sempre (0, -1, 0))
+        normals.push_back(bottomNormal);
+
         Coordenada coord;
-        coord.u = (float)i / slices;  // Mapeia o ângulo ao redor da base
-        coord.v = 0.0f; 
+        coord.u = 0.5f + 0.5f * sin(angle);
+        coord.v = 0.5f + 0.5f * cos(angle);
         coordenadas.push_back(coord);
     }
+
+    // Faces do fundo (usando 4 vértices)
     for (int i = 0; i < slices; i++)
     {
+        int v0 = bottomCenterIndex;
         int v1 = bottomCenterIndex + 1 + i;
-        int v2 = bottomCenterIndex + 1 + i + 1;
-        faces.push_back({bottomCenterIndex, v2, v1, v1});
+        int v2 = bottomCenterIndex + 1 + ((i + 1) % slices);
+        int v3 = bottomCenterIndex + 1 + ((i + 1) % slices);
+        faces.push_back({v0, v3, v2, v1});
     }
 }
+
+
 
 // -----------------------------------TORUS----------------------------------
 void createTorus(float majorRadius, float minorRadius, int slices, int stacks)
 {
     int offset = vertices.size();
-    float betaStep = 2.0f * M_PI / stacks;
+    float betaStep  = 2.0f * M_PI / stacks;
     float alphaStep = 2.0f * M_PI / slices;
-    // Cria os vértices do torus
-    for (int i = 0; i <= stacks; ++i)
-    {
-        float beta = i * betaStep; // ângulo para o "tubo"
-        for (int j = 0; j <= slices; ++j)
-        {
-            float alpha = j * alphaStep; // ângulo para o círculo principal
-            Vertex v;
-            v.x = (majorRadius + minorRadius * cos(beta)) * cos(alpha);
-            v.y = (majorRadius + minorRadius * cos(beta)) * sin(alpha);
-            v.z = minorRadius * sin(beta);
-            vertices.push_back(v);
-            Coordenada coord;
-            coord.u = (float)j / slices; // ao longo da circunferência exterior
-            coord.v = (float)i / stacks; // ao longo da secção circular interior
-            coordenadas.push_back(coord);
+
+    // 1) VERTICES + NORMALS + UVs
+    for (int i = 0; i <= stacks; ++i) {
+        float beta = i * betaStep;
+        float cosB = cos(beta), sinB = sin(beta);
+
+        for (int j = 0; j <= slices; ++j) {
+            float alpha = j * alphaStep;
+            float cosA = cos(alpha), sinA = sin(alpha);
+
+            // Posição do vértice
+            Vertex p;
+            p.x = (majorRadius + minorRadius * cosB) * cosA;
+            p.y = (majorRadius + minorRadius * cosB) * sinA;
+            p.z = minorRadius * sinB;
+            vertices.push_back(p);
+
+            // Normal: vetor do centro do tubo até p
+            Vertex centro = { majorRadius * cosA,
+                              majorRadius * sinA,
+                              0.0f };
+            Vertex n = { p.x - centro.x,
+                         p.y - centro.y,
+                         p.z - centro.z };
+            normals.push_back(normalize(n));
+
+            // Coordenadas UV
+            Coordenada uv;
+            uv.v = (float)j / slices;
+            uv.u = (float)i / stacks;
+            coordenadas.push_back(uv);
         }
     }
 
-    // Cria as faces
-    for (int i = 0; i < stacks; ++i)
-    {
-        for (int j = 0; j < slices; ++j)
-        {
-            int first = offset + i * (slices + 1) + j;
-            int second = first + (slices + 1);
-            faces.push_back({first, first + 1, second + 1, second});
+    // 2) FACES rodando sobre stacks e slices
+    for (int i = 0; i < stacks; ++i) {
+        for (int j = 0; j < slices; ++j) {
+            int first  = offset + i     * (slices + 1) + j;
+            int second = offset + (i+1) * (slices + 1) + j;
+            faces.push_back({
+                first,
+                first  + 1,
+                second + 1,
+                second
+            });
         }
     }
 }
@@ -471,6 +606,23 @@ float bernstein(int i, float t)
     return 0;
 }
 
+float bernsteinDerivative(int i, float t)
+{
+    switch(i)
+    {
+        case 0: 
+            return -3 * (1 - t) * (1 - t);      
+        case 1: 
+            return  3 * (3 * t * t - 4 * t + 1);
+        case 2: 
+            return  3 * (-3 * t * t + 2 * t);
+        case 3: 
+            return  3 * t * t;
+        default: 
+            return 0.0f;
+    }
+}
+
 // Calcula um ponto num patch de Bézier 4x4
 Vertex computeBezierPoint(std::vector<Vertex> controlPoints, float u, float v)
 {
@@ -488,6 +640,43 @@ Vertex computeBezierPoint(std::vector<Vertex> controlPoints, float u, float v)
         }
     }
     return point;
+}
+
+Vertex computeBezierNormal(std::vector<Vertex> controlPoints, float u, float v)
+{
+    Vertex du = {0, 0, 0};
+    Vertex dv = {0, 0, 0};
+
+    for (int i = 0; i < 4; ++i)
+    {
+        float bu = bernstein(i, u);
+        float dbu = bernsteinDerivative(i, u);
+
+        for (int j = 0; j < 4; ++j)
+        {
+            float bv = bernstein(j, v);
+            float dbv = bernsteinDerivative(j, v);
+            Vertex cp = controlPoints[i * 4 + j];
+
+            // Derivada em u
+            du.x += dbu * bv * cp.x;
+            du.y += dbu * bv * cp.y;
+            du.z += dbu * bv * cp.z;
+
+            // Derivada em v
+            dv.x += bu * dbv * cp.x;
+            dv.y += bu * dbv * cp.y;
+            dv.z += bu * dbv * cp.z;
+        }
+    }
+
+    // Produto vetorial
+    Vertex normal;
+    normal.x = dv.y * du.z - dv.z * du.y;
+    normal.y = dv.z * du.x - dv.x * du.z;
+    normal.z = dv.x * du.y - dv.y * du.x;
+
+    return normalize(normal);
 }
 
 void createBezierPatches(const std::vector<std::vector<int>>& patches, const std::vector<Vertex>& controlPoints, int tessellationLevel)
@@ -512,6 +701,8 @@ void createBezierPatches(const std::vector<std::vector<int>>& patches, const std
                 uv.u = u;
                 uv.v = v;
                 coordenadas.push_back(uv);
+                Vertex n = computeBezierNormal(patchPoints, u, v);
+                normals.push_back(n);
             }
         }
 
@@ -523,7 +714,7 @@ void createBezierPatches(const std::vector<std::vector<int>>& patches, const std
                 int idx1 = idx0 + 1;
                 int idx2 = idx0 + rowSize;
                 int idx3 = idx2 + 1;
-                faces.push_back({idx0, idx1, idx3, idx2});
+                faces.push_back({idx2, idx0, idx1, idx3});
             }
         }
 

@@ -20,11 +20,11 @@ int main(int argc, char **argv)
 {
     if (argc < 2)
     {
-        printf("Uso: %s <arquivo_config.xml>\n", argv[0]);
+        printf("Uso: %s <ficheiro_config.xml>\n", argv[0]);
         exit(1);
     }
 
-    // Lê as configurações do arquivo XML
+    // Lê as configurações do ficheiro XML
     parseConfigFile(argv[1]);
 
     // Inicializa o GLUT e cria a janela
@@ -34,7 +34,7 @@ int main(int argc, char **argv)
     glutInitWindowSize(windowWidth, windowHeight);
     glutCreateWindow("CG Engine");
 
-    // Registra callbacks do GLUT
+    // Regista callbacks do GLUT
     glutDisplayFunc(renderScene);
     glutIdleFunc(renderScene);
     glutReshapeFunc(changeSize);
@@ -67,7 +67,7 @@ int main(int argc, char **argv)
     ilOriginFunc(IL_ORIGIN_LOWER_LEFT);
     glEnable(GL_TEXTURE_2D);
       
-    // Carrega os modelos especificados no arquivo de configuração
+    // Carrega os modelos especificados no ficheiro de configuração
     for (size_t i = 0; i < globalModelData.size(); i++)
     {
         loadModel(&globalModelData[i]);

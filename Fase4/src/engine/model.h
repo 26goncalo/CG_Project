@@ -46,7 +46,7 @@ GLuint createCatmullVBO(TranslationAnimated* ta, int idx, int npoints);
 }
 #endif
 
-// Variáveis globais para armazenar os nomes dos modelos e seus VBOs
+// Variáveis globais para armazenar os nomes dos modelos e os seus VBOs
 #ifdef __cplusplus
 #include <vector>
 #include <string>
