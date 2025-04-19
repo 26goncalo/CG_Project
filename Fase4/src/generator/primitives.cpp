@@ -251,54 +251,40 @@ void createSphere(float radius, int slices, int stacks)
     float betaStep = M_PI / stacks;
     float alphaStep = 2.0f * M_PI / slices;
 
-    for (int i = 0; i < stacks; ++i)
+    // Criar os vértices
+    for (int i = 0; i <= stacks; ++i)
     {
         float beta = -M_PI / 2 + i * betaStep;
-        float nextBeta = beta + betaStep;
 
-        for (int j = 0; j < slices; ++j)
+        for (int j = 0; j <= slices; ++j)
         {
             float alpha = j * alphaStep;
-            float nextAlpha = alpha + alphaStep;
 
-            // Vértice 0
-            Vertex v0 = {
+            Vertex v = {
                 (float)(radius * cos(beta) * sin(alpha)),
                 (float)(radius * sin(beta)),
-                (float)(radius * cos(beta) * cos(alpha))};
-            vertices.push_back(v0);
-            normals.push_back(normalize(v0));
+                (float)(radius * cos(beta) * cos(alpha))
+            };
+
+            vertices.push_back(v);
+            normals.push_back(normalize(v));
             coordenadas.push_back({(float)j / slices, (float)i / stacks});
+        }
+    }
 
-            // Vértice 1
-            Vertex v1 = {
-                (float)(radius * cos(beta) * sin(nextAlpha)),
-                (float)(radius * sin(beta)),
-                (float)(radius * cos(beta) * cos(nextAlpha))};
-            vertices.push_back(v1);
-            normals.push_back(normalize(v1));
-            coordenadas.push_back({(float)(j + 1) / slices, (float)i / stacks});
-
-            // Vértice 2
-            Vertex v2 = {
-                (float)(radius * cos(nextBeta) * sin(nextAlpha)),
-                (float)(radius * sin(nextBeta)),
-                (float)(radius * cos(nextBeta) * cos(nextAlpha))};
-            vertices.push_back(v2);
-            normals.push_back(normalize(v2));
-            coordenadas.push_back({(float)(j + 1) / slices, (float)(i + 1) / stacks});
-
-            // Vértice 3
-            Vertex v3 = {
-                (float)(radius * cos(nextBeta) * sin(alpha)),
-                (float)(radius * sin(nextBeta)),
-                (float)(radius * cos(nextBeta) * cos(alpha))};
-            vertices.push_back(v3);
-            normals.push_back(normalize(v3));
-            coordenadas.push_back({(float)j / slices, (float)(i + 1) / stacks});
-
-            int base = vertices.size() - 4;
-            faces.push_back({base + 3, base, base + 1, base + 2});
+    for (int i = 0; i < stacks; ++i)
+    {
+        for (int j = 0; j < slices; ++j)
+        {
+            int current = i * (slices + 1) + j;
+            int next = current + slices + 1;
+        
+            faces.push_back({
+                next,
+                current,
+                current + 1,
+                next + 1
+            });
         }
     }
 }
